@@ -220,6 +220,8 @@ details.series input { width: 4.5em; }
 .syn text { fill: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .syn .mut { fill: var(--muted); } .syn .wire { stroke: var(--ink); fill: none; } .syn .box { fill: var(--bg); stroke: var(--ink); }
 .nsyn svg { min-width: 640px; } .syn .box.loose { stroke-dasharray: 4 3; } .syn .box.pos { fill: var(--panel); stroke: var(--line); } .syn .bad .box { stroke: var(--err); stroke-width: 2; }
+.invmodecell { max-width: 16em; font-size: 12.5px; } .invmodes summary { cursor: pointer; list-style: none; } .invmodes summary::-webkit-details-marker { display: none; } .invmodes summary .muted { color: var(--accent); white-space: nowrap; } .invmodes[open] summary .muted { display: none; } .invmodes div { padding-left: .6em; }
+@media print { .invmodes summary .muted { display: none; } }
 .syn .over { fill: var(--err); } .syn .warn { fill: #b07d00; }
 .labs { display: flex; flex-wrap: wrap; gap: 3mm; margin: 8px 0 16px; }
 .lab { width: 62mm; height: 26mm; box-sizing: border-box; border: 1px dashed var(--muted); border-radius: 2mm; padding: 2mm 3mm; background: #fff; color: #000; overflow: hidden; display: flex; flex-direction: column; gap: .6mm; break-inside: avoid; }
@@ -897,7 +899,7 @@ const I18N = {
     delPointAsk: n => `Supprimer le point « ${n} » ?`, printLoads: 'Feuille de charges',
     alOver: n => `${n} point(s) d’accroche au-delà de la CMU`, alWarn: n => `${n} point(s) d’accroche proches de la CMU`, alNoCmu: n => `${n} point(s) d’accroche sans CMU`,
     invGdtf: 'GDTF', gdtfAdd: 'Ajouter…', gdtfGet: 'Télécharger', gdtfAttached: n => `GDTF ajouté au type « ${n} ».`, gdtfBad: "Ce fichier n’est pas un GDTF lisible.",
-    invHint: "La forme 3D se devine d’après le nom du type ; les GDTF de WYSIWYG ne contiennent qu’un modèle générique, un GDTF de fabricant (GDTF Share) donne la vraie forme. Chaque type garde son fichier GDTF (modes, canaux, poids, puissance) : il vient du MVR, ou s’ajoute avec « Ajouter… » ou en déposant un fichier .gdtf sur la page. Renseigne aussi le stock du lieu, le poids et la puissance quand le GDTF ne les donne pas.",
+    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, invHint: "La forme 3D se devine d’après le nom du type ; les GDTF de WYSIWYG ne contiennent qu’un modèle générique, un GDTF de fabricant (GDTF Share) donne la vraie forme. Chaque type garde son fichier GDTF (modes, canaux, poids, puissance) : il vient du MVR, ou s’ajoute avec « Ajouter… » ou en déposant un fichier .gdtf sur la page. Renseigne aussi le stock du lieu, le poids et la puissance quand le GDTF ne les donne pas.",
     allPos: 'Toutes les positions', allTypes: 'Tous les types', noPos: '(sans position)',
     count: (n, m) => n === m ? `${n} projecteurs` : `${n} / ${m} projecteurs`,
     selCount: n => `${n} sélectionné${n > 1 ? 's' : ''}`, bApply: 'Appliquer', bRenum: 'Numéroter…', bRename: 'Numéroter les noms…', renameAsk: 'Premier nom (les projecteurs sélectionnés suivent dans l’ordre du tableau). Le nombre à la fin s’incrémente (Lyre 1, Lyre 2… ; Face 01, Face 02…) ; # marque sa place ailleurs (Contre # jardin). Sans nombre, il est ajouté.', bDelete: 'Supprimer', bNone: 'Désélectionner',
@@ -1046,7 +1048,7 @@ const I18N = {
     delPointAsk: n => `Delete the point “${n}”?`, printLoads: 'Load sheet',
     alOver: n => `${n} rigging point(s) over the WLL`, alWarn: n => `${n} rigging point(s) close to the WLL`, alNoCmu: n => `${n} rigging point(s) without WLL`,
     invGdtf: 'GDTF', gdtfAdd: 'Add…', gdtfGet: 'Download', gdtfAttached: n => `GDTF added to the type “${n}”.`, gdtfBad: 'This file is not a readable GDTF.',
-    invHint: 'The 3D shape is guessed from the type name; WYSIWYG GDTFs only hold a generic model, a manufacturer GDTF (GDTF Share) gives the real shape. Each type keeps its GDTF file (modes, channels, weight, power): it comes from the MVR, or is added with “Add…” or by dropping a .gdtf file on the page. Also fill in the venue stock, and the weight and power when the GDTF does not give them.',
+    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, invHint: 'The 3D shape is guessed from the type name; WYSIWYG GDTFs only hold a generic model, a manufacturer GDTF (GDTF Share) gives the real shape. Each type keeps its GDTF file (modes, channels, weight, power): it comes from the MVR, or is added with “Add…” or by dropping a .gdtf file on the page. Also fill in the venue stock, and the weight and power when the GDTF does not give them.',
     allPos: 'All positions', allTypes: 'All types', noPos: '(no position)',
     count: (n, m) => n === m ? `${n} fixtures` : `${n} / ${m} fixtures`,
     selCount: n => `${n} selected`, bApply: 'Apply', bRenum: 'Number…', bRename: 'Number names…', renameAsk: 'First name (selected fixtures follow in table order). The trailing number counts up (Spot 1, Spot 2…; Front 01, Front 02…); # marks its place elsewhere (Back # left). Without a number, one is added.', bDelete: 'Delete', bNone: 'Clear selection',
@@ -5686,9 +5688,13 @@ function renderInventory() {
     const ty = state.d.types[k] || (state.d.types[k] = { name: k, maker: '', gdtf: '', modes: {}, weight: null, power: null, stock: null });
     const n = qty.get(k) || 0, pr = PR && PR.get(k), miss = PR ? (pr ? pr.short : null) : ty.stock === null || ty.stock === '' ? null : Math.max(0, n - ty.stock);
     tq += n; if (miss) tm += miss; if (ty.weight) tw += ty.weight * n; if (ty.power) tp += ty.power * n;
-    const modes = Object.entries(ty.modes || {}).map(([m, c]) => `${m || '—'} (${c})`).join(', ');
+    // modes : ceux qu'utilisent les projecteurs d'abord ; au-delà de deux, les autres se déplient au clic
+    const used = new Set(state.d.fixtures.filter(f => f.type === k && f.mode).map(f => f.mode)), mAll = Object.entries(ty.modes || {}).sort((p1, p2) => (used.has(p2[0]) - used.has(p1[0])));
+    const mTxt = ([m, c]) => `${m || '—'} (${c})`, mShow = mAll.filter(([m]) => used.has(m)).slice(0, 2), mHead = mShow.length ? mShow : mAll.slice(0, 1);
+    const modes = mAll.length <= 2 ? esc(mAll.map(mTxt).join(', '))
+      : `<details class="invmodes"><summary title="${esc(mAll.map(mTxt).join('\n'))}">${esc(mHead.map(mTxt).join(', '))} <span class="muted">${esc(t('invMoreModes', mAll.length - mHead.length))}</span></summary>${mAll.filter(q => !mHead.includes(q)).map(q => `<div>${esc(mTxt(q))}</div>`).join('')}</details>`;
     const inp = (f, v) => `<input class="c box" data-t="${esc(k)}" data-f="${f}" inputmode="decimal" value="${v === null || v === undefined ? '' : esc(v)}">`;
-    return `<tr><td class="ro" style="color:var(--ink)"><b>${esc(ty.name)}</b></td><td class="ro">${esc(ty.maker)}</td><td class="ro">${esc(modes)}</td>
+    return `<tr><td class="ro" style="color:var(--ink)"><b>${esc(ty.name)}</b></td><td class="ro">${esc(ty.maker)}</td><td class="ro invmodecell">${modes}</td>
 <td class="ro num" style="color:var(--ink)"><b>${n || ''}</b></td>${PR ? `<td class="ro num" title="${esc(t('invFromParc'))}">${pr ? (pr.p ? (pr.exact ? '' : '≈ ') + esc(pr.p.name) + ' : ' + pr.take : '—') + (pr.comp ? ' + ' + pr.comp + ' ' + esc(t('invComp')) : '') : ''}</td>` : `<td class="w-unit">${inp('stock', ty.stock)}</td>`}
 <td class="ro num">${miss === null ? '' : miss ? `<span class="missing">${miss}</span>` : '<span class="okv">✓</span>'}</td>
 <td class="w-unit">${inp('weight', ty.weight)}</td><td class="w-unit">${inp('power', ty.power)}</td>

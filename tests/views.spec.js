@@ -983,3 +983,20 @@ test('plan : un pont du MVR se dessine tube par tube (membrures et diagonales), 
   expect(r[1]).toEqual([8, 8, 8, 8]);
   expect(r[2]).toBe(1);
 });
+
+test('inventaire : une longue liste de modes reste repliée (modes utilisés d’abord)', async ({ page }) => {
+  await loadSynthetic(page);
+  const k = await page.evaluate(() => {
+    const f = state.d.fixtures[0], ty = state.d.types[f.type];
+    ty.modes = { 'Mode 1': 8, 'Mode 2': 16, 'Mode 3': 24, 'Extended': 32, 'Basic': 4, 'Pixel': 120 };
+    state.d.fixtures.filter(x => x.type === f.type).forEach(x => { x.mode = 'Extended'; });
+    state.invView = 'inv'; render(); return f.type;
+  });
+  await page.click('#tabs button[data-v=inventory]');
+  const sum = page.locator('#view .invmodes summary').first();
+  await expect(sum).toContainText('Extended (32)');
+  await expect(sum).toContainText('+ 5 modes');
+  await expect(page.locator('#view .invmodes div').first()).toBeHidden();
+  await sum.click();
+  await expect(page.locator('#view .invmodes div', { hasText: 'Pixel (120)' })).toBeVisible();
+});
