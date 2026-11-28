@@ -220,6 +220,8 @@ details.series input { width: 4.5em; }
 .syn text { fill: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
 .syn .mut { fill: var(--muted); } .syn .wire { stroke: var(--ink); fill: none; } .syn .box { fill: var(--bg); stroke: var(--ink); }
 .nsyn svg { min-width: 640px; } .syn .box.loose { stroke-dasharray: 4 3; } .syn .box.pos { fill: var(--panel); stroke: var(--line); } .syn .bad .box { stroke: var(--err); stroke-width: 2; }
+.ttname { display: inline-flex; align-items: center; gap: 7px; } .ttbtn { font: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; } .ttbtn:hover { color: var(--ink); border-color: var(--accent); }
+.ttdlg { width: min(620px, calc(100vw - 40px)); } #ttStage { margin-top: 10px; aspect-ratio: 6 / 5; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #fbfbfc, #d9dbe0); display: grid; place-items: center; color: var(--muted); cursor: grab; touch-action: none; } #ttStage:active { cursor: grabbing; } #ttStage canvas { width: 100% !important; height: 100% !important; display: block; } .ttbar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .invmodecell { max-width: 16em; font-size: 12.5px; } .invmodes summary { cursor: pointer; list-style: none; } .invmodes summary::-webkit-details-marker { display: none; } .invmodes summary .muted { color: var(--accent); white-space: nowrap; } .invmodes[open] summary .muted { display: none; } .invmodes div { padding-left: .6em; }
 @media print { .invmodes summary .muted { display: none; } }
 .syn .over { fill: var(--err); } .syn .warn { fill: #b07d00; }
@@ -718,6 +720,7 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
   </main>
 </div>
 
+<dialog id="ttDlg"><div class="bkdlg ttdlg"><div class="bkhead"><h2 id="ttTitle"></h2><button type="button" class="iconbtn" id="ttClose">✕</button></div><div id="ttStage"></div><div class="ttbar"><span id="ttInfo" class="hint2"></span><span class="spacer"></span><button type="button" class="minibtn" id="ttFlip" data-i18n="ttFlip">Retourner</button><button type="button" class="minibtn" id="ttPause" data-i18n="ttPause">Pause</button></div></div></dialog>
 <dialog id="gdtfDlg">
   <form method="dialog" id="gdtfForm">
     <h2 data-i18n="gdDlgTitle">Profils GDTF à rattacher</h2>
@@ -899,7 +902,7 @@ const I18N = {
     delPointAsk: n => `Supprimer le point « ${n} » ?`, printLoads: 'Feuille de charges',
     alOver: n => `${n} point(s) d’accroche au-delà de la CMU`, alWarn: n => `${n} point(s) d’accroche proches de la CMU`, alNoCmu: n => `${n} point(s) d’accroche sans CMU`,
     invGdtf: 'GDTF', gdtfAdd: 'Ajouter…', gdtfGet: 'Télécharger', gdtfAttached: n => `GDTF ajouté au type « ${n} ».`, gdtfBad: "Ce fichier n’est pas un GDTF lisible.",
-    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, invHint: "La forme 3D se devine d’après le nom du type ; les GDTF de WYSIWYG ne contiennent qu’un modèle générique, un GDTF de fabricant (GDTF Share) donne la vraie forme. Chaque type garde son fichier GDTF (modes, canaux, poids, puissance) : il vient du MVR, ou s’ajoute avec « Ajouter… » ou en déposant un fichier .gdtf sur la page. Renseigne aussi le stock du lieu, le poids et la puissance quand le GDTF ne les donne pas.",
+    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, ttBtn: 'Voir en 3D', ttFlip: 'Retourner', ttPause: 'Pause', ttPlay: 'Tourner', ttLoad: 'Chargement de la forme…', ttSrc_gdtf: 'forme du GDTF', ttSrc_cat: 'forme de la famille', ttFail: 'La bibliothèque 3D (three.js) n’a pas pu être chargée.', ttDrag: 'glisser pour tourner', invHint: "La forme 3D se devine d’après le nom du type ; les GDTF de WYSIWYG ne contiennent qu’un modèle générique, un GDTF de fabricant (GDTF Share) donne la vraie forme. Chaque type garde son fichier GDTF (modes, canaux, poids, puissance) : il vient du MVR, ou s’ajoute avec « Ajouter… » ou en déposant un fichier .gdtf sur la page. Renseigne aussi le stock du lieu, le poids et la puissance quand le GDTF ne les donne pas.",
     allPos: 'Toutes les positions', allTypes: 'Tous les types', noPos: '(sans position)',
     count: (n, m) => n === m ? `${n} projecteurs` : `${n} / ${m} projecteurs`,
     selCount: n => `${n} sélectionné${n > 1 ? 's' : ''}`, bApply: 'Appliquer', bRenum: 'Numéroter…', bRename: 'Numéroter les noms…', renameAsk: 'Premier nom (les projecteurs sélectionnés suivent dans l’ordre du tableau). Le nombre à la fin s’incrémente (Lyre 1, Lyre 2… ; Face 01, Face 02…) ; # marque sa place ailleurs (Contre # jardin). Sans nombre, il est ajouté.', bDelete: 'Supprimer', bNone: 'Désélectionner',
@@ -1048,7 +1051,7 @@ const I18N = {
     delPointAsk: n => `Delete the point “${n}”?`, printLoads: 'Load sheet',
     alOver: n => `${n} rigging point(s) over the WLL`, alWarn: n => `${n} rigging point(s) close to the WLL`, alNoCmu: n => `${n} rigging point(s) without WLL`,
     invGdtf: 'GDTF', gdtfAdd: 'Add…', gdtfGet: 'Download', gdtfAttached: n => `GDTF added to the type “${n}”.`, gdtfBad: 'This file is not a readable GDTF.',
-    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, invHint: 'The 3D shape is guessed from the type name; WYSIWYG GDTFs only hold a generic model, a manufacturer GDTF (GDTF Share) gives the real shape. Each type keeps its GDTF file (modes, channels, weight, power): it comes from the MVR, or is added with “Add…” or by dropping a .gdtf file on the page. Also fill in the venue stock, and the weight and power when the GDTF does not give them.',
+    invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, ttBtn: 'View in 3D', ttFlip: 'Flip', ttPause: 'Pause', ttPlay: 'Spin', ttLoad: 'Loading the shape…', ttSrc_gdtf: 'GDTF shape', ttSrc_cat: 'family shape', ttFail: 'The 3D library (three.js) could not be loaded.', ttDrag: 'drag to turn', invHint: 'The 3D shape is guessed from the type name; WYSIWYG GDTFs only hold a generic model, a manufacturer GDTF (GDTF Share) gives the real shape. Each type keeps its GDTF file (modes, channels, weight, power): it comes from the MVR, or is added with “Add…” or by dropping a .gdtf file on the page. Also fill in the venue stock, and the weight and power when the GDTF does not give them.',
     allPos: 'All positions', allTypes: 'All types', noPos: '(no position)',
     count: (n, m) => n === m ? `${n} fixtures` : `${n} / ${m} fixtures`,
     selCount: n => `${n} selected`, bApply: 'Apply', bRenum: 'Number…', bRename: 'Number names…', renameAsk: 'First name (selected fixtures follow in table order). The trailing number counts up (Spot 1, Spot 2…; Front 01, Front 02…); # marks its place elsewhere (Back # left). Without a number, one is added.', bDelete: 'Delete', bNone: 'Clear selection',
@@ -5059,6 +5062,73 @@ function catShape(T, kind, lenCm) {
 const isGenericGdtf = doc => /from WYSIWYG/i.test([...doc.querySelectorAll('Revision')].map(r => r.getAttribute('Text') || '').join(' '))
   || [...doc.querySelectorAll('Models > Model')].every(m => /^(primitivetype_|cylinder|cube|sphere)/i.test(m.getAttribute('File') || '') || !m.getAttribute('File'));
 // forme d'un type : GDTF du fabricant si présent (ou si demandé), sinon forme de la famille
+// table tournante : un type seul en 3D dans une fenêtre, qui tourne sur lui-même ; glisser pour le tourner à la main
+const TT = { raf: 0, renderer: null, k: '' };
+function ttStop() { cancelAnimationFrame(TT.raf); TT.raf = 0; if (TT.renderer) { TT.renderer.dispose(); TT.renderer.forceContextLoss && TT.renderer.forceContextLoss(); TT.renderer = null; } }
+async function openTurntable(k) {
+  const ty = state.d.types[k] || { name: k }, stage = $('#ttStage'), dlg = $('#ttDlg');
+  ttStop(); TT.k = k; TT.flip = true; TT.spin = true;
+  $('#ttTitle').textContent = [ty.maker, ty.name || k].filter(Boolean).join(' · ');
+  $('#ttInfo').textContent = ''; $('#ttPause').textContent = t('ttPause');
+  stage.innerHTML = `<span>${esc(t('ttLoad'))}</span>`; stage.removeAttribute('data-ready');
+  if (!dlg.open) dlg.showModal();
+  try { await loadThree(); } catch { stage.innerHTML = `<span>${esc(t('ttFail'))}</span>`; return; }
+  const T = window.THREE, r = await typeShape(T, k, ty);
+  if (TT.k !== k || !dlg.open) return;
+  const obj = r.obj.clone(true);
+  const body = new T.MeshStandardMaterial({ color: 0x3d3f46, roughness: .55, metalness: .25 }), metal = new T.MeshStandardMaterial({ color: 0x1f2025, roughness: .45, metalness: .7 }),
+    lens = new T.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0x8a7f5a, roughness: .15 });
+  obj.traverse(o => { if (o.isMesh) o.material = o.userData.part === 'metal' ? metal : o.userData.part === 'lens' ? lens : body; });
+  // repère GDTF (z vers le haut, projecteur suspendu, faisceau vers le bas) → three.js ; « retourner » le pose sur son socle
+  const mvr = new T.Group(); mvr.add(obj); mvr.rotation.x = -Math.PI / 2;
+  const tilt = new T.Group(); tilt.add(mvr);
+  const spin = new T.Group(); spin.add(tilt);
+  const scene = new T.Scene(); scene.add(spin);
+  scene.add(new T.HemisphereLight(0xffffff, 0x50525a, .95));
+  const d1 = new T.DirectionalLight(0xffffff, .9); d1.position.set(3, 5, 4); scene.add(d1);
+  const d2 = new T.DirectionalLight(0xbfd4ff, .35); d2.position.set(-4, 2, -3); scene.add(d2);
+  const size = new T.Vector3(), ctr = new T.Vector3();
+  const plate = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 64), new T.MeshStandardMaterial({ color: 0xc9ccd3, roughness: .8 }));
+  scene.add(plate);
+  const cam = new T.PerspectiveCamera(32, 1, .01, 100);
+  const fit = () => {   // centre le projecteur sur le plateau et cadre la caméra
+    tilt.rotation.x = TT.flip ? Math.PI : 0; mvr.position.set(0, 0, 0); spin.rotation.y = 0; spin.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(spin); bb.getSize(size); bb.getCenter(ctr);
+    mvr.position.set(0, 0, 0); tilt.position.set(-ctr.x, -bb.min.y, -ctr.z);
+    const R = Math.max(size.x, size.z) * .75 + .02, Hh = size.y;
+    plate.scale.set(R, Math.max(.004, R * .04), R); plate.position.y = -plate.scale.y / 2;
+    // sphère qui englobe le projecteur et le plateau, vue d'un peu au-dessus, avec de la marge
+    const rs = Math.max(.5 * Math.hypot(size.x, size.y, size.z), R * .9), dist = rs / Math.sin(16 * Math.PI / 180) * 1.12, dir = new T.Vector3(0, .38, 1).normalize();
+    cam.position.set(0, Hh / 2, 0).addScaledVector(dir, dist); cam.lookAt(0, Hh / 2 - rs * .06, 0);
+  };
+  fit();
+  const mm = v => Math.round(v * 1000);
+  $('#ttInfo').textContent = [t('ttSrc_' + r.src), `${mm(size.x)} × ${mm(size.z)} × ${mm(size.y)} mm`, t('ttDrag')].join(' · ');
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); TT.renderer = renderer;
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  stage.innerHTML = ''; stage.appendChild(renderer.domElement);
+  const resize = () => { const w = stage.clientWidth || 500, h = stage.clientHeight || 420; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  resize();
+  let ang = .6, pitch = 0, last = performance.now(), drag = null;
+  stage.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, a: ang, p: pitch }; stage.setPointerCapture(e.pointerId); };
+  stage.onpointermove = e => { if (!drag) return; ang = drag.a + (e.clientX - drag.x) * .012; pitch = Math.max(-.6, Math.min(.6, drag.p + (e.clientY - drag.y) * .006)); };
+  stage.onpointerup = stage.onpointercancel = () => { drag = null; };
+  const loop = now => {
+    if (!dlg.open || TT.renderer !== renderer) return;
+    if (TT.spin && !drag) ang += (now - last) * .0006;   // un tour en 10 s environ
+    last = now; spin.rotation.y = ang; scene.rotation.x = pitch;
+    if (stage.clientWidth && Math.abs(stage.clientWidth / stage.clientHeight - cam.aspect) > .01) resize();
+    renderer.render(scene, cam); TT.raf = requestAnimationFrame(loop);
+  };
+  TT.fit = fit; TT.raf = requestAnimationFrame(loop); stage.dataset.ready = '1';
+}
+$('#ttDlg').addEventListener('close', ttStop);
+$('#ttDlg').addEventListener('click', e => {
+  if (e.target.id === 'ttClose' || e.target === $('#ttDlg')) return $('#ttDlg').close();
+  if (e.target.id === 'ttPause') { TT.spin = !TT.spin; e.target.textContent = t(TT.spin ? 'ttPause' : 'ttPlay'); }
+  if (e.target.id === 'ttFlip' && TT.fit) { TT.flip = !TT.flip; TT.fit(); }
+});
+document.getElementById('view').addEventListener('click', e => { const b = e.target.closest('[data-tt]'); if (b && state.d) openTurntable(b.dataset.tt); });
 async function typeShape(T, key, ty) {
   const mode = ty.shape || 'auto';
   if (ty.gdtfData && (mode === 'gdtf' || mode === 'auto')) { const sh = await gdtfShape(T, ty.gdtf || key, ty, mode === 'gdtf'); if (sh) return { obj: sh, src: 'gdtf' }; }
@@ -5694,7 +5764,7 @@ function renderInventory() {
     const modes = mAll.length <= 2 ? esc(mAll.map(mTxt).join(', '))
       : `<details class="invmodes"><summary title="${esc(mAll.map(mTxt).join('\n'))}">${esc(mHead.map(mTxt).join(', '))} <span class="muted">${esc(t('invMoreModes', mAll.length - mHead.length))}</span></summary>${mAll.filter(q => !mHead.includes(q)).map(q => `<div>${esc(mTxt(q))}</div>`).join('')}</details>`;
     const inp = (f, v) => `<input class="c box" data-t="${esc(k)}" data-f="${f}" inputmode="decimal" value="${v === null || v === undefined ? '' : esc(v)}">`;
-    return `<tr><td class="ro" style="color:var(--ink)"><b>${esc(ty.name)}</b></td><td class="ro">${esc(ty.maker)}</td><td class="ro invmodecell">${modes}</td>
+    return `<tr><td class="ro" style="color:var(--ink)"><span class="ttname"><button type="button" class="ttbtn noprint" data-tt="${esc(k)}" title="${esc(t('ttBtn'))}" aria-label="${esc(t('ttBtn'))} : ${esc(ty.name)}">3D</button><b>${esc(ty.name)}</b></span></td><td class="ro">${esc(ty.maker)}</td><td class="ro invmodecell">${modes}</td>
 <td class="ro num" style="color:var(--ink)"><b>${n || ''}</b></td>${PR ? `<td class="ro num" title="${esc(t('invFromParc'))}">${pr ? (pr.p ? (pr.exact ? '' : '≈ ') + esc(pr.p.name) + ' : ' + pr.take : '—') + (pr.comp ? ' + ' + pr.comp + ' ' + esc(t('invComp')) : '') : ''}</td>` : `<td class="w-unit">${inp('stock', ty.stock)}</td>`}
 <td class="ro num">${miss === null ? '' : miss ? `<span class="missing">${miss}</span>` : '<span class="okv">✓</span>'}</td>
 <td class="w-unit">${inp('weight', ty.weight)}</td><td class="w-unit">${inp('power', ty.power)}</td>

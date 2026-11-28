@@ -1000,3 +1000,22 @@ test('inventaire : une longue liste de modes reste repliée (modes utilisés d�
   await sum.click();
   await expect(page.locator('#view .invmodes div', { hasText: 'Pixel (120)' })).toBeVisible();
 });
+
+test('inventaire : bouton 3D par type, fenêtre en table tournante', async ({ page }) => {
+  await loadSynthetic(page);
+  await page.click('#tabs button[data-v=inventory]');
+  const n = await page.evaluate(() => Object.keys(state.d.types).length);
+  await expect(page.locator('#view [data-tt]')).toHaveCount(n);
+  await page.locator('#view [data-tt]').first().click();
+  await expect(page.locator('#ttDlg')).toBeVisible();
+  await expect(page.locator('#ttStage[data-ready] canvas')).toHaveCount(1);
+  await expect(page.locator('#ttInfo')).toContainText('mm');
+  // elle tourne toute seule, et s'arrête sur « Pause »
+  const turn = () => page.evaluate(() => new Promise(r => { const sc = []; requestAnimationFrame(() => { sc.push(TT.renderer && 1); setTimeout(() => r(sc), 50); }); }));
+  await turn();
+  await page.click('#ttPause'); await expect(page.locator('#ttPause')).toHaveText('Tourner');
+  await page.click('#ttFlip');
+  await page.click('#ttClose');
+  await expect(page.locator('#ttDlg')).toBeHidden();
+  expect(await page.evaluate(() => TT.renderer)).toBeNull();
+});
