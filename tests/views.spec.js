@@ -1001,7 +1001,7 @@ test('inventaire : une longue liste de modes reste repliée (modes utilisés d�
   await expect(page.locator('#view .invmodes div', { hasText: 'Pixel (120)' })).toBeVisible();
 });
 
-test('inventaire : bouton 3D par type, fenêtre en table tournante', async ({ page }) => {
+test('inventaire : bouton 3D par type, aperçu qui tourne sur lui-même', async ({ page }) => {
   await loadSynthetic(page);
   await page.click('#tabs button[data-v=inventory]');
   const n = await page.evaluate(() => Object.keys(state.d.types).length);
@@ -1014,7 +1014,11 @@ test('inventaire : bouton 3D par type, fenêtre en table tournante', async ({ pa
   const turn = () => page.evaluate(() => new Promise(r => { const sc = []; requestAnimationFrame(() => { sc.push(TT.renderer && 1); setTimeout(() => r(sc), 50); }); }));
   await turn();
   await page.click('#ttPause'); await expect(page.locator('#ttPause')).toHaveText('Tourner');
-  await page.click('#ttFlip');
+  // retourner plusieurs fois : le projecteur reste centré dans le cadre
+  for (let i = 0; i < 5; i++) await page.click('#ttFlip');
+  const c = await page.evaluate(() => { const T = window.THREE, tl = TT.tilt, sc = tl.parent.parent; const sx = sc.rotation.x, sy = tl.parent.rotation.y; sc.rotation.x = 0; tl.parent.rotation.y = 0; sc.updateMatrixWorld(true);
+    const v = new T.Box3().setFromObject(tl).getCenter(new T.Vector3()); sc.rotation.x = sx; tl.parent.rotation.y = sy; return [v.x, v.y, v.z].map(q => Math.abs(q)); });
+  c.forEach(q => expect(q).toBeLessThan(1e-3));
   await page.click('#ttClose');
   await expect(page.locator('#ttDlg')).toBeHidden();
   expect(await page.evaluate(() => TT.renderer)).toBeNull();

@@ -5062,7 +5062,7 @@ function catShape(T, kind, lenCm) {
 const isGenericGdtf = doc => /from WYSIWYG/i.test([...doc.querySelectorAll('Revision')].map(r => r.getAttribute('Text') || '').join(' '))
   || [...doc.querySelectorAll('Models > Model')].every(m => /^(primitivetype_|cylinder|cube|sphere)/i.test(m.getAttribute('File') || '') || !m.getAttribute('File'));
 // forme d'un type : GDTF du fabricant si présent (ou si demandé), sinon forme de la famille
-// table tournante : un type seul en 3D dans une fenêtre, qui tourne sur lui-même ; glisser pour le tourner à la main
+// aperçu 3D : un type seul en 3D dans une fenêtre, qui tourne sur lui-même ; glisser pour le tourner à la main
 const TT = { raf: 0, renderer: null, k: '' };
 function ttStop() { cancelAnimationFrame(TT.raf); TT.raf = 0; if (TT.renderer) { TT.renderer.dispose(); TT.renderer.forceContextLoss && TT.renderer.forceContextLoss(); TT.renderer = null; } }
 async function openTurntable(k) {
@@ -5088,18 +5088,15 @@ async function openTurntable(k) {
   const d1 = new T.DirectionalLight(0xffffff, .9); d1.position.set(3, 5, 4); scene.add(d1);
   const d2 = new T.DirectionalLight(0xbfd4ff, .35); d2.position.set(-4, 2, -3); scene.add(d2);
   const size = new T.Vector3(), ctr = new T.Vector3();
-  const plate = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 64), new T.MeshStandardMaterial({ color: 0xc9ccd3, roughness: .8 }));
-  scene.add(plate);
   const cam = new T.PerspectiveCamera(32, 1, .01, 100);
-  const fit = () => {   // centre le projecteur sur le plateau et cadre la caméra
-    tilt.rotation.x = TT.flip ? Math.PI : 0; mvr.position.set(0, 0, 0); spin.rotation.y = 0; spin.updateMatrixWorld(true);
-    const bb = new T.Box3().setFromObject(spin); bb.getSize(size); bb.getCenter(ctr);
-    mvr.position.set(0, 0, 0); tilt.position.set(-ctr.x, -bb.min.y, -ctr.z);
-    const R = Math.max(size.x, size.z) * .75 + .02, Hh = size.y;
-    plate.scale.set(R, Math.max(.004, R * .04), R); plate.position.y = -plate.scale.y / 2;
-    // sphère qui englobe le projecteur et le plateau, vue d'un peu au-dessus, avec de la marge
-    const rs = Math.max(.5 * Math.hypot(size.x, size.y, size.z), R * .9), dist = rs / Math.sin(16 * Math.PI / 180) * 1.12, dir = new T.Vector3(0, .38, 1).normalize();
-    cam.position.set(0, Hh / 2, 0).addScaledVector(dir, dist); cam.lookAt(0, Hh / 2 - rs * .06, 0);
+  const fit = () => {   // centre le projecteur sur l'axe de rotation et cadre la caméra (mesuré sans décalage ni inclinaison : retourner ne le fait pas dériver)
+    const sy = spin.rotation.y, sx = scene.rotation.x;
+    tilt.rotation.x = TT.flip ? Math.PI : 0; tilt.position.set(0, 0, 0); spin.rotation.y = 0; scene.rotation.x = 0; scene.updateMatrixWorld(true);
+    const bb = new T.Box3().setFromObject(tilt); bb.getSize(size); bb.getCenter(ctr);
+    tilt.position.set(-ctr.x, -ctr.y, -ctr.z); spin.rotation.y = sy; scene.rotation.x = sx;
+    // sphère qui englobe le projecteur, vue d'un peu au-dessus, avec de la marge
+    const rs = .5 * Math.hypot(size.x, size.y, size.z) || .2, dist = rs / Math.sin(16 * Math.PI / 180) * 1.1, dir = new T.Vector3(0, .3, 1).normalize();
+    cam.position.set(0, 0, 0).addScaledVector(dir, dist); cam.lookAt(0, 0, 0);
   };
   fit();
   const mm = v => Math.round(v * 1000);
@@ -5120,13 +5117,13 @@ async function openTurntable(k) {
     if (stage.clientWidth && Math.abs(stage.clientWidth / stage.clientHeight - cam.aspect) > .01) resize();
     renderer.render(scene, cam); TT.raf = requestAnimationFrame(loop);
   };
-  TT.fit = fit; TT.raf = requestAnimationFrame(loop); stage.dataset.ready = '1';
+  TT.fit = fit; TT.tilt = tilt; TT.raf = requestAnimationFrame(loop); stage.dataset.ready = '1';
 }
 $('#ttDlg').addEventListener('close', ttStop);
 $('#ttDlg').addEventListener('click', e => {
   if (e.target.id === 'ttClose' || e.target === $('#ttDlg')) return $('#ttDlg').close();
   if (e.target.id === 'ttPause') { TT.spin = !TT.spin; e.target.textContent = t(TT.spin ? 'ttPause' : 'ttPlay'); }
-  if (e.target.id === 'ttFlip' && TT.fit) { TT.flip = !TT.flip; TT.fit(); }
+  if (e.target.id === 'ttFlip' && TT.fit) { TT.flip = !TT.flip; TT.fit(); }   // pas de dérive : chaque cadrage repart de zéro
 });
 document.getElementById('view').addEventListener('click', e => { const b = e.target.closest('[data-tt]'); if (b && state.d) openTurntable(b.dataset.tt); });
 async function typeShape(T, key, ty) {
