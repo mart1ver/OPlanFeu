@@ -958,3 +958,28 @@ test('schéma électrique : colonnes, lignes comme câbles, édition, tirer une 
   await page.locator('#esMode').selectOption('list');
   await expect(page.locator('#view .syn svg[aria-label="TD"]')).toHaveCount(1);
 });
+
+test('plan : un pont du MVR se dessine tube par tube (membrures et diagonales), pas comme une boîte', async ({ page }) => {
+  await loadSynthetic(page);
+  const r = await page.evaluate(async () => {
+    await loadThree(); const T = window.THREE, pos = [];
+    // prisme carré de A à B (section ±20 mm en y et z) : 12 triangles
+    const prism = (A, B) => {
+      const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, w]) => [0, u * 20, w * 20]), P = (E, k) => E.map((v, i) => v + c[k][i]);
+      const a = [0, 1, 2, 3].map(k => P(A, k)), b = [0, 1, 2, 3].map(k => P(B, k)), tri = (...q) => q.forEach(v => pos.push(...v));
+      for (let k = 0; k < 4; k++) { const k2 = (k + 1) % 4; tri(a[k], a[k2], b[k2]); tri(a[k], b[k2], b[k]); }
+      tri(a[0], a[1], a[2]); tri(a[0], a[2], a[3]); tri(b[0], b[2], b[1]); tri(b[0], b[3], b[2]);
+    };
+    prism([0, 0, 500], [4000, 0, 500]); prism([0, 0, -500], [4000, 0, -500]);   // deux membrures
+    prism([0, 0, 0], [400, 300, 0]); prism([400, 300, 0], [800, 0, 0]);          // une diagonale en zigzag, d'un seul tenant
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    const m = new T.Mesh(g); m.updateMatrixWorld(true);
+    const parts = meshComps(T, m);
+    // un cube : une seule pièce
+    const cube = new T.Mesh(new T.BoxGeometry(1000, 1000, 1000)); cube.updateMatrixWorld(true);
+    return [parts.length, parts.map(q => q.p.length / 3).sort((x, y) => x - y), meshComps(T, cube).length];
+  });
+  expect(r[0]).toBe(4);
+  expect(r[1]).toEqual([8, 8, 8, 8]);
+  expect(r[2]).toBe(1);
+});

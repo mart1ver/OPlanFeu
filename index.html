@@ -3976,14 +3976,55 @@ function symbol(shape, x, y, r, fill, stroke) {
 // géométrie pour le plan : formes des types (GDTF ou familles) et modèles des structures, en nuages de points
 const PLAN_GEO = { key: '', ready: false, types: new Map(), files: new Map(), pending: null, pkey: '' };
 const planGeoKey = () => state.d.meta.imported + '|' + Object.entries(state.d.types).map(([k, ty]) => k + ':' + (ty.shape || '') + ':' + (ty.shapeLen || '') + ':' + (ty.gdtf || '')).join(',') + '|' + Object.keys(state.d.meshes || {}).length;
+// pièces droites d'un maillage, en millimètres : chaque tube d'un pont (membrure, diagonale) devient une pièce dont
+// l'enveloppe se dessine comme celles d'un projecteur. Les triangles longs et fins (flancs d'un tube) qui se touchent
+// et vont dans la même direction forment une pièce ; les autres (bouts, faces d'une boîte) rejoignent leur voisin.
+function meshComps(T, o) {
+  const a = o.geometry.attributes.position, idx = o.geometry.index, n = idx ? idx.count : a.count, ids = new Map(), vid = [];
+  const key = i => `${Math.round(a.getX(i) * 10)},${Math.round(a.getY(i) * 10)},${Math.round(a.getZ(i) * 10)}`;
+  for (let i = 0; i < a.count; i++) { const k = key(i); if (!ids.has(k)) ids.set(k, ids.size); vid.push(ids.get(k)); }
+  const nt = Math.floor(n / 3), tv = [], side = [], dir = [], byV = new Map(), P = i => [a.getX(i), a.getY(i), a.getZ(i)];
+  for (let t = 0; t < nt; t++) {
+    const ix = [0, 1, 2].map(j => idx ? idx.getX(3 * t + j) : 3 * t + j), q = ix.map(P), vs = ix.map(i => vid[i]);
+    tv.push(vs); vs.forEach(v => { if (!byV.has(v)) byV.set(v, []); byV.get(v).push(t); });
+    const E = [[0, 1], [1, 2], [2, 0]].map(([u, w]) => { const d = [0, 1, 2].map(c => q[w][c] - q[u][c]); return { d, l: Math.hypot(...d) }; }).sort((e1, e2) => e2.l - e1.l);
+    const lo = E[2].l, hi = E[0].l; side.push(hi > 3 * Math.max(lo, 1e-6)); dir.push(E[0].d.map(c => c / (hi || 1)));
+  }
+  const par = tv.map((_, i) => i), fd = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; }, un = (x, y) => { par[fd(x)] = fd(y); };
+  const nb = t => { const r = new Set(); tv[t].forEach(v => byV.get(v).forEach(u => { if (u !== t) r.add(u); })); return r; };
+  const par3 = (x, y) => Math.abs(dir[x][0] * dir[y][0] + dir[x][1] * dir[y][1] + dir[x][2] * dir[y][2]) > .985;
+  for (let t = 0; t < nt; t++) if (side[t]) for (const u of nb(t)) if (side[u] && par3(t, u)) un(t, u);
+  const done = side.slice();
+  for (let t = 0; t < nt; t++) if (!done[t]) for (const u of nb(t)) if (side[u]) { un(t, u); done[t] = true; break; }
+  for (let pass = 0; pass < 4; pass++) for (let t = 0; t < nt; t++) if (!done[t]) { for (const u of nb(t)) { un(t, u); if (done[u]) { done[t] = true; break; } } }
+  const groups = new Map(), v = new T.Vector3();
+  for (let t = 0; t < nt; t++) {
+    const r = fd(t); if (!groups.has(r)) groups.set(r, { seen: new Set(), p: [] });
+    const G = groups.get(r);
+    for (let j = 0; j < 3; j++) {
+      v.fromBufferAttribute(a, idx ? idx.getX(3 * t + j) : 3 * t + j).applyMatrix4(o.matrixWorld);
+      const k = `${Math.round(v.x / 2)},${Math.round(v.y / 2)},${Math.round(v.z / 2)}`;
+      if (!G.seen.has(k)) { G.seen.add(k); G.p.push(v.x, v.y, v.z); }
+    }
+  }
+  const out = [...groups.values()].filter(G => G.p.length >= 9);
+  // trop de pièces (maillage fin d'un décor) : on garde l'enveloppe du tout
+  if (out.length > 600) { const all = []; out.forEach(G => all.push(...G.p)); return [{ p: all, n: 1 }]; }
+  return out.map(G => ({ p: G.p, n: out.length }));
+}
 function meshPts(T, root, mm) {
   root.updateMatrixWorld(true); const out = [];
   root.traverse(o => {
     if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return;
-    const a = o.geometry.attributes.position, v = new T.Vector3(), seen = new Set(), arr = [];
+    const a = o.geometry.attributes.position, v = new T.Vector3();
+    if (mm) {   // modèle MVR : une pièce par morceau d'un seul tenant (chaque tube d'un pont, chaque élément d'un décor)
+      for (const arr of meshComps(T, o)) out.push({ p: arr.p, part: arr.n > 2 ? 'tube' : 'body' });
+      return;
+    }
+    const seen = new Set(), arr = [];
     for (let i = 0; i < a.count; i++) {
       v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld);
-      const k = mm ? `${Math.round(v.x / 5)},${Math.round(v.y / 5)},${Math.round(v.z / 5)}` : `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
+      const k = `${v.x.toFixed(3)},${v.y.toFixed(3)},${v.z.toFixed(3)}`;
       if (!seen.has(k)) { seen.add(k); arr.push(v.x, v.y, v.z); }
     }
     if (arr.length >= 9) out.push({ p: arr, part: o.userData.part || 'body' });
@@ -4159,7 +4200,10 @@ function renderPlan(forPrint) {
   function avgDepth(s2) { return s2.polys.length ? s2.polys.reduce((a, q) => a + q.depth, 0) / s2.polys.length : R(projW(VW, [s2.o.x, s2.o.y, s2.o.z]))[2]; }
   for (const { o, polys } of spoly) {
     const key = 's:' + (o.uid || o.name), tip = esc(o.name + ' · ' + o.layer);
-    if (polys.length) g += `<g class="pst" data-k="${esc(key)}"><title>${tip}</title>${polys.map(q => `<path d="${path(q.poly)}" fill="#ededea" fill-opacity=".85" stroke="#8c8c88" stroke-width=".14" stroke-linejoin="round"/>`).join('')}</g>`;
+    // pièces du plus loin au plus près, pleines (comme les projecteurs) : tubes d'un pont en métal, décors en clair
+    if (polys.length) g += `<g class="pst" data-k="${esc(key)}"><title>${tip}</title>${polys.slice().sort((p1, p2) => partCmp(p1, p2, depthSign)).map(q => q.part === 'tube'
+      ? `<path d="${path(q.poly)}" fill="#bcbcb6" stroke="#4f4f4b" stroke-width=".09" stroke-linejoin="round"/>`
+      : `<path d="${path(q.poly)}" fill="#ededea" fill-opacity=".85" stroke="#8c8c88" stroke-width=".14" stroke-linejoin="round"/>`).join('')}</g>`;
     else { const w = R(projW(VW, [o.x, o.y, o.z])); g += `<rect class="pst" data-k="${esc(key)}" x="${(X(w[0]) - .6).toFixed(2)}" y="${(Y(w[1]) - .6).toFixed(2)}" width="1.2" height="1.2" fill="#d5d5d2" stroke="#9a9a9a" stroke-width=".12"><title>${tip}</title></rect>`; }
   }
   // perches : trait et nom (gardés comme obstacles pour les étiquettes)
