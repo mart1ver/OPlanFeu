@@ -820,7 +820,7 @@ const I18N = {
     csDev: 'Réseau', csDevSub: (n, ip) => n ? `${n}${ip ? ' · ' + ip : ''}` : 'aucun appareil réseau associé',
     alConParams: n => `${n} console(s) sans assez de paramètres pour le patch`, alConUniv: n => `${n} console(s) sans assez d’univers pour le patch`, alConProto: n => `${n} console(s) qui ne sortent pas le protocole du réseau`,
     rvPoints: 'Points et charges', rvHeads: 'Étiquettes de tête', hdFormat: 'Format', hdSol: 'Inclure le sol et les points sans projecteur', hdHint: "Une étiquette par point d’accroche, à fixer en tête de perche : charge et CMU, projecteurs dans l’ordre en x avec leur patch, lignes électriques et DMX qui arrivent sur le point.",
-    hdCmu: 'CMU', hdLoad: 'Charge', hdFix: 'Projecteurs', hdAcc: 'accessoires', hdExtra: 'ajouts', hdH: 'h', hdL: 'L', hdElec: 'Lignes électriques', hdDmx: 'Lignes DMX', hdNone: '—', hdCh: 'Proj.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Ligne', hdDmxL: 'DMX', hdGel: 'Gél.', hdNoCmu: 'CMU ?', hdXdir: 'x →',
+    hdCmu: 'CMU', hdLoad: 'Charge', hdFix: 'Projecteurs', hdAcc: 'accessoires', hdExtra: 'ajouts', hdH: 'h', hdL: 'L', hdElec: 'Lignes électriques', hdDmx: 'Lignes DMX', hdNone: '—', hdCh: 'Proj.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Ligne', hdDmxL: 'DMX', hdGel: 'Gél.', hdNoCmu: 'CMU ?', hdXdir: 'x →', hdAxis: 'AXE', hdJ: 'J', hdCote: 'Cote', hdC: 'C', hdLow: 'bas', hdHigh: 'haut', hdRuler: 'Règle : emplacement des projecteurs sur le point (m, 0 = axe)',
     hdPrint: 'Imprimer les étiquettes', noHeads: 'Aucun point d’accroche à étiqueter.',
     mapBtn: 'Colonnes du fichier CSV…', mapTitle: 'Colonnes du fichier', mapHint: n => `${n} — indique quelle colonne contient quoi. Il faut au moins le patch, ou l’univers et l’adresse, ou le numéro de projecteur. Le choix est mémorisé pour les fichiers qui ont le même en-tête.`,
     mapAuto: "Numéroter les projecteurs sans numéro (dans l'ordre des adresses)", mapReset: 'Détection automatique', mapCancel: 'Annuler', mapApply: 'Appliquer', mapNeed: 'Choisis au moins la colonne Patch, ou Univers + Adresse, ou Fix ID.', mapNone: '— aucune —',
@@ -969,7 +969,7 @@ const I18N = {
     csDev: 'Network', csDevSub: (n, ip) => n ? `${n}${ip ? ' · ' + ip : ''}` : 'no network device linked',
     alConParams: n => `${n} console(s) without enough parameters for the patch`, alConUniv: n => `${n} console(s) without enough universes for the patch`, alConProto: n => `${n} console(s) not outputting the network protocol`,
     rvPoints: 'Points and loads', rvHeads: 'Bar head labels', hdFormat: 'Size', hdSol: 'Include the floor and points without fixtures', hdHint: 'One label per rigging point, to fix at the head of the bar: load and WLL, fixtures in x order with their patch, power and DMX lines landing on the point.',
-    hdCmu: 'WLL', hdLoad: 'Load', hdFix: 'Fixtures', hdAcc: 'accessories', hdExtra: 'extra', hdH: 'h', hdL: 'L', hdElec: 'Power lines', hdDmx: 'DMX lines', hdNone: '—', hdCh: 'Fix.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Line', hdDmxL: 'DMX', hdGel: 'Gel', hdNoCmu: 'WLL ?', hdXdir: 'x →',
+    hdCmu: 'WLL', hdLoad: 'Load', hdFix: 'Fixtures', hdAcc: 'accessories', hdExtra: 'extra', hdH: 'h', hdL: 'L', hdElec: 'Power lines', hdDmx: 'DMX lines', hdNone: '—', hdCh: 'Fix.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Line', hdDmxL: 'DMX', hdGel: 'Gel', hdNoCmu: 'WLL ?', hdXdir: 'x →', hdAxis: 'AXIS', hdJ: 'SR', hdCote: 'At', hdC: 'SL', hdLow: 'low', hdHigh: 'high', hdRuler: 'Ruler: fixture places on the point (m, 0 = centre line)',
     hdPrint: 'Print the labels', noHeads: 'No rigging point to label.',
     mapBtn: 'CSV file columns…', mapTitle: 'File columns', mapHint: n => `${n} — say which column holds what. At least the patch, or universe and address, or the fixture number is needed. The choice is remembered for files with the same header.`,
     mapAuto: 'Number fixtures without a number (in address order)', mapReset: 'Automatic detection', mapCancel: 'Cancel', mapApply: 'Apply', mapNeed: 'Choose at least the Patch column, or Universe + Address, or Fix ID.', mapNone: '— none —',
@@ -3926,6 +3926,52 @@ function autoDmx() {
   return [n, m];
 }
 const HEAD_FMT = { A3: [420, 297, 1.41], A4: [297, 210, 1], A5: [210, 148, .72], A6: [148, 105, .5] };
+// règle graduée de tête de perche : la longueur du point en mètres (0 = axe du plateau), chaque projecteur à sa place
+// avec son numéro et sa cote ; l'axe suivi est celui où les projecteurs s'étalent le plus (x, y ou z)
+let HEAD_COTE = () => '';
+function headRuler(p, g) {
+  const fx = g.filter(f => Number.isFinite(f.x));
+  HEAD_COTE = () => '';
+  if (!fx.length) return '';
+  const spread = k => { const v = fx.map(f => f[k]).filter(Number.isFinite); return v.length === fx.length ? Math.max(...v) - Math.min(...v) : -1; };
+  const ax = ['x', 'y', 'z'].reduce((a, k) => spread(k) > spread(a) + .05 ? k : a, 'x');
+  const vs = fx.map(f => f[ax]), lo = Math.min(...vs), hi = Math.max(...vs), mid = (lo + hi) / 2;
+  // étendue : la longueur du point (centrée sur l'axe s'il le traverse, sinon sur les projecteurs), au moins tous les projecteurs
+  let a, b; const Lp = +p.length > 0 ? +p.length : 0;
+  if (Lp) { const c = ax === 'x' && Math.abs(mid) < Lp / 4 ? 0 : mid; a = c - Lp / 2; b = c + Lp / 2; } else { a = lo - .5; b = hi + .5; }
+  a = Math.min(a, lo - .1); b = Math.max(b, hi + .1);
+  if (!Lp) { a = Math.floor(a * 2) / 2; b = Math.ceil(b * 2) / 2; }
+  const W = 1000, X0 = 26, X1 = W - 26, sx = (X1 - X0) / (b - a || 1), X = v => X0 + (v - a) * sx;
+  // numéros des projecteurs sur des rangées, sans chevauchement
+  const m2 = v => (Math.round(v * 100) / 100).toLocaleString(LANG, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const lab = f => String(f.fid || '?'), cote = v => ax === 'x' ? (Math.abs(v) < .005 ? '0' : (v < 0 ? t('hdJ') : t('hdC')) + ' ' + m2(Math.abs(v))) : m2(v);
+  const rows = [], placed = [...fx].sort((f1, f2) => f1[ax] - f2[ax]).map(f => {
+    const x = X(f[ax]), w = Math.max(lab(f).length * 12, cote(f[ax]).length * 8.6) + 12;
+    let r = rows.findIndex(end => end < x - w / 2); if (r < 0) { r = rows.length; rows.push(-1e9); } rows[r] = x + w / 2;
+    return { f, x, r };
+  });
+  const RH = 40, nR = Math.min(rows.length, 6), top = 8, base = top + nR * RH + 14, H = base + 60;
+  // graduations : mètres (cotés), demi-mètres, et 10 ou 25 cm selon la place
+  const step = sx * .1 >= 6 ? .1 : .25;
+  let g2 = `<rect x="${X0}" y="${base}" width="${X1 - X0}" height="12" fill="#fff" stroke="#111" stroke-width="2.5"/>`;
+  for (let k = Math.ceil(a / step - 1e-6); k * step <= b + 1e-6; k++) {
+    const v = +(k * step).toFixed(3), x = X(v), m = Math.abs(v - Math.round(v)) < 1e-6, h2 = Math.abs(v * 2 - Math.round(v * 2)) < 1e-6;
+    g2 += `<line x1="${x.toFixed(1)}" y1="${base}" x2="${x.toFixed(1)}" y2="${base + (m ? 22 : h2 ? 16 : 9)}" stroke="#111" stroke-width="${m ? 2.4 : 1.2}"/>`;
+    if (m) g2 += `<text x="${x.toFixed(1)}" y="${base + 38}" text-anchor="middle" font-size="15" font-weight="${v === 0 ? 700 : 500}">${v === 0 && ax === 'x' ? esc(t('hdAxis')) : fmtNum(Math.abs(Math.round(v)))}</text>`;
+  }
+  // repères de bout : jardin / cour (ou face / lointain, bas / haut)
+  const ends = { x: ['plJardin', 'plCour'], y: ['plDown', 'plUp'], z: ['hdLow', 'hdHigh'] }[ax];
+  g2 += `<text x="${X0}" y="${base + 56}" text-anchor="start" font-size="12.5" font-weight="600" fill="#555">← ${esc(t(ends[0]))}</text><text x="${X1}" y="${base + 56}" text-anchor="end" font-size="12.5" font-weight="600" fill="#555">${esc(t(ends[1]))} →</text><text x="${W / 2}" y="${base + 56}" text-anchor="middle" font-size="11" fill="#777">m</text>`;
+  g2 += placed.map(({ f, x, r }) => {
+    const rr = Math.min(r, nR - 1), ty = top + rr * RH + 16;
+    return `<line x1="${x.toFixed(1)}" y1="${ty + 19}" x2="${x.toFixed(1)}" y2="${base - 1}" stroke="#111" stroke-width="1" stroke-dasharray="${rr ? '3 3' : ''}"/>
+<path d="M${(x - 6).toFixed(1)} ${base - 9} L${(x + 6).toFixed(1)} ${base - 9} L${x.toFixed(1)} ${base - 1} Z" fill="#111"/>
+<text x="${x.toFixed(1)}" y="${ty}" text-anchor="middle" font-size="20" font-weight="700" font-family="IBM Plex Sans Condensed, sans-serif">${esc(lab(f))}</text>
+<text x="${x.toFixed(1)}" y="${ty + 15}" text-anchor="middle" font-size="14" fill="#333">${esc(cote(f[ax]))}</text>`;
+  }).join('');
+  HEAD_COTE = f => Number.isFinite(f[ax]) ? cote(f[ax]) : '';
+  return `<svg class="strip ruler" viewBox="0 0 ${W} ${H}" font-family="IBM Plex Sans, Arial, sans-serif" role="img" aria-label="${esc(t('hdRuler'))}">${g2}</svg>`;
+}
 function renderHeads() {
   const L = state.d.lieu, fmt = HEAD_FMT[state.headFmt] ? state.headFmt : 'A5', [W, H, sc] = HEAD_FMT[fmt];
   const pts = [...L.points].sort((x, y) => natCmp(x.name, y.name)).filter(p => state.headSol || (p.kind !== 'sol' && state.d.fixtures.some(f => f.position === p.name)));
@@ -3933,16 +3979,11 @@ function renderHeads() {
   const page = p => {
     const R = pointLoad(p), g = [...R.g].sort((a, b) => (a.x ?? 0) - (b.x ?? 0)), cap = p.cmu > 0 ? p.cmu : (p.cmuM > 0 && p.length > 0 ? p.cmuM * p.length : null);
     const el = L.lines.filter(l => l.dest === p.name).sort((a, b) => natCmp(a.name, b.name)), dm = L.dmxLines.filter(l => l.dest === p.name).sort((a, b) => natCmp(a.name, b.name));
-    // bande : position de chaque projecteur sur la longueur du point (ordre en x)
-    const xs = g.map(f => f.x).filter(Number.isFinite), x0 = Math.min(...xs), x1 = Math.max(...xs), span = x1 - x0 || 1;
-    const strip = xs.length > 1 ? `<svg class="strip" viewBox="0 0 1000 70"><line x1="10" y1="40" x2="990" y2="40" stroke="#111" stroke-width="4"/>${g.map((f, i) => {
-      const x = 20 + ((f.x ?? x0) - x0) / span * 960, up = i % 2;
-      return `<line x1="${x}" y1="32" x2="${x}" y2="48" stroke="#111" stroke-width="3"/><text x="${x}" y="${up ? 66 : 24}" text-anchor="middle" font-size="17" font-weight="700" font-family="IBM Plex Sans Condensed, sans-serif">${esc(f.fid || '?')}</text>`;
-    }).join('')}<text x="990" y="66" text-anchor="end" font-size="13" fill="#777">${esc(t('hdXdir'))}</text></svg>` : '';
+    const strip = headRuler(p, g);
     // beaucoup de projecteurs : le tableau se replie en colonnes (moins de champs quand il y en a plusieurs)
     const rpc = { A4: 20, A5: 13, A6: 9 }[fmt], nc = Math.min(4, Math.max(1, Math.ceil(g.length / rpc))), per = Math.ceil(g.length / nc) || 1, full = nc === 1;
-    const th = `<thead><tr><th></th><th>Fix ID</th><th>${esc(t('hdType'))}</th><th>${esc(t('hdPatch'))}</th><th>${esc(t('hdLine'))}</th>${full ? `<th>${esc(t('hdDmxL'))}</th><th>${esc(t('hdGel'))}</th>` : ''}</tr></thead>`;
-    const tr = (f, i) => `<tr><td class="m">${i + 1}</td><td class="b">${esc(f.fid || '?')}</td><td>${esc(typeName(f.type))}</td><td class="b">${esc(patchText(f))}</td><td>${esc(f.circuit || '')}</td>${full ? `<td>${esc(f.dmxLine || '')}</td><td class="m">${esc(f.gel || '')}</td>` : ''}</tr>`;
+    const th = `<thead><tr><th></th><th>Fix ID</th><th>${esc(t('hdCote'))}</th><th>${esc(t('hdType'))}</th><th>${esc(t('hdPatch'))}</th><th>${esc(t('hdLine'))}</th>${full ? `<th>${esc(t('hdDmxL'))}</th><th>${esc(t('hdGel'))}</th>` : ''}</tr></thead>`;
+    const tr = (f, i) => `<tr><td class="m">${i + 1}</td><td class="b">${esc(f.fid || '?')}</td><td>${esc(HEAD_COTE(f))}</td><td>${esc(typeName(f.type))}</td><td class="b">${esc(patchText(f))}</td><td>${esc(f.circuit || '')}</td>${full ? `<td>${esc(f.dmxLine || '')}</td><td class="m">${esc(f.gel || '')}</td>` : ''}</tr>`;
     const tables = [...Array(nc).keys()].map(c => `<table style="font-size:${nc > 2 ? .8 : nc > 1 ? .88 : .95}em">${th}<tbody>${g.slice(c * per, c * per + per).map((f, j) => tr(f, c * per + j)).join('')}</tbody></table>`).join('');
     const kinds = [t('k' + p.kind), p.height ? `${t('hdH')} ${fmtNum(p.height)} m` : '', p.length ? `${t('hdL')} ${fmtNum(p.length)} m` : ''].filter(Boolean).join(' · ');
     const pct = R.worst >= 0 ? Math.round(R.worst) : null;

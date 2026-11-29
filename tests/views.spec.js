@@ -1023,3 +1023,22 @@ test('inventaire : bouton 3D par type, aperçu qui tourne sur lui-même', async 
   await expect(page.locator('#ttDlg')).toBeHidden();
   expect(await page.evaluate(() => TT.renderer)).toBeNull();
 });
+
+test('étiquettes de tête : règle graduée avec la place de chaque projecteur (0 = axe)', async ({ page }) => {
+  await loadSynthetic(page);
+  await page.evaluate(() => {
+    state.d.fixtures.forEach((f, i) => { f.x = -2.4 + i * 1.2; });
+    state.d.lieu.points.forEach(p => { p.length = 8; });
+    state.labView = 'heads'; state.tab = 'labels'; render();
+  });
+  const r = page.locator('.phead svg.ruler').first();
+  await expect(r).toHaveCount(1);
+  await expect(r).toContainText('AXE');
+  await expect(r).toContainText('J 2,40');
+  await expect(r).toContainText('JARDIN');
+  // graduations : 8 m de long centrés sur l'axe, un trait par mètre coté de 4 à 4
+  const ticks = await r.locator('text').allTextContents();
+  expect(ticks.filter(x => x === '4').length).toBe(2);
+  // la cote est aussi dans le tableau
+  await expect(page.locator('.phead table').first()).toContainText('J 2,40');
+});
