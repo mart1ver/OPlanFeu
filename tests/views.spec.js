@@ -1042,3 +1042,23 @@ test('étiquettes de tête : règle graduée avec la place de chaque projecteur 
   // la cote est aussi dans le tableau
   await expect(page.locator('.phead table').first()).toContainText('J 2,40');
 });
+
+test('schéma électrique : un gradateur de 128 voies se dessine en câbles groupés par arrivée, détaillables', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [{ id: 'p1', name: 'P1' }, { id: 'p2', name: 'P2' }], consoles: [], dmxLines: [], netLinks: [], models: [],
+      devices: [{ id: 'g1', name: 'GRADA1', kind: 'dimmer', dimCh: 128, dimSupply: 'tri', dimCtl: 'dmx', dimAmps: 10, dimOut: 'grada', line: 'G1' }],
+      boards: [{ id: 'b0', name: 'TGBT', supply: 'tri', amps: 400 }], lines: [{ id: 'x1', name: 'G1', board: 'TGBT', kind: 'direct', phase: 'tri', amps: 125 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { const L = state.d.lieu; dimMakeLines(L.devices[0]); L.lines.filter(l => l.board === 'GRADA1').forEach((l, i) => { if (i < 100) l.dest = i < 50 ? 'P1' : 'P2'; }); state.synView = 'elec'; });
+  await page.click('#tabs button[data-v=syno]');
+  // 1 câble TGBT → GRADA1, 2 câbles groupés vers P1 et P2, 1 bout « libres »
+  expect(await page.locator('.esyn path.lkhit').count()).toBe(4);
+  await expect(page.locator('.esyn .ptag', { hasText: '1–50' })).toHaveCount(2);
+  await expect(page.locator('.esyn')).toContainText('28 libres');
+  // clic sur un câble groupé : ses lignes, et la case pour tout détailler
+  await page.locator('.esyn path.lkhit[data-lk^="lines:Bd:g1>p:P2"]').dispatchEvent('click');
+  await expect(page.locator('[data-cfg="syno:elec:edit"]')).toContainText('50 lignes');
+  await page.locator('[data-cfg="syno:elec:edit"] input[data-esexp]').click();
+  expect(await page.locator('.esyn path.lkhit').count()).toBe(129);
+});

@@ -848,7 +848,7 @@ const I18N = {
     autoDmx: 'Répartir automatiquement', autoDone: (n, m) => `${n} projecteur(s) raccroché(s) à une ligne DMX, ${m} sans ligne possible.`, delDmxAsk: n => `Supprimer la ligne DMX « ${n} » ?`,
     netHint: "Tous les appareils du réseau lumière : consoles, nodes, switches, mergers, ordinateurs, serveurs média… Ouvrir la fiche (▸) pour régler ses ports : nombre, nom, univers de chaque sortie DMX, VLAN des ports de switch (les câbles se branchent dans l’onglet Liaisons). Adresses en double ou hors réseau, ports pris deux fois, inexistants ou sans PoE sont signalés.",
     dvName: 'Appareil', dvLine: 'Ligne élec.', dvPower: 'Puissance (W)', dvKind: 'Type', dvIp: 'Adresse IP', dvMask: 'Masque', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Emplacement', dvU: 'Univers', dvNotes: 'Notes',
-    kconsole: 'Console', knode: 'Node DMX', ksplitter: 'Splitter', kmerger: 'Merger DMX', kswitch: 'Switch', kpc: 'Ordinateur', kmedia: 'Serveur média', kwifi: 'Borne wifi', kdimmer: 'Gradateur', kboard: 'Tableau', kpos: 'Position', bdFed: 'Alimenté par', esTitle: 'Lignes et tableaux', esConnect: 'Tirer une ligne :', esTie: 'Nouvelle ligne', esStep1: 'cliquez le tableau ou le gradateur de départ', esStep2: n => `depuis ${n} : cliquez l’arrivée (position, gradateur, tableau ou appareil)`, esHint: 'Cliquez un câble pour modifier sa ligne, un tableau ou un gradateur pour ses réglages. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Une ligne qui alimente un tableau, un gradateur ou un appareil se règle dans sa fiche (« Alimenté par »).', esSum: n => `${n} ligne${n > 1 ? 's' : ''}`, esFeeds: 'Alimente', esGuess: 'arrivée supposée', esFx: n => `${n} proj.`, esLayout: 'Présentation', esMode_graph: 'Schéma', esMode_list: 'Liste unifilaire', kother: 'Autre',
+    kconsole: 'Console', knode: 'Node DMX', ksplitter: 'Splitter', kmerger: 'Merger DMX', kswitch: 'Switch', kpc: 'Ordinateur', kmedia: 'Serveur média', kwifi: 'Borne wifi', kdimmer: 'Gradateur', kboard: 'Tableau', kpos: 'Position', bdFed: 'Alimenté par', esTitle: 'Lignes et tableaux', esNLines: n => `${n} lignes`, esNFree: n => `${n} libres`, esBundle: 'Câble groupé', esMixLg: 'lignes groupées', esExpand: 'Détailler chaque ligne dans le schéma', esConnect: 'Tirer une ligne :', esTie: 'Nouvelle ligne', esStep1: 'cliquez le tableau ou le gradateur de départ', esStep2: n => `depuis ${n} : cliquez l’arrivée (position, gradateur, tableau ou appareil)`, esHint: 'Cliquez un câble pour modifier sa ligne, un tableau ou un gradateur pour ses réglages. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Une ligne qui alimente un tableau, un gradateur ou un appareil se règle dans sa fiche (« Alimenté par »).', esSum: n => `${n} ligne${n > 1 ? 's' : ''}`, esFeeds: 'Alimente', esGuess: 'arrivée supposée', esFx: n => `${n} proj.`, esLayout: 'Présentation', esMode_graph: 'Schéma', esMode_list: 'Liste unifilaire', kother: 'Autre',
     dmCh: 'Voies', dmSupply: 'Branchement', dmCtl: 'Commande', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Calibre des voies (A)', dmOut: 'Type des voies', dmFeed: 'Ligne d’alimentation', dmMake: 'Créer / mettre à jour les voies', dmMade: n => `${n} voie(s) créée(s), les autres mises à jour.`, dmHint: 'Les voies du gradateur sont des lignes électriques rangées sous son nom (comme un tableau) : leurs projecteurs font la charge du gradateur, qui s’ajoute à celle de sa ligne d’alimentation.', dimmers: 'Gradateurs', addDimmer: 'Ajouter un gradateur', newDimmer: 'GRADA', dmLoad: 'Charge', dmPhases: 'Phases (A)', dmNoLine: 'aucune voie : bouton « Créer les voies » dans sa fiche', dmChans: n => `${n} voie${n > 1 ? 's' : ''}`, dmFedBy: 'alimenté par', grpBoards: 'Tableaux', grpDimmers: 'Gradateurs',
     shConsole: 'Show console', shConsoleHint: 'Créer un show de base pour la console à partir du dossier : patch, positions des machines, groupes, layout et presets.', shMa2: 'grandMA2…', shSoon: 'bientôt',
     maTitle: 'Show de base grandMA2', maHint: 'OPlanFeu prépare un plugin grandMA2 et ses fichiers (calque XML avec le patch et les positions, layout), dans un zip à copier sur une clé USB ou dans le dossier de l’onPC. Le plugin importe les fixture types, le calque, puis crée les groupes, le layout et les presets. Testé sur grandMA2 onPC 3.9.61, à lancer dans un show neuf.',
@@ -997,7 +997,7 @@ const I18N = {
     autoDmx: 'Auto-assign', autoDone: (n, m) => `${n} fixture(s) attached to a DMX line, ${m} with no possible line.`, delDmxAsk: n => `Delete the DMX line “${n}”?`,
     netHint: 'Every device on the lighting network: consoles, nodes, switches, mergers, computers, media servers… Open its sheet (▸) to set its ports: count, name, universe of each DMX output, switch port VLAN (cables are plugged in the Links tab). Duplicate or off-network addresses, ports used twice, missing or without PoE are flagged.',
     dvName: 'Device', dvLine: 'Power line', dvPower: 'Power (W)', dvKind: 'Type', dvIp: 'IP address', dvMask: 'Mask', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Location', dvU: 'Universes', dvNotes: 'Notes',
-    kconsole: 'Console', knode: 'DMX node', ksplitter: 'Splitter', kmerger: 'DMX merger', kswitch: 'Switch', kpc: 'Computer', kmedia: 'Media server', kwifi: 'Wi-Fi AP', kdimmer: 'Dimmer', kboard: 'Board', kpos: 'Position', bdFed: 'Fed by', esTitle: 'Lines and boards', esConnect: 'Draw a line:', esTie: 'New line', esStep1: 'click the source board or dimmer', esStep2: n => `from ${n}: click the arrival (position, dimmer, board or device)`, esHint: 'Click a cable to edit its line, a board or dimmer for its settings. Drag a box to move it, a cable to move its vertical segment. A line feeding a board, a dimmer or a device is set in its sheet (“Fed by”).', esSum: n => `${n} line${n > 1 ? 's' : ''}`, esFeeds: 'Feeds', esGuess: 'assumed arrival', esFx: n => `${n} fixt.`, esLayout: 'Layout', esMode_graph: 'Diagram', esMode_list: 'Single-line list', kother: 'Other',
+    kconsole: 'Console', knode: 'DMX node', ksplitter: 'Splitter', kmerger: 'DMX merger', kswitch: 'Switch', kpc: 'Computer', kmedia: 'Media server', kwifi: 'Wi-Fi AP', kdimmer: 'Dimmer', kboard: 'Board', kpos: 'Position', bdFed: 'Fed by', esTitle: 'Lines and boards', esNLines: n => `${n} lines`, esNFree: n => `${n} free`, esBundle: 'Grouped cable', esMixLg: 'grouped lines', esExpand: 'Show every line in the diagram', esConnect: 'Draw a line:', esTie: 'New line', esStep1: 'click the source board or dimmer', esStep2: n => `from ${n}: click the arrival (position, dimmer, board or device)`, esHint: 'Click a cable to edit its line, a board or dimmer for its settings. Drag a box to move it, a cable to move its vertical segment. A line feeding a board, a dimmer or a device is set in its sheet (“Fed by”).', esSum: n => `${n} line${n > 1 ? 's' : ''}`, esFeeds: 'Feeds', esGuess: 'assumed arrival', esFx: n => `${n} fixt.`, esLayout: 'Layout', esMode_graph: 'Diagram', esMode_list: 'Single-line list', kother: 'Other',
     dmCh: 'Channels', dmSupply: 'Supply', dmCtl: 'Control', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Channel rating (A)', dmOut: 'Channel type', dmFeed: 'Supply line', dmMake: 'Create / update channels', dmMade: n => `${n} channel(s) created, the others updated.`, dmHint: 'Dimmer channels are power lines filed under its name (like a board): their fixtures make the dimmer load, which adds to its supply line load.', dimmers: 'Dimmers', addDimmer: 'Add a dimmer', newDimmer: 'DIM', dmLoad: 'Load', dmPhases: 'Phases (A)', dmNoLine: 'no channel yet: “Create channels” button in its sheet', dmChans: n => `${n} channel${n > 1 ? 's' : ''}`, dmFedBy: 'fed by', grpBoards: 'Boards', grpDimmers: 'Dimmers',
     shConsole: 'Console show', shConsoleHint: 'Build a basic console show from the dossier: patch, fixture positions, groups, layout and presets.', shMa2: 'grandMA2…', shSoon: 'coming',
     maTitle: 'grandMA2 basic show', maHint: 'OPlanFeu prepares a grandMA2 plugin and its files (XML layer with patch and positions, layout) in a zip to copy to a USB key or the onPC folder. The plugin imports the fixture types and the layer, then creates groups, layout and presets. Tested on grandMA2 onPC 3.9.61; run it in a new show.',
@@ -2977,7 +2977,7 @@ function renderNetSyno() {
 <div class="syn nsyn"><svg viewBox="0 0 ${Math.max(W, 760)} ${H}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="${x(t('nsTitle'))}">${head}${edges}${[...edges.matchAll(/<path d="([^"]+)"[^>]*data-lk="([^"]+)"/g)].map(m => `<path d="${m[1]}" class="lkhit noprint" data-lk="${m[2]}"/>`).join('')}${boxes}${ports}${labels}</svg></div>`;
 }
 // ───────────── schéma électrique : tableaux → gradateurs → arrivées ; une ligne électrique = un câble ─────────────
-const PH_COL = { L1: '#8a5a2b', L2: 'var(--ink)', L3: '#8c8c8c', tri: '#6a4c93' };
+const PH_COL = { L1: '#8a5a2b', L2: 'var(--ink)', L3: '#8c8c8c', tri: '#6a4c93', mix: '#6f7c8a' };
 const esMode = () => state.d.lieu.settings.elecSyn === 'list' ? 'list' : 'graph';
 const elecSynHtml = () => esMode() === 'list' ? renderSyno() : renderElecGraph();
 // nœud du schéma d'après sa clé : « b:<id> » tableau, « d:<id> » gradateur ou appareil, « p:<nom> » position
@@ -2987,6 +2987,16 @@ function esNode(key) {
   if (k === 'd') { const d = L.devices.find(y => y.id === v); return d && { t: d.kind === 'dimmer' ? 'dim' : 'dev', d, name: d.name }; }
   if (k === 'p') return { t: 'pos', name: v };
   return null;
+}
+const ES_BUNDLE = 12, ES_BUNDLES = new Map();   // câbles groupés du dernier schéma, par identifiant   // au-delà, les lignes d'un même départ se regroupent par arrivée
+// liste compacte de noms de lignes : « GRADA1-1 … GRADA1-6, GRADA1-9 » → « 1–6, 9 » (préfixe du départ retiré)
+function esRange(names, src) {
+  const pre = src + '-', strip = names.every(n => n.startsWith(pre)) ? names.map(n => n.slice(pre.length)) : names;
+  const m = strip.map(n => /^(.*?)(\d+)$/.exec(n)), base = m.every(q => q && q[1] === m[0][1]) ? m[0][1] : null;
+  if (base === null) return strip.sort(natCmp).join(', ');
+  const ns = [...new Set(m.map(q => +q[2]))].sort((a, b) => a - b), out = [];
+  for (let i = 0; i < ns.length; i++) { let j = i; while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++; out.push(j > i + 1 ? `${base}${ns[i]}–${ns[j]}` : j === i + 1 ? `${base}${ns[i]}, ${base}${ns[j]}` : `${base}${ns[i]}`); i = j; }
+  return out.join(', ');
 }
 // nœuds (tableaux, gradateurs, appareils et positions alimentés) et câbles (une ligne vers chacune de ses arrivées)
 function elecGraph() {
@@ -3013,14 +3023,32 @@ function elecGraph() {
     if (!tg.length) E.push({ l, s, b: null, R });
     tg.forEach(b => E.push({ l, s, b, R, guess: guess && b.t === 'pos' }));
   }
-  E.forEach(e => { e.s.out.push(e); if (e.b) e.b.inn.push(e); });
-  return { N, E };
+  // beaucoup de lignes sur un même départ (gradateur de 128 voies…) : un seul câble par arrivée, qui porte la liste des voies ;
+  // les lignes libres font un seul bout de câble. « Détailler » (réglage du tableau ou du gradateur) redonne un câble par ligne.
+  const EX = L.settings.synExpand || {}, E2 = [], bySrc = new Map();
+  E.forEach(e => { if (!bySrc.has(e.s)) bySrc.set(e.s, []); bySrc.get(e.s).push(e); });
+  for (const [s, es] of bySrc) {
+    if (new Set(es.map(e => e.l)).size <= ES_BUNDLE || EX[s.key]) { E2.push(...es); continue; }
+    const grp = new Map(); es.forEach(e => { const k = e.b ? e.b.key : '∅'; if (!grp.has(k)) grp.set(k, []); grp.get(k).push(e); });
+    for (const [k, ge] of grp) {
+      if (ge.length < 2) { E2.push(...ge); continue; }
+      const ls = ge.map(e => e.l), ph = [...new Set(ls.map(l => l.phase))], am = [...new Set(ls.map(l => +l.amps || 0))];
+      const R = { w: 0, miss: 0, g: [], dv: [], sb: [], status: 'ok' }, rank = { ok: 0, free: 0, part: 1, warn: 2, over: 3 };
+      ge.forEach(e => { R.w += e.R.w; R.miss += e.R.miss; R.g.push(...e.R.g); if ((rank[e.R.status] || 0) > (rank[R.status] || 0)) R.status = e.R.status; });
+      if (!R.g.length && !R.w) R.status = 'free';
+      const fake = { id: 'B' + s.key + '>' + k, name: esRange(ls.map(l => l.name), s.name), phase: ph.length === 1 ? ph[0] : 'mix', amps: am.length === 1 && am[0] ? am[0] : null, kind: ls[0].kind };
+      E2.push({ l: fake, s, b: ge[0].b, R, guess: ge.every(e => e.guess), bundle: ls });
+    }
+  }
+  E2.forEach(e => { e.s.out.push(e); if (e.b) e.b.inn.push(e); });
+  return { N, E: E2 };
 }
 function renderElecGraph() {
   const L = state.d.lieu, st = L.settings, V = +st.volts || 230, x = s => esc(String(s ?? ''));
   const title = `<h1 class="ptitle">${x(t('synTitle'))} — ${x(state.d.meta.titre || '')} — ${x(state.d.meta.date || '')}</h1>`;
   if (!L.lines.length && !dimDevs().length && !L.boards.length) return title + `<p class="hint" style="margin-top:16px">${x(t('synEmpty'))}</p>`;
   const { N, E } = elecGraph();
+  ES_BUNDLES.clear(); E.forEach(e => { if (e.bundle) ES_BUNDLES.set('lines:' + e.l.id, { s: e.s, b: e.b, ls: e.bundle }); });
   const CW = 390, BW = 214, GAP = CW - BW, PAD = 18, TOP = 84, SL = 15, GY = 16;
   // colonnes : tableaux (un tableau alimenté par un autre se met à sa droite), puis gradateurs, puis arrivées
   const feed = n => E.find(e => e.b === n && e.s !== n);
@@ -3077,8 +3105,8 @@ function renderElecGraph() {
   N.forEach(n => { W = Math.max(W, X(n) + BW + PAD); H = Math.max(H, Y(n) + n.h + 24); });
   const fit = (s2, w, fs = 10) => { const m = Math.floor(w / (fs * .56)); return s2.length > m ? s2.slice(0, Math.max(1, m - 1)) + '…' : s2; };
   const kW = w => w >= 1000 ? fmtNum(Math.round(w / 100) / 10) + ' kW' : fmtNum(Math.round(w)) + ' W';
-  const phS = l => l.phase === 'tri' ? '3P' : l.phase || '';
-  const style = e => { const on = state.synSel === lkId(e); return `stroke="${PH_COL[e.l.phase] || '#888'}" stroke-width="${(e.l.phase === 'tri' ? 2.6 : 1.7) * (on ? 2 : 1)}" data-lk="${x(lkId(e))}"${on ? ' class="lksel"' : ''}${e.guess ? ' stroke-dasharray="5 3"' : ''}`; };
+  const phS = l => l.phase === 'tri' ? '3P' : l.phase === 'mix' ? '' : l.phase || '';
+  const style = e => { const on = state.synSel === lkId(e), bw = e.bundle ? 1.7 + Math.min(3, Math.log2(e.bundle.length)) : e.l.phase === 'tri' ? 2.6 : 1.7; return `stroke="${PH_COL[e.l.phase] || '#888'}" stroke-width="${bw * (on ? 1.6 : 1)}" data-lk="${x(lkId(e))}"${on ? ' class="lksel"' : ''}${e.guess ? ' stroke-dasharray="5 3"' : ''}`; };
   // tracé : un câble avance à la hauteur de son départ et descend (ou monte) dans le couloir juste avant son arrivée ;
   // si une boîte est sur le chemin, il descend dès la sortie et avance à la hauteur de l'arrivée
   const boxAt = (c0, c1, y) => N.some(n => n.col > c0 && n.col < c1 && y > Y(n) - 4 && y < Y(n) + n.h + 4);
@@ -3100,8 +3128,8 @@ function renderElecGraph() {
   let edges = '', labels = '', boxes = '', ports = '';
   const tags = new Map(), tag = (n, side, y, e, s2) => { if (!tags.has(n)) tags.set(n, []); tags.get(n).push({ side, y, e, s: s2 }); };
   const dot = (cx, cy, e) => `<circle cx="${cx}" cy="${cy}" r="2.6" fill="${PH_COL[e.l.phase] || '#888'}"/>`;
-  const cabTxt = e => [e.l.amps ? e.l.amps + ' A' : '', e.R.w ? kW(e.R.w) : ''].filter(Boolean).join(' · ');
-  const label = (e, xa, xb, y) => { const w = xb - xa - 8; if (w < 26) return ''; const s2 = cabTxt(e); return s2 ? `<text x="${(xa + xb) / 2}" y="${y - 4}" font-size="9" text-anchor="middle" class="${e.R.status === 'over' ? 'over' : e.R.status === 'warn' ? 'warn' : 'mut'}">${x(fit(s2, w, 9))}</text>` : ''; };
+  const cabTxt = e => [e.bundle ? e.bundle.length + ' × ' + (e.l.amps ? e.l.amps + ' A' : '?') : e.l.amps ? e.l.amps + ' A' : '', e.R.w ? kW(e.R.w) : ''].filter(Boolean).join(' · ');
+  const label = (e, xa, xb, y) => { const w = xb - xa - 8, s2 = cabTxt(e); if (w < 26 || w < s2.length * 9 * .56 * .75) return ''; return s2 ? `<text x="${(xa + xb) / 2}" y="${y - 4}" font-size="9" text-anchor="middle" class="${e.R.status === 'over' ? 'over' : e.R.status === 'warn' ? 'warn' : 'mut'}">${x(fit(s2, w, 9))}</text>` : ''; };
   for (const q of F) {
     const e = q.e, y1 = e.y1, y2 = e.y2;
     tag(e.s, 'R', y1, e, e.l.name + ' ' + phS(e.l));
@@ -3120,7 +3148,7 @@ function renderElecGraph() {
   for (const e of E.filter(e2 => !e2.b)) {
     const x1 = X(e.s) + BW, y1 = e.y1;
     edges += `<path d="M${x1} ${y1} H${x1 + 34}" fill="none" ${style(e)}/>` + dot(x1, y1, e) + `<circle cx="${x1 + 37}" cy="${y1}" r="3" fill="none" stroke="${PH_COL[e.l.phase] || '#888'}" stroke-width="1.4"/>`;
-    labels += `<text x="${x1 + 45}" y="${y1 + 3.5}" font-size="9.5" class="mut">${x(e.R.g.length ? '→ ? · ' + cabTxt(e) : [t('stFree'), e.l.amps ? e.l.amps + ' A' : ''].filter(Boolean).join(' · '))}</text>`;
+    labels += `<text x="${x1 + 45}" y="${y1 + 3.5}" font-size="9.5" class="mut">${x(e.R.g.length ? '→ ? · ' + cabTxt(e) : [e.bundle ? t('esNFree', e.bundle.length) : t('stFree'), e.l.amps ? e.l.amps + ' A' : ''].filter(Boolean).join(' · '))}</text>`;
     tag(e.s, 'R', y1, e, e.l.name + ' ' + phS(e.l));
   }
   const amps = BL => ['L1', 'L2', 'L3'].map(k => k + ' ' + fmtNum(BL.A[k])).join(' · ') + ' A';
@@ -3157,7 +3185,7 @@ function renderElecGraph() {
   }
   // légende : phases, arrivée supposée, formes
   const W2 = Math.max(W, 780);
-  const LGI = [...['L1', 'L2', 'L3'].map(p => [`stroke="${PH_COL[p]}" stroke-width="1.7"`, p]), [`stroke="${PH_COL.tri}" stroke-width="2.6"`, t('sTri')], ['stroke="#888" stroke-width="1.7" stroke-dasharray="5 3"', t('esGuess')]];
+  const LGI = [...['L1', 'L2', 'L3'].map(p => [`stroke="${PH_COL[p]}" stroke-width="1.7"`, p]), [`stroke="${PH_COL.tri}" stroke-width="2.6"`, t('sTri')], ...(ES_BUNDLES.size ? [[`stroke="${PH_COL.mix}" stroke-width="4"`, t('esMixLg')]] : []), ['stroke="#888" stroke-width="1.7" stroke-dasharray="5 3"', t('esGuess')]];
   let lgx = W2 - PAD, lgs = '';
   for (const [a, txt] of [...LGI].reverse()) { const w = 32 + txt.length * 5.9; lgx -= w + 14; lgs = `<line x1="${lgx}" y1="22" x2="${lgx + 26}" y2="22" ${a}/><text x="${lgx + 32}" y="26">${x(txt)}</text>` + lgs; }
   const KS = [['board', t('kboard')], ['dimmer', t('kdimmer')], ['pos', t('kpos')]];
@@ -3192,6 +3220,14 @@ function elecSynEditor() {
   let edit = `<p class="hint2">${x(t('esHint'))}</p>`, sum = t('esSum', L.lines.length);
   const S = synLinkOf(state.synSel);
   const desel = `<button type="button" class="linkbtn" id="synDesel">${x(t('seDesel'))}</button>`;
+  const expCk = (key, n) => n > ES_BUNDLE ? `<label class="sef" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-esexp="${x(key)}"${(L.settings.synExpand || {})[key] ? ' checked' : ''}> ${x(t('esExpand'))}</label>` : '';
+  const bk = !S && state.synSel ? ES_BUNDLES.get(state.synSel) : null;
+  if (bk) {   // câble groupé : ses lignes, et de quoi les détailler
+    const src = bk.s.key, A = bk.s, B = bk.b, ls = [...bk.ls].sort((a, c) => natCmp(a.name, c.name));
+    edit = `<div class="seedit"><span class="sef"><span>${x(t('esBundle'))}</span><b style="font-size:13px;color:var(--ink)">${x((A ? A.name : '') + ' → ' + (B ? B.name : t('stFree')))}</b></span><span class="sef" style="max-width:40em"><span>${x(t('esNLines', ls.length))}</span><span style="font-size:12.5px">${x(ls.map(l => l.name).join(', '))}</span></span>
+<label class="sef" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-esexp="${x(src)}"> ${x(t('esExpand'))}</label>${desel}</div>`;
+    sum = (A ? A.name : '') + ' → ' + (B ? B.name : t('stFree'));
+  }
   if (S && S.coll === 'lines') {
     const l = S.l, il = (f, v, w, num) => `<input class="c box" data-l="${x(l.id)}" data-lf="${f}"${num ? ' inputmode="decimal"' : ''} style="width:${w}em" value="${x(v ?? '')}">`;
     const sl = (f, inner) => `<select class="c" data-l="${x(l.id)}" data-lf="${f}">${inner}</select>`;
@@ -3208,13 +3244,13 @@ ${fed.length ? `<span class="sef"><span>${x(t('esFeeds'))}</span><b style="font-
   if (b) {
     const ib = (f, v, w, num) => `<input class="c box" data-b="${x(b.id)}" data-bf="${f}"${num ? ' inputmode="decimal"' : ''} style="width:${w}em" value="${x(v ?? '')}">`;
     edit = `<div class="seedit">${fld('bdName', ib('name', b.name, 8))}${fld('bdSupply', `<select class="c" data-b="${x(b.id)}" data-bf="supply">${opt(['tri', 'mono'], b.supply, v => t(v === 'tri' ? 'sTri' : 'sMono'))}</select>`)}${fld('bdAmps', ib('amps', b.amps, 3.6, 1))}
-${fld('bdLoc', ib('location', b.location, 10))}${fld('bdFed', lineSelHtml(b.line, `data-b="${x(b.id)}" data-bf="line"`, b.name))}${fld('bdNotes', ib('notes', b.notes, 12))}${desel}</div>`;
+${fld('bdLoc', ib('location', b.location, 10))}${fld('bdFed', lineSelHtml(b.line, `data-b="${x(b.id)}" data-bf="line"`, b.name))}${fld('bdNotes', ib('notes', b.notes, 12))}${expCk('b:' + b.id, L.lines.filter(l => l.board === b.name).length)}${desel}</div>`;
     sum = b.name;
   }
   const dv = state.synDev && L.devices.find(d => d.id === state.synDev);
   if (dv) {
     const din = (f, v, w) => `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="${f}" style="width:${w}em" value="${x(v ?? '')}">`;
-    edit = `<div class="seedit">${fld('dvName', din('name', dv.name, 9))}${fld(dv.kind === 'dimmer' ? 'dmFeed' : 'dvLine', devLineSel(dv))}${dv.kind === 'dimmer' ? dimFields(dv) : fld('dvPower', `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="power" inputmode="decimal" style="width:5em" value="${x(dv.power ?? '')}" placeholder="W">`)}${fld('dvLoc', din('location', dv.location, 9))}${desel}</div>`;
+    edit = `<div class="seedit">${fld('dvName', din('name', dv.name, 9))}${fld(dv.kind === 'dimmer' ? 'dmFeed' : 'dvLine', devLineSel(dv))}${dv.kind === 'dimmer' ? dimFields(dv) : fld('dvPower', `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="power" inputmode="decimal" style="width:5em" value="${x(dv.power ?? '')}" placeholder="W">`)}${fld('dvLoc', din('location', dv.location, 9))}${dv.kind === 'dimmer' ? expCk('d:' + dv.id, L.lines.filter(l => l.board === dv.name).length) : ''}${desel}</div>`;
     sum = dv.name;
   }
   const moved = Object.keys(L.settings.synOffE || {}).length + Object.keys(L.settings.synRouteE || {}).length;
@@ -3401,6 +3437,7 @@ document.addEventListener('keydown', e => {
   state.synMode = null; state.synFrom = null; state.synSel = null; state.synDev = null; state.synBoard = null; render();
 });
 document.getElementById('view').addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.esexp && state.d) { const S2 = state.d.lieu.settings, k = e.target.dataset.esexp; S2.synExpand = { ...(S2.synExpand || {}) }; if (e.target.checked) S2.synExpand[k] = true; else delete S2.synExpand[k]; state.synSel = null; touch(); renderSynoView(); return; }
   if (e.target.id === 'esMode' && state.d) { state.d.lieu.settings.elecSyn = e.target.value === 'list' ? 'list' : 'graph'; touch(); renderSynoView(); return; }
   if (e.target.id === 'esToPos' && e.target.value && state.synFrom) return esConnect(state.synFrom, 'p:' + e.target.value);
   const kf = e.target.dataset && e.target.dataset.synfmt;
