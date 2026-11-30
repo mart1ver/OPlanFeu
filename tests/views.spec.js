@@ -1062,3 +1062,33 @@ test('schéma électrique : un gradateur de 128 voies se dessine en câbles grou
   await page.locator('[data-cfg="syno:elec:edit"] input[data-esexp]').click();
   expect(await page.locator('.esyn path.lkhit').count()).toBe(129);
 });
+
+test('aide : les textes d’aide deviennent des « ? » (info-bulle, section Aide), recherche, info-bulles des boutons', async ({ page }) => {
+  await loadSynthetic(page);
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=univ]');
+  // plus de paragraphe d'aide dans la vue : il est passé dans le « ? » du titre
+  await expect(page.locator('#view p.hint')).toHaveCount(0);
+  await expect(page.locator('#viewHelp')).toHaveAttribute('data-help', 'unHint');
+  await page.hover('#viewHelp');
+  await expect(page.locator('#tip.on')).toContainText('Numéro sACN');
+  // clic : la section Aide s'ouvre sur la bonne section, le texte surligné
+  await page.click('#viewHelp');
+  await expect(page.locator('#helpDlg')).toBeVisible();
+  await expect(page.locator('#helpNav button.on')).toHaveText('DMX et réseau');
+  await expect(page.locator('#helpBody p.hlit')).toContainText('Numéro sACN');
+  // recherche
+  await page.fill('#helpQ', 'règle graduée');
+  await expect(page.locator('#helpBody section')).toHaveCount(1);
+  await page.click('#helpClose');
+  // touche « ? » : l'aide
+  await page.keyboard.press('?');
+  await expect(page.locator('#helpDlg')).toBeVisible();
+  await page.keyboard.press('Escape');
+  // les boutons à title ont une vraie info-bulle
+  await page.hover('#undoBtn');
+  await expect(page.locator('#tip.on')).toBeVisible();
+  // dans une boîte : le « ? » se range dans son titre
+  await page.click('#tabs button[data-v=dossier]');
+  await expect(page.locator('#view details[data-cfg="dos:cart"] > summary .hlp')).toHaveCount(1);
+});

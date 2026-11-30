@@ -13,7 +13,7 @@
   --bg: #e9e9e6; --panel: #fbfbf9; --ink: #16161a; --muted: #6b6b70; --line: #d8d8d3; --row: #f3f3f0;
   --accent: #e8a317; --accent-ink: #1a1405; --warn-bg: #fff3c4; --ok: #2f7d4a; --err: #b3261e; --sel: #fdf0cf;
   --nav: #1f1f23; --nav-ink: #e9e9ea; --nav-muted: #9a9aa0; --nav-hover: #2c2c31;
-  --navw: 214px; --sidew: 304px;
+  --navw: 214px; --sidew: 276px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -105,7 +105,10 @@ label.f input, label.f textarea, label.f select { width: 100%; }
 .foot { font-size: 11px; color: var(--muted); }
 
 main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.toolbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 10px 22px; min-height: 58px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); flex-wrap: wrap; }
+.toolbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 10px 22px; min-height: 58px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); flex-wrap: nowrap; }
+.toolbar > .vtitle { min-width: 0; flex: 0 1 auto; } .toolbar .filters { flex-wrap: nowrap; min-width: 0; } .toolbar .filters input[type=search] { width: 150px; min-width: 90px; } .toolbar .filters select { max-width: 160px; min-width: 0; }
+.toolbar .bkstate { min-width: 64px; flex: 0 1 210px; overflow: hidden; display: flex; justify-content: flex-end; } .toolbar .bkstate button { max-width: 100%; }
+@media (max-width: 1180px) { .toolbar .viewsub { display: none; } }
 .toolbar .iconbtn { color: var(--muted); } .toolbar .iconbtn:hover { background: var(--panel); color: var(--ink); }
 .viewtitle { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; }
 .viewsub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; }
@@ -553,6 +556,35 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
 .ccard .cstat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin-top: 12px; font-size: 13px; }
 .ccard .cstat > div { background: var(--bg); border-radius: 9px; padding: 8px 10px; } .ccard .cstat b { font-size: 15px; } .ccard .cstat small { display: block; color: var(--muted); font-size: 11.5px; }
 .ccard h3 { margin: 0 0 10px; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+/* aide : « ? », info-bulles, fenêtre d'aide */
+.hlp { display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; margin: 0 0 0 6px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: 700 10.5px/1 inherit; font-family: inherit; cursor: help; vertical-align: middle; flex: none; text-transform: none; letter-spacing: 0; }
+.hlp:hover, .hlp:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); outline: none; }
+.hlp.big { width: 22px; height: 22px; font-size: 12.5px; margin: 0; }
+.hlp.hlpinline { margin: 4px 0; }
+.hlpx { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+#tip { position: fixed; z-index: 2147483000; max-width: min(360px, calc(100vw - 16px)); background: #1d1f26; color: #f2f2f4; font-size: 12.5px; line-height: 1.45; padding: 7px 10px; border-radius: 8px; box-shadow: 0 6px 22px rgba(0,0,0,.28); pointer-events: none; opacity: 0; transform: translateY(-2px); transition: opacity .12s, transform .12s; white-space: pre-line; inset: auto; margin: 0; }
+#tip.on { opacity: 1; transform: none; } #tip.pin { pointer-events: auto; } #tip.help { max-width: min(420px, calc(100vw - 16px)); padding: 9px 12px; white-space: normal; }
+#tip .tipmore { margin-top: 6px; font-size: 11px; color: #a9acb6; } #tip .tiplink { font: inherit; font-size: 12px; color: #ffcf6e; background: none; border: 0; padding: 0; cursor: pointer; }
+#tip b { color: #fff; }
+.navhelp { display: flex; align-items: center; gap: 12px; font: inherit; font-size: 13.5px; border: 0; border-radius: 9px; padding: 8px 10px; background: transparent; color: var(--nav-ink); cursor: pointer; opacity: .85; }
+.navhelp:hover { background: var(--nav-hover); opacity: 1; } .navhelp svg { width: 18px; height: 18px; flex: none; }
+body.nav-min .navhelp span { display: none; }
+#helpDlg { width: min(1000px, calc(100vw - 32px)); height: min(760px, calc(100vh - 48px)); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); }
+#helpDlg::backdrop { background: rgba(10,12,16,.45); }
+.helpwrap { display: flex; flex-direction: column; height: 100%; } .helpwrap .bkhead { padding: 14px 18px; border-bottom: 1px solid var(--line); gap: 14px; display: flex; align-items: center; }
+.helpwrap .bkhead h2 { margin: 0; font-size: 18px; } #helpQ { flex: 1; max-width: 340px; margin-inline-start: auto; font: inherit; font-size: 13.5px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.helpcols { display: grid; grid-template-columns: 210px 1fr; flex: 1; min-height: 0; }
+#helpNav { border-right: 1px solid var(--line); padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+#helpNav button { font: inherit; font-size: 13px; text-align: left; border: 0; border-radius: 7px; padding: 7px 10px; background: transparent; color: var(--ink); cursor: pointer; }
+#helpNav button:hover { background: var(--bg); } #helpNav button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+#helpBody { overflow-y: auto; padding: 6px 26px 40px; font-size: 14px; line-height: 1.6; }
+#helpBody section { padding-top: 14px; } #helpBody h3 { font-size: 16px; margin: 8px 0 6px; display: flex; align-items: center; gap: 10px; }
+#helpBody p { margin: 0 0 9px; max-width: 72ch; } #helpBody p.hsintro { color: var(--ink); } #helpBody p:not(.hsintro) { color: color-mix(in srgb, var(--ink) 82%, var(--muted)); padding-left: 12px; border-left: 3px solid var(--line); }
+#helpBody p.hlit { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 0 6px 6px 0; padding: 4px 10px; }
+#helpBody .hslbl { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: 4px; }
+#helpBody kbd { font: 600 12px/1 ui-monospace, monospace; padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--bg); }
+@media (max-width: 720px) { .helpcols { grid-template-columns: 1fr; } #helpNav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); } #helpNav button { white-space: nowrap; } }
+@media print { .hlp, #tip, #viewHelp { display: none !important; } }
 /* étiquettes de tête de perche : une page par point (A4, A5 ou A6 paysage) */
 .phead { position: relative; background: #fff; color: #111; box-shadow: 0 2px 18px rgba(0,0,0,.18); flex: none; overflow: hidden; font-family: "IBM Plex Sans", Arial, sans-serif;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; display: flex; flex-direction: column; font-size: calc(var(--s) * 10pt); padding: calc(var(--s) * 9mm); gap: .7em; }
@@ -634,6 +666,7 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
         <button type="button" data-v="dossier" data-i18n-title="tabDossier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg><span data-i18n="tabDossier"></span></button>
     </div>
     <div class="navfoot">
+      <button type="button" class="navhelp" id="navHelp" data-helpsec="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span data-i18n="hlpTitle">Aide</span></button>
       <select class="lang" id="lang" aria-label="Langue / Language">
         <option value="fr">FR · Français</option>
         <option value="en">EN · English</option>
@@ -691,7 +724,7 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
   <main>
     <div class="toolbar">
       <button type="button" class="iconbtn" id="sideToggle" data-i18n-title="sideToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
-      <div><h2 class="viewtitle" id="viewTitle"></h2><div class="viewsub" id="viewSub"></div></div>
+      <div class="vtitle"><div style="display:flex;align-items:center;gap:8px"><h2 class="viewtitle" id="viewTitle"></h2><button type="button" class="hlp big noprint" id="viewHelp" data-i18n-aria="hlpViewAria">?</button></div><div class="viewsub" id="viewSub"></div></div>
       <div class="filters" id="filters">
         <input type="search" id="q" data-i18n-ph="searchPh" placeholder="Rechercher…">
         <select id="fPos"></select>
@@ -720,6 +753,8 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
   </main>
 </div>
 
+<dialog id="helpDlg" aria-labelledby="helpH"><div class="helpwrap"><div class="bkhead"><h2 id="helpH" data-i18n="hlpTitle">Aide</h2><input type="search" id="helpQ" data-i18n-ph="hlpSearch" placeholder="Chercher dans l’aide…"><button type="button" class="iconbtn" id="helpClose" aria-label="Fermer">✕</button></div>
+<div class="helpcols"><nav id="helpNav"></nav><div id="helpBody"></div></div></div></dialog>
 <dialog id="ttDlg"><div class="bkdlg ttdlg"><div class="bkhead"><h2 id="ttTitle"></h2><button type="button" class="iconbtn" id="ttClose">✕</button></div><div id="ttStage"></div><div class="ttbar"><span id="ttInfo" class="hint2"></span><span class="spacer"></span><button type="button" class="minibtn" id="ttFlip" data-i18n="ttFlip">Retourner</button><button type="button" class="minibtn" id="ttPause" data-i18n="ttPause">Pause</button></div></div></dialog>
 <dialog id="gdtfDlg">
   <form method="dialog" id="gdtfForm">
@@ -794,7 +829,7 @@ const I18N = {
     gdExport: 'Export MVR :', gdExp_current: 'GDTF mis à jour', gdExp_orig: 'GDTF d’origine (retour vers WYSIWYG)',
     gdDlgTitle: 'Profils GDTF à rattacher', gdDlgHint: 'Chaque profil est rapproché du type qui porte le même nom. Vérifie, change le type, ou ignore le fichier.', gdIgnore: '— ignorer —', gdNew: '+ nouveau type', gdApply: 'Rattacher', gdDone: n => `${n} profil(s) GDTF rattaché(s).`,
     gdPowered: 'Powered by GDTF — profils GDTF Share (gdtf-share.com).',
-    invShape: 'Forme 3D', shAuto: g => `auto (${g})`, shLen: 'Longueur ou largeur (cm)', sh_gdtf: 'modèle du GDTF', sh_lyre: 'lyre', sh_par: 'PAR', sh_ledpar: 'PAR LED', sh_decoupe: 'découpe', sh_pc: 'PC / Fresnel', sh_barre: 'barre / rampe', sh_blinder: 'blinder', sh_strobe: 'strobe', sh_video: 'vidéoprojecteur', sh_fog: 'machine à brouillard', sh_cube: 'boîte',
+    invShape: 'Forme 3D', shAuto: g => `auto (${g})`, shLen: 'Longueur ou largeur (cm)', shLenTip: n => `Taille de la forme 3D de remplacement, en cm : longueur d’une barre, largeur d’un blinder, d’un strobe ou d’un caisson. Vide = ${n} cm. Sans effet quand la forme vient du GDTF.`, sh_gdtf: 'modèle du GDTF', sh_lyre: 'lyre', sh_par: 'PAR', sh_ledpar: 'PAR LED', sh_decoupe: 'découpe', sh_pc: 'PC / Fresnel', sh_barre: 'barre / rampe', sh_blinder: 'blinder', sh_strobe: 'strobe', sh_video: 'vidéoprojecteur', sh_fog: 'machine à brouillard', sh_cube: 'boîte',
     tab3d: '3D', v3Hint: 'Glisser pour tourner, molette pour zoomer, clic droit (ou Maj + glisser) pour déplacer. Survoler un projecteur pour ses détails.', v3Persp: 'Perspective', v3Top: 'Dessus', v3Front: 'Face', v3Side: 'Côté',
     v3Shapes: 'Formes (GDTF, familles, MVR)', v3Src: (g, c, m) => `${g} type(s) d’après le GDTF du fabricant, ${c} d’après la famille, ${m} modèles de structures`, v3Shaping: 'Chargement des formes…', v3Elems: 'Éléments affichés', v3Fix: 'Projecteurs par position', v3All: 'tout', v3None: 'rien', v3HidObjs: 'Objets masqués', v3DblHint: 'Double-clic sur un objet pour le masquer. Déplier un calque pour choisir objet par objet.', v3MeshMiss: n => `${n} structure(s) sans leur modèle 3D (dossier gardé dans le navigateur sans les modèles). Reprends-les depuis le fichier MVR :`, v3MeshLoader: n => `${n} structure(s) affichées en cubes : le lecteur de modèles 3ds n’a pas pu être chargé (connexion, bloqueur de contenu ?). Recharge la page, ou reprends les modèles depuis le MVR :`, v3MeshBtn: 'Reprendre les modèles du MVR…', v3MeshDone: (n, m) => `Modèles repris : ${n} structure(s), ${m} fichier(s) 3ds.`, v3Zoom: 'Zoom', v3Zoom_min: 'serré', v3Zoom_mid: 'moyen', v3Zoom_max: 'large', v3BeamCol: 'Couleur', v3BeamCol_cct: 'blanc (température du GDTF)', v3BeamCol_color: 'couleur du regroupement', v3BeamI: 'Intensité', v3Pools: 'Taches au sol', v3Labels: 'Numéros', v3Beams: 'Faisceaux', v3Struct: 'Structures', v3Points: 'Perches', v3Grid: 'Sol', v3Png: 'Image (.png)', v3Load: 'Chargement de la bibliothèque 3D…', v3Fail: 'La bibliothèque 3D (three.js) n’a pas pu être chargée : la vue 3D a besoin d’internet la première fois.',
     v3NoXYZ: 'Les projecteurs n’ont pas de coordonnées 3D : importer un MVR pour la vue 3D.', v3Count: (n, s, g) => `${n} projecteurs · ${s} structures${g ? ` · formes : ${g}` : ''}`,
@@ -819,6 +854,22 @@ const I18N = {
     csUniv: 'Univers', csUnivSub: (u, m) => `${u} utilisés par le patch${m ? ' sur ' + m : ''}`, csProto: 'Protocole du réseau', csProtoOk: p => `${p} : la console le sort`, csProtoBad: p => `${p} n’est pas coché pour cette console`,
     csDev: 'Réseau', csDevSub: (n, ip) => n ? `${n}${ip ? ' · ' + ip : ''}` : 'aucun appareil réseau associé',
     alConParams: n => `${n} console(s) sans assez de paramètres pour le patch`, alConUniv: n => `${n} console(s) sans assez d’univers pour le patch`, alConProto: n => `${n} console(s) qui ne sortent pas le protocole du réseau`,
+    hlpTitle: 'Aide', hlpSearch: 'Chercher dans l’aide…', hlpAria: 'Aide', hlpViewAria: 'Aide de cette vue', hlpMore: 'Ouvrir l’aide', hlpClick: 'Clic : la section Aide', hlpView: 'Aide de cette vue', hlpGo: 'Aller à la vue', hlpNone: 'Rien ne correspond à la recherche.',
+    hs_start: 'Premiers pas', hs_start_i: 'OPlanFeu tient le dossier lumière d’un spectacle ou d’un lieu : patch, positions, plan, 3D, accroches, électricité, DMX et réseau, inventaire, étiquettes, puis un dossier complet à imprimer. <b>Ouvrir</b> : dépose un MVR (WYSIWYG, Capture, grandMA3…), un CSV de patch ou un dossier OPlanFeu dans le panneau Dossier, ou passe par la vue Shows. <b>Travailler</b> : les vues du menu de gauche se complètent ; chaque tableau se trie (clic sur l’en-tête) et se filtre. <b>Retrouver l’aide</b> : survole un bouton pour son info-bulle, clique un <b>?</b> pour l’explication détaillée, ou appuie sur <kbd>?</kbd> pour ouvrir cette fenêtre. Tout reste dans le navigateur : rien n’est envoyé à un serveur.',
+    hs_shows: 'Shows et console', hs_shows_i: 'La vue Shows est l’accueil : les dossiers gardés dans ce navigateur, l’ouverture d’un fichier, et la préparation d’un show de base pour la console (grandMA2) à partir du dossier.',
+    hs_fixtures: 'Patch', hs_fixtures_i: 'Le tableau du patch : une ligne par projecteur (Fix ID, type, mode, adresse, position, calque, ligne électrique, gélatine…). Cocher des lignes ouvre la barre de modification groupée (valeur, numérotation, lignes à la suite, suppression). L’onglet Feuille de patch met le patch en pages A4/A3 à imprimer, avec ses vues (par position, calque, univers…).',
+    hs_plan: 'Plan', hs_plan_i: 'Le plan feu coté à l’échelle, vu de dessus, de dessous, de face ou de côté. Les réglages (vue, échelle, format A3/A4, orientation, symboles, étiquettes) sont dans les boîtes au-dessus du plan ; « Enregistrer comme vue » garde un réglage pour le dossier complet. Les étiquettes et les noms de perches se déplacent à la souris.',
+    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier.',
+    hs_syno: 'Synoptiques', hs_syno_i: 'Deux schémas tirés du dossier : électrique (tableaux, gradateurs, lignes et arrivées) et réseau et DMX (consoles, switches, nodes, splitters et lignes DMX). On les modifie directement : clic pour éditer, glisser pour déplacer, « Nouvelle ligne » ou « Relier » pour tracer. Format A3/A4 et orientation dans la boîte Mise en page. Au-delà de 12 lignes sur un même départ, les lignes qui vont au même endroit sont groupées en un câble.',
+    hs_rigging: 'Accroches et charges', hs_rigging_i: 'Les points d’accroche (perches, ponts, sol…) avec leur hauteur, longueur et CMU, la charge calculée et l’alerte en cas de dépassement ; les étiquettes de tête de perche, avec la règle graduée qui donne la place de chaque projecteur depuis l’axe.',
+    hs_elec: 'Électricité', hs_elec_i: 'Tableaux, gradateurs et lignes électriques : phase, calibre, type (graduée ou directe), point d’arrivée. La charge de chaque ligne et de chaque phase se calcule d’après les projecteurs branchés (puissance du type).',
+    hs_net: 'DMX et réseau', hs_net_i: 'Consoles, univers, appareils du réseau (nodes, switches, splitters…), liaisons (Ethernet, fibre, DMX) et modèles d’appareils. Ces données nourrissent le synoptique réseau et les étiquettes réseau.',
+    hs_inventory: 'Types et inventaire', hs_inventory_i: 'Les types de projecteurs du dossier : quantité, puissance, poids, modes, forme 3D, profil GDTF (bouton 3D pour voir la forme). Le parc du lieu et l’écart avec le parc disent ce qu’il manque.',
+    hs_labels: 'Étiquettes', hs_labels_i: 'Étiquettes à imprimer : projecteurs (planche adhésive ou papier), têtes de perche, électrique (tableaux et lignes), DMX (départ et arrivée) et réseau (appareils).',
+    hs_dossier: 'Dossier complet', hs_dossier_i: 'Un seul document avec couverture, sommaire et les parties cochées (plan, patch, charges, électricité, synoptiques, DMX, inventaire…), à imprimer ou enregistrer en PDF.',
+    hs_save: 'Sauvegarde', hs_save_i: 'Chaque modification est gardée dans ce navigateur. <kbd>Ctrl</kbd> + <kbd>S</kbd> garde une version tout de suite ; « Enregistrer le dossier (.json) » en fait un fichier à partager.',
+    hs_print: 'Impression', hs_print_i: 'Le bouton « Imprimer la vue affichée » imprime la page en cours. Pour un PDF : choisir « Enregistrer au format PDF » dans la boîte d’impression.',
+    hs_keys: 'Raccourcis', hs_keys_i: '<kbd>?</kbd> ou <kbd>F1</kbd> : cette aide. <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd> : annuler / rétablir. <kbd>Ctrl</kbd> + <kbd>S</kbd> : garder une version. <kbd>Échap</kbd> : annuler un tracé ou une sélection dans les synoptiques, fermer une fenêtre. Dans la 3D : glisser pour tourner, molette pour zoomer, clic droit pour déplacer.',
     rvPoints: 'Points et charges', rvHeads: 'Étiquettes de tête', hdFormat: 'Format', hdSol: 'Inclure le sol et les points sans projecteur', hdHint: "Une étiquette par point d’accroche, à fixer en tête de perche : charge et CMU, projecteurs dans l’ordre en x avec leur patch, lignes électriques et DMX qui arrivent sur le point.",
     hdCmu: 'CMU', hdLoad: 'Charge', hdFix: 'Projecteurs', hdAcc: 'accessoires', hdExtra: 'ajouts', hdH: 'h', hdL: 'L', hdElec: 'Lignes électriques', hdDmx: 'Lignes DMX', hdNone: '—', hdCh: 'Proj.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Ligne', hdDmxL: 'DMX', hdGel: 'Gél.', hdNoCmu: 'CMU ?', hdXdir: 'x →', hdAxis: 'AXE', hdJ: 'J', hdCote: 'Cote', hdC: 'C', hdLow: 'bas', hdHigh: 'haut', hdRuler: 'Règle : emplacement des projecteurs sur le point (m, 0 = axe)',
     hdPrint: 'Imprimer les étiquettes', noHeads: 'Aucun point d’accroche à étiqueter.',
@@ -859,7 +910,7 @@ const I18N = {
     maLayerNo: 'N° du calque', maGroupStart: 'Premier groupe', maLayoutNo: 'N° du layout', maLayoutScale: 'Cases par mètre', maPresetStart: 'Premier preset', maAll: 'Tous',
     maWarnLib: n => `${n} type(s) sans fichier de librairie : à importer à la main au numéro indiqué avant de lancer le plugin.`, maWarnId: n => `${n} projecteur(s) sans Fix ID ni Channel ID numérique : laissés de côté.`, maWarnUnp: n => `${n} projecteur(s) sans adresse : créés sans patch.`, maWarnAll: 'Les presets se font sur le groupe « Tous » : cochez-le.',
     maDownload: 'Télécharger le show (.zip)', maHowTitle: 'Sur la console', maHow: ['Copier le contenu du zip à la racine d’une clé USB (dossier gma2), ou dans le dossier gma2 de l’onPC.', 'Ouvrir un show vide (NewShow) ; si les fichiers sont sur la clé, la choisir comme lecteur (Backup, ou SelectDrive).', 'Importer le plugin dans une case vide du pool, pas la case 1 (un show neuf y a le plugin de démonstration de MA) : cd Plugin, puis Import "oplanfeu_…" At 2, puis cd /.', 'Lancer : Plugin 2. Dans un show vide, il ne demande rien ; le détail est dans le System Monitor et dans importexport/oplanfeu_log.txt (onPC).', 'Si un fixture type est introuvable, le plugin s’arrête sans rien créer et donne des noms proches de la librairie (System Monitor, et importexport/oplanfeu_log.txt sur l’onPC) : corriger le nom ici, retélécharger, relancer.'],
-    sb_full: 'Complète', sb_pos: 'Par position', sb_layer: 'Par calque', sb_univ: 'Par univers', sb_sum: 'Récapitulatifs', sbContent: 'Contenu de la feuille', sbPage: 'Mise en page', sbViews: 'Vues', seTitle: 'Liaisons et appareils', seAuto: 'Replacer automatiquement', seAutoAsk: 'Remettre tous les appareils et tous les câbles du synoptique à leur place automatique ?', seConnect: 'Relier deux appareils :', seLink_eth: 'Ethernet', seLink_fiber: 'Fibre', seLink_dmx: 'DMX', seStep1: 'cliquez l’appareil de départ (Échap pour annuler)', seStep2: a => `départ : ${a} — cliquez l’appareil ou la position d’arrivée`, seHint: 'Cliquez sur un câble ou un appareil du synoptique pour le modifier. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Pour ajouter une liaison, choisissez son type puis cliquez les deux appareils : elle prend leurs premiers ports libres.', seDel: 'Supprimer la liaison', seToPos: 'ou vers la position', seDesel: 'Désélectionner', setBox: 'Réglages et aide', helpBox: 'Aide', labDocBox: 'Langue et regroupement', plDraw: 'Dessin', plFixBox: 'Projecteurs affichés', sbSums: 'Récapitulatifs', sbPatch: 'Patch', sbOther: 'Autres',
+    sb_full: 'Complète', sb_pos: 'Par position', sb_layer: 'Par calque', sb_univ: 'Par univers', sb_sum: 'Récapitulatifs', sbContent: 'Contenu de la feuille', sbPage: 'Mise en page', sbViews: 'Vues', seTitle: 'Liaisons et appareils', seAuto: 'Replacer automatiquement', seAutoAsk: 'Remettre tous les appareils et tous les câbles du synoptique à leur place automatique ?', seConnect: 'Relier deux appareils :', seLink_eth: 'Ethernet', seLink_fiber: 'Fibre', seLink_dmx: 'DMX', seStep1: 'cliquez l’appareil de départ (Échap pour annuler)', seStep2: a => `départ : ${a} — cliquez l’appareil ou la position d’arrivée`, seHint: 'Cliquez sur un câble ou un appareil du synoptique pour le modifier. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Pour ajouter une liaison, choisissez son type puis cliquez les deux appareils : elle prend leurs premiers ports libres.', seDel: 'Supprimer la liaison', seToPos: 'ou vers la position', seDesel: 'Désélectionner', setBox: 'Réglages', helpBox: 'Aide', labDocBox: 'Langue et regroupement', plDraw: 'Dessin', plFixBox: 'Projecteurs affichés', sbSums: 'Récapitulatifs', sbPatch: 'Patch', sbOther: 'Autres',
     sbHint: 'Feuille de patch à imprimer, en A3 ou A4, paysage ou portrait. Comme pour le plan : une vue de départ, puis des vues personnalisées (contenu, format, projecteurs masqués) à afficher ou non dans le dossier complet.',
     sbBaseHint: 'Vue de départ : la choisir remet tout à zéro (contenu, format, projecteurs masqués). « Nouvelle vue » crée une vue personnalisée à partir d’elle, gardée au fil des modifications.',
     sbCartHint: 'Le cartouche (titre, lieu, date, responsable, lignes de notes) et la langue des feuilles se règlent dans le dossier complet.',
@@ -943,7 +994,7 @@ const I18N = {
     gdExport: 'MVR export:', gdExp_current: 'updated GDTFs', gdExp_orig: 'original GDTFs (back to WYSIWYG)',
     gdDlgTitle: 'GDTF profiles to link', gdDlgHint: 'Each profile is matched to the type with the same name. Check, change the type, or ignore the file.', gdIgnore: '— ignore —', gdNew: '+ new type', gdApply: 'Link', gdDone: n => `${n} GDTF profile(s) linked.`,
     gdPowered: 'Powered by GDTF — GDTF Share profiles (gdtf-share.com).',
-    invShape: '3D shape', shAuto: g => `auto (${g})`, shLen: 'Length or width (cm)', sh_gdtf: 'GDTF model', sh_lyre: 'moving head', sh_par: 'PAR', sh_ledpar: 'LED PAR', sh_decoupe: 'profile', sh_pc: 'PC / Fresnel', sh_barre: 'batten', sh_blinder: 'blinder', sh_strobe: 'strobe', sh_video: 'video projector', sh_fog: 'haze / fog', sh_cube: 'box',
+    invShape: '3D shape', shAuto: g => `auto (${g})`, shLen: 'Length or width (cm)', shLenTip: n => `Size of the fallback 3D shape, in cm: length of a bar, width of a blinder, strobe or box. Empty = ${n} cm. No effect when the shape comes from the GDTF.`, sh_gdtf: 'GDTF model', sh_lyre: 'moving head', sh_par: 'PAR', sh_ledpar: 'LED PAR', sh_decoupe: 'profile', sh_pc: 'PC / Fresnel', sh_barre: 'batten', sh_blinder: 'blinder', sh_strobe: 'strobe', sh_video: 'video projector', sh_fog: 'haze / fog', sh_cube: 'box',
     tab3d: '3D', v3Hint: 'Drag to orbit, wheel to zoom, right-click (or Shift + drag) to pan. Hover a fixture for its details.', v3Persp: 'Perspective', v3Top: 'Top', v3Front: 'Front', v3Side: 'Side',
     v3Shapes: 'Shapes (GDTF, families, MVR)', v3Src: (g, c, m) => `${g} type(s) from the manufacturer GDTF, ${c} from the family, ${m} structure models`, v3Shaping: 'Loading the shapes…', v3Elems: 'Shown elements', v3Fix: 'Fixtures by position', v3All: 'all', v3None: 'none', v3HidObjs: 'Hidden objects', v3DblHint: 'Double-click an object to hide it. Unfold a layer to choose object by object.', v3MeshMiss: n => `${n} structure(s) without their 3D model (dossier kept in the browser without the models). Take them back from the MVR file:`, v3MeshLoader: n => `${n} structure(s) shown as cubes: the 3ds model reader could not be loaded (connection, content blocker?). Reload the page, or take the models from the MVR:`, v3MeshBtn: 'Take the models from the MVR…', v3MeshDone: (n, m) => `Models restored: ${n} structure(s), ${m} 3ds file(s).`, v3Zoom: 'Zoom', v3Zoom_min: 'narrow', v3Zoom_mid: 'medium', v3Zoom_max: 'wide', v3BeamCol: 'Colour', v3BeamCol_cct: 'white (GDTF colour temperature)', v3BeamCol_color: 'grouping colour', v3BeamI: 'Intensity', v3Pools: 'Floor pools', v3Labels: 'Numbers', v3Beams: 'Beams', v3Struct: 'Structures', v3Points: 'Bars', v3Grid: 'Floor', v3Png: 'Image (.png)', v3Load: 'Loading the 3D library…', v3Fail: 'The 3D library (three.js) could not be loaded: the 3D view needs internet the first time.',
     v3NoXYZ: 'The fixtures have no 3D coordinates: import an MVR for the 3D view.', v3Count: (n, s, g) => `${n} fixtures · ${s} structures${g ? ` · shapes: ${g}` : ''}`,
@@ -968,6 +1019,22 @@ const I18N = {
     csUniv: 'Universes', csUnivSub: (u, m) => `${u} used by the patch${m ? ' of ' + m : ''}`, csProto: 'Network protocol', csProtoOk: p => `${p}: the console outputs it`, csProtoBad: p => `${p} is not ticked for this console`,
     csDev: 'Network', csDevSub: (n, ip) => n ? `${n}${ip ? ' · ' + ip : ''}` : 'no network device linked',
     alConParams: n => `${n} console(s) without enough parameters for the patch`, alConUniv: n => `${n} console(s) without enough universes for the patch`, alConProto: n => `${n} console(s) not outputting the network protocol`,
+    hlpTitle: 'Help', hlpSearch: 'Search the help…', hlpAria: 'Help', hlpViewAria: 'Help for this view', hlpMore: 'Open the help', hlpClick: 'Click: the Help section', hlpView: 'Help for this view', hlpGo: 'Go to the view', hlpNone: 'Nothing matches the search.',
+    hs_start: 'Getting started', hs_start_i: 'OPlanFeu keeps the lighting dossier of a show or a venue: patch, positions, plot, 3D, rigging, power, DMX and network, inventory, labels, then a complete printable dossier. <b>Open</b>: drop an MVR (WYSIWYG, Capture, grandMA3…), a patch CSV or an OPlanFeu dossier on the Dossier panel, or use the Shows view. <b>Work</b>: the views of the left menu build on each other; every table sorts (click a header) and filters. <b>Get help</b>: hover a button for its tooltip, click a <b>?</b> for the full explanation, or press <kbd>?</kbd> to open this window. Everything stays in the browser: nothing is sent to a server.',
+    hs_shows: 'Shows and console', hs_shows_i: 'The Shows view is the home page: dossiers kept in this browser, opening a file, and preparing a base show for the console (grandMA2) from the dossier.',
+    hs_fixtures: 'Patch', hs_fixtures_i: 'The patch table: one row per fixture (Fix ID, type, mode, address, position, layer, power line, gel…). Ticking rows opens the bulk edit bar (value, numbering, consecutive lines, delete). The Patch sheet tab lays the patch out on printable A4/A3 pages, with its views (by position, layer, universe…).',
+    hs_plan: 'Plot', hs_plan_i: 'The scaled lighting plot, seen from above, below, the front or a side. Settings (view, scale, A3/A4 size, orientation, symbols, labels) are in the boxes above the plot; “Save as view” keeps a setting for the complete dossier. Labels and bar names can be dragged.',
+    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier.',
+    hs_syno: 'Diagrams', hs_syno_i: 'Two diagrams built from the dossier: power (boards, dimmers, lines and arrivals) and network and DMX (consoles, switches, nodes, splitters and DMX lines). Edit them directly: click to edit, drag to move, “New line” or “Connect” to draw. A3/A4 size and orientation in the Page box. Beyond 12 lines on one source, lines going to the same place are grouped into one cable.',
+    hs_rigging: 'Rigging and loads', hs_rigging_i: 'Rigging points (bars, trusses, floor…) with height, length and WLL, the computed load and an alert when exceeded; bar head labels, with the ruler giving each fixture’s place from the centre line.',
+    hs_elec: 'Power', hs_elec_i: 'Boards, dimmers and power lines: phase, rating, type (dimmed or direct), arrival point. The load of each line and phase is computed from the fixtures plugged in (type power).',
+    hs_net: 'DMX and network', hs_net_i: 'Consoles, universes, network devices (nodes, switches, splitters…), links (Ethernet, fibre, DMX) and device models. This feeds the network diagram and network labels.',
+    hs_inventory: 'Types and inventory', hs_inventory_i: 'Fixture types of the dossier: quantity, power, weight, modes, 3D shape, GDTF profile (3D button to see the shape). The venue stock and the gap with the stock tell what is missing.',
+    hs_labels: 'Labels', hs_labels_i: 'Printable labels: fixtures (adhesive sheet or paper), bar heads, power (boards and lines), DMX (start and end) and network (devices).',
+    hs_dossier: 'Complete dossier', hs_dossier_i: 'One document with cover, contents and the ticked parts (plot, patch, loads, power, diagrams, DMX, inventory…), to print or save as PDF.',
+    hs_save: 'Backup', hs_save_i: 'Every change is kept in this browser. <kbd>Ctrl</kbd> + <kbd>S</kbd> keeps a version right away; “Save the dossier (.json)” makes a file to share.',
+    hs_print: 'Printing', hs_print_i: 'The “Print the displayed view” button prints the current page. For a PDF: choose “Save as PDF” in the print dialog.',
+    hs_keys: 'Shortcuts', hs_keys_i: '<kbd>?</kbd> or <kbd>F1</kbd>: this help. <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>: undo / redo. <kbd>Ctrl</kbd> + <kbd>S</kbd>: keep a version. <kbd>Esc</kbd>: cancel drawing or selection in diagrams, close a window. In 3D: drag to turn, wheel to zoom, right click to pan.',
     rvPoints: 'Points and loads', rvHeads: 'Bar head labels', hdFormat: 'Size', hdSol: 'Include the floor and points without fixtures', hdHint: 'One label per rigging point, to fix at the head of the bar: load and WLL, fixtures in x order with their patch, power and DMX lines landing on the point.',
     hdCmu: 'WLL', hdLoad: 'Load', hdFix: 'Fixtures', hdAcc: 'accessories', hdExtra: 'extra', hdH: 'h', hdL: 'L', hdElec: 'Power lines', hdDmx: 'DMX lines', hdNone: '—', hdCh: 'Fix.', hdType: 'Type', hdPatch: 'Patch', hdLine: 'Line', hdDmxL: 'DMX', hdGel: 'Gel', hdNoCmu: 'WLL ?', hdXdir: 'x →', hdAxis: 'AXIS', hdJ: 'SR', hdCote: 'At', hdC: 'SL', hdLow: 'low', hdHigh: 'high', hdRuler: 'Ruler: fixture places on the point (m, 0 = centre line)',
     hdPrint: 'Print the labels', noHeads: 'No rigging point to label.',
@@ -1008,7 +1075,7 @@ const I18N = {
     maLayerNo: 'Layer no.', maGroupStart: 'First group', maLayoutNo: 'Layout no.', maLayoutScale: 'Cells per metre', maPresetStart: 'First preset', maAll: 'All',
     maWarnLib: n => `${n} type(s) without library file: import them by hand at the given number before running the plugin.`, maWarnId: n => `${n} fixture(s) without a numeric Fix ID or Channel ID: skipped.`, maWarnUnp: n => `${n} fixture(s) without address: created unpatched.`, maWarnAll: 'Presets are stored on the “All” group: tick it.',
     maDownload: 'Download the show (.zip)', maHowTitle: 'On the console', maHow: ['Copy the zip content to the root of a USB key (gma2 folder), or into the onPC gma2 folder.', 'Open an empty show (NewShow); if the files are on the key, select it as drive (Backup, or SelectDrive).', 'Import the plugin into an empty pool cell, not cell 1 (a new show holds MA’s demo plugin there): cd Plugin, then Import "oplanfeu_…" At 2, then cd /.', 'Run: Plugin 2. In an empty show it asks nothing; details are in the System Monitor and importexport/oplanfeu_log.txt (onPC).', 'If a fixture type is not found, the plugin stops without creating anything and lists close library names (System Monitor, and importexport/oplanfeu_log.txt on onPC): fix the name here, download again, run again.'],
-    sb_full: 'Complete', sb_pos: 'By position', sb_layer: 'By layer', sb_univ: 'By universe', sb_sum: 'Summaries', sbContent: 'Sheet content', sbPage: 'Page layout', sbViews: 'Views', seTitle: 'Links and devices', seAuto: 'Automatic layout', seAutoAsk: 'Put every device and cable of the diagram back to its automatic place?', seConnect: 'Connect two devices:', seLink_eth: 'Ethernet', seLink_fiber: 'Fibre', seLink_dmx: 'DMX', seStep1: 'click the start device (Esc to cancel)', seStep2: a => `from: ${a} — click the device or position to connect`, seHint: 'Click a cable or a device in the diagram to edit it. Drag a box to move it, a cable to move its vertical run. To add a link, pick its type then click the two devices: it takes their first free ports.', seDel: 'Delete link', seToPos: 'or to the position', seDesel: 'Deselect', setBox: 'Settings and help', helpBox: 'Help', labDocBox: 'Language and grouping', plDraw: 'Drawing', plFixBox: 'Shown fixtures', sbSums: 'Summaries', sbPatch: 'Patch', sbOther: 'Other',
+    sb_full: 'Complete', sb_pos: 'By position', sb_layer: 'By layer', sb_univ: 'By universe', sb_sum: 'Summaries', sbContent: 'Sheet content', sbPage: 'Page layout', sbViews: 'Views', seTitle: 'Links and devices', seAuto: 'Automatic layout', seAutoAsk: 'Put every device and cable of the diagram back to its automatic place?', seConnect: 'Connect two devices:', seLink_eth: 'Ethernet', seLink_fiber: 'Fibre', seLink_dmx: 'DMX', seStep1: 'click the start device (Esc to cancel)', seStep2: a => `from: ${a} — click the device or position to connect`, seHint: 'Click a cable or a device in the diagram to edit it. Drag a box to move it, a cable to move its vertical run. To add a link, pick its type then click the two devices: it takes their first free ports.', seDel: 'Delete link', seToPos: 'or to the position', seDesel: 'Deselect', setBox: 'Settings', helpBox: 'Help', labDocBox: 'Language and grouping', plDraw: 'Drawing', plFixBox: 'Shown fixtures', sbSums: 'Summaries', sbPatch: 'Patch', sbOther: 'Other',
     sbHint: 'Printable patch sheet, A3 or A4, landscape or portrait. As for the plot: a starting view, then custom views (content, format, hidden fixtures) to show or not in the full dossier.',
     sbBaseHint: 'Starting view: choosing it resets everything (content, format, hidden fixtures). “New view” creates a custom view from it, kept as you edit.',
     sbCartHint: 'The title block (title, venue, date, person in charge, note lines) and the sheet language are set in the full dossier.',
@@ -1076,6 +1143,7 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   $('#lang').value = LANG;
 }
 
@@ -1550,7 +1618,7 @@ function bkStatus() {
   else if (BK.handle) txt = BK.dirty ? t('bkSaving') : t('bkOnDisk', BK.handle.name, BK.diskAt ? hm(BK.diskAt) : '');
   else if (!FSA && BK.dirty && Date.now() - Math.max(lastDl, BK.firstChange || 0) > DL_REMIND) { cls = 'warn'; txt = t('bkRemind'); }
   else txt = t('bkInBrowser', BK.browserAt ? hm(BK.browserAt) : '');
-  top.className = 'bkstate ' + cls; top.innerHTML = `<button type="button" data-bk="open" title="${x(t('bkTitle'))}">${cls === 'ok' ? '✓' : '!'} ${x(txt)}</button>`;
+  top.className = 'bkstate ' + cls; top.innerHTML = `<button type="button" data-bk="open" title="${x(txt + ' — ' + t('bkTitle'))}">${cls === 'ok' ? '✓' : '!'} ${x(txt)}</button>`;
   const line = (ok, label, val, btns) => `<div class="bkline"><i class="${ok}"></i><div><b>${x(label)}</b><br><span>${val}</span>${btns ? `<div class="bkbtns">${btns}</div>` : ''}</div></div>`;
   const b = (k, lab, cl = '') => `<button type="button" class="minibtn ${cl}" data-bk="${k}">${x(lab)}</button>`;
   box.innerHTML =
@@ -4620,7 +4688,7 @@ function planViewStrip() {
 <div class="pvrow"><span class="pvlab">${x(t('pvMine'))}</span>${mine}<button type="button" class="pvchip add" data-pvnew="1">+ ${x(t('pvNew'))}</button></div>
 ${cur ? `<div class="pvrow pvcur"><span class="pvlab"></span><b>${x(cur.name)}</b><small>${x(t('pvFrom', t('pv_' + (cur.settings.view === 'side' ? 'cour' : cur.settings.view || 'top'))))} · ${x(t('pvAuto'))}</small>
 <label><input type="checkbox" data-pvdos="1"${cur.inDossier ? ' checked' : ''}> ${x(t('pvInDos'))}</label><button type="button" class="minibtn" data-pvren="1">${x(t('vwRen'))}</button><button type="button" class="minibtn" data-pvdup="1">${x(t('shDup'))}</button><button type="button" class="minibtn x" data-pvdel="1">${x(t('vwDel'))}</button></div>`
-      : `<div class="pvrow pvcur"><span class="pvlab"></span><small>${x(t('pvBaseHint'))}</small></div>`}</div>`;
+      : `<div class="pvrow pvcur"><span class="pvlab"></span><small class="helptext">${x(t('pvBaseHint'))}</small></div>`}</div>`;
 }
 // la vue personnalisée ouverte suit chaque modification (réglages, éléments masqués, étiquettes)
 function planViewSync() {
@@ -4674,7 +4742,7 @@ function zoneEditor() {
 <label>${x(t(ax[0]))} ${x(t('zFrom'))} ${f('x0', Z.x0)} ${x(t('zTo'))} ${f('x1', Z.x1)} m</label>
 <label>${x(t(ax[1]))} ${x(t('zFrom'))} ${f('y0', Z.y0)} ${x(t('zTo'))} ${f('y1', Z.y1)} m</label>
 <label>${x(t('zW'))} ${f('w', Z.x1 - Z.x0)} m</label><label>${x(t('zH'))} ${f('h', Z.y1 - Z.y0)} m</label>
-<button type="button" class="minibtn x" id="plZoneClear">${x(t('zoneClear'))}</button><small>${x(t('zoneHint'))}</small></div>`;
+<button type="button" class="minibtn x" id="plZoneClear">${x(t('zoneClear'))}</button><small class="helptext">${x(t('zoneHint'))}</small></div>`;
 }
 function renderPlanView() {
   const P = state.plan, o = (vals, cur, lab) => vals.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(lab(v))}</option>`).join('');
@@ -5844,7 +5912,7 @@ function renderInventory() {
 <td class="ro num">${miss === null ? '' : miss ? `<span class="missing">${miss}</span>` : '<span class="okv">✓</span>'}</td>
 <td class="w-unit">${inp('weight', ty.weight)}</td><td class="w-unit">${inp('power', ty.power)}</td>
 <td style="white-space:nowrap"><select class="c" data-t="${esc(k)}" data-f="shape">${['auto', 'gdtf', ...SHAPE_KINDS].map(v => `<option value="${v}"${v === (ty.shape || 'auto') ? ' selected' : ''}>${esc(v === 'auto' ? t('shAuto', t('sh_' + shapeGuess(ty.name))) : t('sh_' + v))}</option>`).join('')}</select>
-${['barre', 'blinder', 'strobe', 'video', 'fog', 'cube'].includes(ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)) ? `<input class="c box" data-t="${esc(k)}" data-f="shapeLen" inputmode="decimal" style="width:3.6em" title="${esc(t('shLen'))}" placeholder="cm" value="${ty.shapeLen ?? ''}">` : ''}</td>
+${['barre', 'blinder', 'strobe', 'video', 'fog', 'cube'].includes(ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)) ? `<input class="c box" data-t="${esc(k)}" data-f="shapeLen" inputmode="decimal" style="width:3.6em" title="${esc(t('shLenTip', SHAPE_LEN[ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)] || 30))}" placeholder="${SHAPE_LEN[ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)] || 30} cm" value="${ty.shapeLen ?? ''}">` : ''}</td>
 <td class="ro">${ty.gdtfData ? `<span class="gdtfok" title="${esc(ty.gdtf || '')}">✓ GDTF</span><button type="button" class="minibtn noprint" data-gdtf-get="${esc(k)}">${esc(t('gdtfGet'))}</button>` : `<button type="button" class="minibtn noprint" data-gdtf-add="${esc(k)}">${esc(t('gdtfAdd'))}</button>`}</td></tr>`;
   }).join('');
   $('#count').textContent = t('count', state.d.fixtures.length, state.d.fixtures.length);
@@ -5854,8 +5922,174 @@ ${['barre', 'blinder', 'strobe', 'video', 'fog', 'cube'].includes(ty.shape && ty
 <td class="ro num">${tm ? `<span class="missing">${tm}</span>` : ''}</td><td class="ro num">${tw ? fmtNum(tw) + ' kg' : ''}</td><td class="ro num">${tp ? fmtNum(tp) + ' W' : ''}</td><td></td><td></td></tr></tbody></table></div>`;
 }
 const TAB_KEYS = { shows: 'tabShows', syno: 'tabSyno', labels: 'tabLabels', fixtures: 'tabFixtures', plan: 'tabPlan', v3d: 'tab3d', rigging: 'tabRigging', elec: 'tabElec', net: 'tabNet', inventory: 'tabInventory', dossier: 'tabDossier' };
+// ───────────── aide : info-bulles partout, « ? » à la place des textes d'aide, et une section Aide ─────────────
+// Les textes d'aide des vues (paragraphes .hint) deviennent un bouton « ? » : survol = info-bulle, clic = section Aide.
+// Le premier texte d'une vue passe dans le « ? » de la barre du haut ; les autres se rangent dans le titre de leur boîte.
+const HELP_SECTIONS = [
+  { id: 'start', keys: [] },
+  { id: 'shows', tab: 'shows', keys: ['shOpenHint', 'shConsoleHint', 'maHint', 'maTypesHint', 'gdDlgHint', 'pluginsHint'] },
+  { id: 'fixtures', tab: 'fixtures', keys: ['sbBaseHint', 'sbCartHint', 'hideHint', 'lbHint', 'doHeadHint'] },
+  { id: 'plan', tab: 'plan', keys: ['plHint', 'pvBaseHint', 'plDragHint', 'zoneHint', 'lgHint'] },
+  { id: 'v3d', tab: 'v3d', keys: ['v3Hint', 'v3DblHint'] },
+  { id: 'syno', tab: 'syno', keys: ['nsHint', 'seHint', 'esHint'] },
+  { id: 'rigging', tab: 'rigging', keys: ['rgHint', 'hdHint'] },
+  { id: 'elec', tab: 'elec', keys: ['elHint', 'dmHint'] },
+  { id: 'net', tab: 'net', keys: ['conHint', 'unHint', 'netHint', 'dmxHint', 'mdHint', 'dvSplitHint', 'dvLinksHint'] },
+  { id: 'inventory', tab: 'inventory', keys: ['invHint', 'gdHint', 'gdPowered', 'pcHint', 'ecHint'] },
+  { id: 'labels', tab: 'labels', keys: ['labDmxHint', 'labHint', 'lbNetHint', 'lcHint', 'lbAdhHint'] },
+  { id: 'dossier', tab: 'dossier', keys: ['dosHint', 'dosFmtHint', 'cartHint'] },
+  { id: 'save', keys: ['bkDlgHint', 'bkArchiveHint'] },
+  { id: 'print', keys: ['printHintDoc'] },
+  { id: 'keys', keys: [] },
+];
+const HELP_KEYS = HELP_SECTIONS.flatMap(s => s.keys);
+// sous-titre de chaque texte dans la section Aide : la sous-vue d'où il vient
+const HELP_LBL = { conHint: 'nvConsole', unHint: 'nvUniv', netHint: 'nvNet', dmxHint: 'nvDmx', mdHint: 'nvModels', rgHint: 'rvPoints', hdHint: 'rvHeads', invHint: 'iv_inv', gdHint: 'iv_gdtf', pcHint: 'iv_parc', ecHint: 'iv_ecart',
+  labDmxHint: 'lv_dmx', labHint: 'lv_elec', lbNetHint: 'lv_net', nsHint: 'sv_net', seHint: 'sv_net', esHint: 'sv_elec', lbHint: 'lv_fx', lcHint: 'lv_fx', lbAdhHint: 'lv_fx' };
+const helpPlain = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+let HELP_TXT = { lang: '', list: [] };
+function helpKeyOf(el) {
+  if (HELP_TXT.lang !== LANG) HELP_TXT = { lang: LANG, list: HELP_KEYS.map(k => [k, helpPlain(t(k))]).filter(([, v]) => v.length > 8).sort((a, b) => b[1].length - a[1].length) };
+  const tx = helpPlain(el.textContent);
+  const hit = HELP_TXT.list.find(([, v]) => tx === v || tx.startsWith(v));
+  return hit ? hit[0] : null;
+}
+const helpSecOf = k => (HELP_SECTIONS.find(s => s.keys.includes(k)) || HELP_SECTIONS[0]).id;
+const hlpBtn = k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hlp noprint'; b.dataset.help = k; b.textContent = '?'; b.setAttribute('aria-label', t('hlpAria')); return b; };
+const VIEWHELP = { key: null };
+function updateViewHelp() {
+  const b = $('#viewHelp'); if (!b) return;
+  if (VIEWHELP.key) b.dataset.help = VIEWHELP.key; else delete b.dataset.help;
+  b.dataset.helpsec = (HELP_SECTIONS.find(s => s.tab === (state.d ? state.tab : 'shows')) || HELP_SECTIONS[0]).id;
+}
+function helpify(root) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('p.hint, p.hint2, .plhint, small.helptext').forEach(p => {
+    if (p.closest('#helpDlg, #tip')) return;
+    const k = helpKeyOf(p); if (!k) return;
+    const extras = [...p.querySelectorAll('a, button')];
+    const leftover = () => { if (extras.length) { const d = document.createElement('div'); d.className = 'hlpx noprint'; extras.forEach(x => d.appendChild(x)); p.replaceWith(d); } else p.remove(); };
+    const inView = p.closest('#view');
+    const boxed = p.closest('details, dialog, table, .seedit, fieldset, .ccard, .phead, .dpage, .labs, .cartedit, .shopen, .shtop, .cfgcols');
+    if (inView && !boxed && !VIEWHELP.key) { VIEWHELP.key = k; updateViewHelp(); leftover(); return; }
+    // dans une boîte : le « ? » va dans son titre (sommaire d'une boîte, titre qui précède, titre de la fenêtre)
+    let host = null; const det = p.closest('details');
+    if (det) host = det.querySelector(':scope > summary');
+    if (!host) { let e = p.previousElementSibling; while (e && !/^H[1-6]$/.test(e.tagName) && !e.matches('.shk, legend')) e = e.previousElementSibling; host = e; }
+    if (!host && p.parentElement && p.parentElement.closest('fieldset')) host = p.parentElement.closest('fieldset').querySelector('legend');
+    if (!host) { const dlg = p.closest('dialog'); if (dlg) host = dlg.querySelector('.bkhead h2, h2, h3'); }
+    if (!host && inView && VIEWHELP.key === k) { leftover(); return; }
+    if (!host) { const b = hlpBtn(k); b.classList.add('hlpinline'); p.before(b); leftover(); return; }
+    if (!host.querySelector(`.hlp[data-help="${k}"]`)) host.appendChild(hlpBtn(k));
+    leftover();
+  });
+}
+let HELP_PEND = false;
+const helpObs = new MutationObserver(() => { if (HELP_PEND) return; HELP_PEND = true; queueMicrotask(() => { HELP_PEND = false; helpify(document.body); }); });
+helpObs.observe(document.body, { childList: true, subtree: true });
+// ── info-bulles : tout ce qui a un title (ou data-tip) et les « ? » ; au doigt, un appui affiche la bulle ──
+const TIP = { el: null, timer: 0, cur: null, pin: false };
+function tipEl() {
+  if (!TIP.el) { TIP.el = document.createElement('div'); TIP.el.id = 'tip'; TIP.el.setAttribute('role', 'tooltip'); document.body.appendChild(TIP.el); }
+  // dans une fenêtre ouverte (dialog modal), la bulle doit être dans la fenêtre pour passer au-dessus
+  const dlg = [...document.querySelectorAll('dialog[open]')].pop(), host = dlg || document.body;
+  if (TIP.el.parentElement !== host) host.appendChild(TIP.el);
+  return TIP.el;
+}
+function tipTarget(el) {
+  const g = el && el.closest && el.closest('[data-help], [data-tip], [title]');
+  if (!g || g.closest('#tip') || g.tagName === 'svg' || g instanceof SVGElement || g === document.documentElement) return null;
+  if (g.hasAttribute('title')) { const v = g.getAttribute('title'); g.removeAttribute('title'); if (v) { g.dataset.tip = v; if (!g.textContent.trim() && !g.getAttribute('aria-label')) g.setAttribute('aria-label', v); } }
+  if (!g.dataset.help && g.dataset.tip && helpPlain(g.innerText || '') === helpPlain(g.dataset.tip)) return null;
+  return g.dataset.help || g.dataset.tip || g.id === 'viewHelp' ? g : null;
+}
+function tipShow(g, pin) {
+  const el = tipEl(), k = g.dataset.help;
+  if (k) el.innerHTML = `<div>${t(k)}</div><div class="tipmore">${pin ? `<button type="button" class="tiplink" data-helpopen="${esc(k)}">${esc(t('hlpMore'))} →</button>` : esc(t('hlpClick'))}</div>`;
+  else if (g.id === 'viewHelp') el.innerHTML = `<div>${esc(t('hlpView'))}</div>`;
+  else el.textContent = g.dataset.tip;
+  el.classList.toggle('pin', !!pin); el.classList.toggle('help', !!k);
+  el.style.left = '0px'; el.style.top = '0px'; el.classList.add('on');
+  const r = g.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  let x = r.left + r.width / 2 - w / 2, y = r.bottom + 8;
+  if (y + h > vh - 6) y = r.top - h - 8;
+  x = Math.max(6, Math.min(vw - w - 6, x)); y = Math.max(6, y);
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  TIP.cur = g; TIP.pin = !!pin;
+}
+function tipHide() { clearTimeout(TIP.timer); TIP.cur = null; TIP.pin = false; if (TIP.el) TIP.el.classList.remove('on', 'pin'); }
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch' || TIP.pin) return;
+  const g = tipTarget(e.target); if (!g || g === TIP.cur) return;
+  clearTimeout(TIP.timer); if (TIP.cur) tipHide();
+  TIP.timer = setTimeout(() => { if (g.isConnected) tipShow(g); }, g.dataset.help || g.id === 'viewHelp' ? 120 : 450);
+});
+document.addEventListener('pointerout', e => {
+  if (TIP.pin) return;
+  const g = e.target.closest && e.target.closest('[data-help], [data-tip]');
+  if (g && (!e.relatedTarget || !g.contains(e.relatedTarget))) tipHide();
+});
+document.addEventListener('focusin', e => { const g = e.target.matches && e.target.matches(':focus-visible') ? tipTarget(e.target) : null; if (g) tipShow(g); });
+document.addEventListener('focusout', () => { if (!TIP.pin) tipHide(); });
+window.addEventListener('scroll', () => { if (!TIP.pin) tipHide(); }, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && TIP.cur) tipHide();
+  // « ? » ou F1 : l'aide (hors des champs de saisie)
+  if ((e.key === 'F1' || (e.key === '?' && !(e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')))) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openHelp(); }
+});
+// clic sur un « ? » : la section Aide (au doigt : la bulle d'abord, avec un lien vers l'aide)
+document.addEventListener('pointerdown', e => { TIP.touch = e.pointerType === 'touch'; if (TIP.pin && !(e.target.closest && e.target.closest('#tip'))) tipHide(); }, true);
+document.addEventListener('click', e => {
+  const o = e.target.closest && e.target.closest('[data-helpopen]');
+  if (o) { e.preventDefault(); tipHide(); openHelp(o.dataset.helpopen); return; }
+  const h = e.target.closest && e.target.closest('.hlp, #viewHelp, #navHelp');
+  if (!h) return;
+  e.preventDefault(); e.stopPropagation();
+  if (TIP.touch && h.dataset.help && !(TIP.pin && TIP.cur === h)) { tipShow(h, true); return; }
+  tipHide(); openHelp(h.dataset.help, h.dataset.helpsec);
+}, true);
+// ── la section Aide : une fenêtre avec un sommaire, une recherche, et le texte de chaque vue ──
+function helpBody(q) {
+  const words = helpPlain(q).toLowerCase().split(' ').filter(Boolean);
+  const keep = txt => !words.length || words.every(w => helpPlain(txt).toLowerCase().includes(w));
+  return HELP_SECTIONS.map(S => {
+    const intro = t('hs_' + S.id + '_i'), paras = [intro, ...S.keys.map(k => t(k))].filter(Boolean);
+    const list = paras.filter(keep);
+    if (!list.length && !keep(t('hs_' + S.id))) return '';
+    const go = S.tab && state.d && S.tab !== state.tab ? `<button type="button" class="minibtn" data-gotab="${S.tab}">${esc(t('hlpGo'))} →</button>` : '';
+    return `<section id="hs-${S.id}" data-sec="${S.id}"><h3>${esc(t('hs_' + S.id))} ${go}</h3>${list.map((x, i) => { if (i === 0 && x === intro) return `<p class="hsintro">${x}</p>`; const k = S.keys[paras.indexOf(x) - 1] || ''; return `<p data-k="${esc(k)}">${HELP_LBL[k] ? `<b class="hslbl">${esc(t(HELP_LBL[k]))}</b> ` : ''}${x}</p>`; }).join('')}</section>`;
+  }).join('') || `<p class="hint2">${esc(t('hlpNone'))}</p>`;
+}
+function openHelp(key, sec) {
+  const dlg = $('#helpDlg');
+  $('#helpNav').innerHTML = HELP_SECTIONS.map(S => `<button type="button" data-hsec="${S.id}">${esc(t('hs_' + S.id))}</button>`).join('');
+  $('#helpQ').value = ''; $('#helpBody').innerHTML = helpBody('');
+  if (!dlg.open) dlg.showModal();
+  const id = sec || (key ? helpSecOf(key) : (HELP_SECTIONS.find(s => s.tab === (state.d ? state.tab : 'shows')) || HELP_SECTIONS[0]).id);
+  helpGo(id, key);
+}
+function helpGo(id, key) {
+  document.querySelectorAll('#helpNav button').forEach(b => b.classList.toggle('on', b.dataset.hsec === id));
+  const s = $('#hs-' + id); if (!s) return;
+  $('#helpBody').scrollTop = s.offsetTop - $('#helpBody').offsetTop - 4;
+  document.querySelectorAll('#helpBody .hlit').forEach(p => p.classList.remove('hlit'));
+  const p = key && s.querySelector(`p[data-k="${key}"]`); if (p) p.classList.add('hlit');
+}
+$('#helpDlg').addEventListener('click', e => {
+  if (e.target.id === 'helpClose' || e.target === $('#helpDlg')) return $('#helpDlg').close();
+  const b = e.target.closest('[data-hsec]'); if (b) return helpGo(b.dataset.hsec);
+  const g = e.target.closest('[data-gotab]'); if (g && state.d) { $('#helpDlg').close(); state.tab = g.dataset.gotab; store.set('tab', state.tab); render(); }
+});
+$('#helpQ').addEventListener('input', e => { $('#helpBody').innerHTML = helpBody(e.target.value); $('#helpBody').scrollTop = 0; });
+$('#helpBody').addEventListener('scroll', () => {   // le sommaire suit la lecture
+  const top = $('#helpBody').getBoundingClientRect().top + 30;
+  let cur = null; document.querySelectorAll('#helpBody section').forEach(s => { if (s.getBoundingClientRect().top <= top) cur = s.dataset.sec; });
+  if (cur) document.querySelectorAll('#helpNav button').forEach(b => b.classList.toggle('on', b.dataset.hsec === cur));
+});
+
 function render() {
   $('#pagesize').textContent = '';
+  VIEWHELP.key = null; tipHide();
   $('#viewTitle').textContent = t(TAB_KEYS[state.d ? state.tab : 'shows'] || 'tabFixtures');
   $('#viewSub').textContent = state.d ? [state.d.meta.titre, state.d.meta.lieu].filter(Boolean).join(' — ') : '';
   if (V3.running && state.tab !== 'v3d') v3Stop();
@@ -5864,7 +6098,7 @@ function render() {
   $('#filters').style.visibility = state.d ? '' : 'hidden';
   ['#q', '#fPos', '#fType'].forEach(s => { $(s).style.display = state.tab === 'fixtures' && patchView() === 'table' ? '' : 'none'; });
   // pas de dossier ouvert : la page des shows (ouvrir, retrouver) tient lieu d'accueil
-  if (!state.d || state.tab === 'shows') { $('#bulk').classList.remove('on'); ['#q', '#fPos', '#fType'].forEach(s => { $(s).style.display = 'none'; }); renderShows(); return; }
+  if (!state.d || state.tab === 'shows') { $('#bulk').classList.remove('on'); ['#q', '#fPos', '#fType'].forEach(s => { $(s).style.display = 'none'; }); renderShows(); updateViewHelp(); helpify($('#view')); return; }
   refreshFilters(); refreshBulk();
   if (state.tab === 'rigging') renderRigging();
   else if (state.tab === 'elec') renderElec();
@@ -5878,22 +6112,22 @@ function render() {
   else renderFixtures();
   // tous les tableaux, sauf celui du Patch (il a déjà son tri et ses filtres) et les documents à imprimer
   if (!(state.tab === 'fixtures' && patchView() === 'table') && state.tab !== 'dossier') tableTools();
+  updateViewHelp(); helpify($('#view'));
 }
 // vues en tableau : l'aide et les paramètres (tension, protocole…) passent dans une boîte rétractable « Réglages et aide »
 // au-dessus du tableau ; les boutons d'action restent visibles dans une barre
 function cfgize() {
   const V = $('#view'); if (!V || V.querySelector(':scope > .cfgbar')) return;
-  const hint = V.querySelector(':scope > p.hint'); if (!hint) return;
+  const hint = V.querySelector(':scope > p.hint'), set0 = hint ? hint.nextElementSibling : V.querySelector(':scope > .settings'); if (!hint && !set0) return;
   const on = V.querySelector('.subtabs button.on'), sub = on ? Object.values(on.dataset)[0] || '' : '';
   const id = `${state.tab}:${sub}:help`;
-  let set = hint.nextElementSibling; if (!set || !set.classList.contains('settings')) set = null;
+  let set = set0; if (!set || !set.classList.contains('settings')) set = null;
   const params = set ? [...set.children].filter(el => el.tagName === 'LABEL') : [];
   const sum = params.map(l => { const i = l.querySelector('select, input'); if (!i) return ''; if (i.type === 'checkbox') return ''; return i.tagName === 'SELECT' ? (i.selectedOptions[0] || {}).textContent || '' : i.value; }).filter(Boolean).join(' · ');
-  const wrap = document.createElement('div'); wrap.innerHTML = cfgBar(cfgBox(id, t(params.length ? 'setBox' : 'helpBox'), (params.length ? '<div class="cfgrow"></div>' : '') + `<p class="hint2"></p>`, sum));
+  const wrap = document.createElement('div'); wrap.innerHTML = cfgBar(params.length ? cfgBox(id, t('setBox'), '<div class="cfgrow"></div>', sum) : '');
   const bar = wrap.firstElementChild, body = bar.querySelector('.cfgbody');
   if (params.length) { const row = body.querySelector('.cfgrow'); params.forEach(l => row.appendChild(l)); }
-  body.querySelector('.hint2').innerHTML = hint.innerHTML;
-  hint.replaceWith(bar);
+  if (hint) { helpify(V); } (set || V.firstElementChild).before(bar);
   // les boutons d'action à droite, sur la ligne des boîtes
   if (set) { set.classList.add('noprint', 'cfgtools'); if (!set.querySelector('button, input, select')) set.remove(); else bar.appendChild(set); }
 }
@@ -6671,7 +6905,7 @@ function sheetViewStrip() {
 <div class="pvrow"><span class="pvlab">${x(t('pvMine'))}</span>${mine}<button type="button" class="pvchip add" data-svnew="1">+ ${x(t('pvNew'))}</button></div>
 ${cur ? `<div class="pvrow pvcur"><span class="pvlab"></span><b>${x(cur.name)}</b><small>${x(t('pvFrom', t('sb_' + (cur.base || 'full'))))} · ${x(t('pvAuto'))}</small>
 <label><input type="checkbox" data-svdos="1"${cur.inDossier ? ' checked' : ''}> ${x(t('pvInDos'))}</label><button type="button" class="minibtn" data-svren="1">${x(t('vwRen'))}</button><button type="button" class="minibtn" data-svdup="1">${x(t('shDup'))}</button><button type="button" class="minibtn x" data-svdel="1">${x(t('vwDel'))}</button></div>`
-      : `<div class="pvrow pvcur"><span class="pvlab"></span><small>${x(t('sbBaseHint'))}</small></div>`}</div>`;
+      : `<div class="pvrow pvcur"><span class="pvlab"></span><small class="helptext">${x(t('sbBaseHint'))}</small></div>`}</div>`;
 }
 // ───────────── réglages des vues : boîtes rétractables au-dessus de la vue, qui garde toute la largeur ─────────────
 // id « vue:boîte », ouverte ou fermée gardée d'une visite à l'autre ; résumé court dans le titre
