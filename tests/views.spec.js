@@ -1092,3 +1092,35 @@ test('aide : les textes d’aide deviennent des « ? » (info-bulle, section Aid
   await page.click('#tabs button[data-v=dossier]');
   await expect(page.locator('#view details[data-cfg="dos:cart"] > summary .hlp')).toHaveCount(1);
 });
+
+test('électricité : sabots, onduleurs et boîtiers de scène (prises), dans les tableaux et le schéma', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [{ id: 'p1', name: 'P1' }], consoles: [], dmxLines: [], netLinks: [], models: [], devices: [{ id: 'c1', name: 'MA2', kind: 'console', power: 2500 }],
+      boards: [{ id: 'b0', name: 'TGBT', supply: 'tri', amps: 250 }], lines: [{ id: 'l1', name: 'S1', board: 'TGBT', kind: 'direct', phase: 'tri', amps: 63 }, { id: 'l2', name: 'O1', board: 'TGBT', kind: 'direct', phase: 'L1', amps: 16 }] };
+  });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=elec]');
+  await page.click('#view [data-addbk=sabot]');
+  await page.click('#view [data-addbk=ups]');
+  await page.click('#addSbox');
+  const k = await page.evaluate(() => state.d.lieu.boards.map(b => [b.name, b.kind || 'board']));
+  expect(k).toEqual([['TGBT', 'board'], ['Sabot 1', 'sabot'], ['Onduleur 1', 'ups']]);
+  // onduleur 3000 VA / 2700 W alimentant une console de 2500 W puis 3000 W : surcharge
+  await page.evaluate(() => { const L = state.d.lieu; L.boards[1].line = 'S1'; L.boards[2].line = 'O1';
+    L.lines.push({ id: 'u1', name: 'U1', board: 'Onduleur 1', kind: 'direct', phase: 'L1', amps: 10 }, { id: 's1', name: 'S1-1', board: 'Sabot 1', kind: 'direct', phase: 'L2', amps: 16, dest: 'BS 1', socket: '2', plug: 'P17 16 A mono' });
+    L.devices[0].line = 'U1'; render(); });
+  expect(await page.evaluate(() => { const b = state.d.lieu.boards[2], R = boardLoad(b); return [Math.round(R.upsPct), R.over]; })).toEqual([93, false]);
+  await page.evaluate(() => { state.d.lieu.devices[0].power = 3000; render(); });
+  expect(await page.evaluate(() => boardLoad(state.d.lieu.boards[2]).over)).toBe(true);
+  // le boîtier liste ses prises ; renommer le boîtier suit dans les lignes
+  await expect(page.locator('#view tr:has(input[data-sbf=name])')).toContainText('2 : S1-1');
+  const nm = page.locator('#view input[data-sbf=name]'); await nm.fill('BS Jardin'); await nm.press('Tab');
+  expect(await page.evaluate(() => state.d.lieu.lines.find(l => l.id === 's1').dest)).toBe('BS Jardin');
+  // schéma : sabot, onduleur et boîtier ont leur boîte, la prise est notée à l'arrivée
+  await page.evaluate(() => { state.synView = 'elec'; state.d.lieu.settings.elecSyn = 'graph'; });
+  await page.click('#tabs button[data-v=syno]');
+  await expect(page.locator('.esyn [data-enode^="s:"]')).toHaveCount(1);
+  await expect(page.locator('.esyn .ptag', { hasText: 'P2 S1-1' })).toHaveCount(1);
+  await expect(page.locator('.esyn')).toContainText('Onduleur');
+  await expect(page.locator('.esyn')).toContainText('Boîtier de scène');
+});
