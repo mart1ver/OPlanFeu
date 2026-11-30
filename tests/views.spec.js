@@ -1124,3 +1124,34 @@ test('électricité : sabots, onduleurs et boîtiers de scène (prises), dans le
   await expect(page.locator('.esyn')).toContainText('Onduleur');
   await expect(page.locator('.esyn')).toContainText('Boîtier de scène');
 });
+
+test('baies : appareils rangés par U, emplacement de la baie dans la salle, plan de baie et recouvrements', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], consoles: [], dmxLines: [], netLinks: [], boards: [], lines: [],
+      models: [{ id: 'm1', name: 'SW24', kind: 'switch', eth: 24, ru: 1 }, { id: 'm2', name: 'N8', kind: 'node', eth: 1, dmxOut: 8, ru: 2 }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', model: 'SW24' }, { id: 'b', name: 'NODE1', kind: 'node', model: 'N8' }] };
+  });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=racks]');
+  await page.click('#addRack');
+  const loc = page.locator('#view input[data-o=racks][data-f=location]'); await loc.fill('Régie'); await loc.press('Tab');
+  // ranger les appareils dans la baie (onglet Appareils)
+  await page.click('#view .subtabs button[data-nv=net]');
+  await page.locator('#view tr:has(input[value=SW1]) select[data-f=rack]').selectOption('Baie 1');
+  await page.locator('#view tr:has(input[value=NODE1]) select[data-f=rack]').selectOption('Baie 1');
+  await expect(page.locator('#view tr:has(input[value=SW1]) input[data-f=location]')).toHaveAttribute('placeholder', 'Régie');
+  const u = page.locator('#view tr:has(input[value=NODE1]) input[data-f=rackU]'); await u.fill('12'); await u.press('Tab');
+  // NODE1 (2 U) posé à 12 dans une baie de 12 U : il déborde ; à 10 il tient, SW1 se place au premier U libre (12)
+  let R = await page.evaluate(() => { const L = rackLayout(state.d.lieu.racks[0]); return [L.occ, L.bad.size]; });
+  expect(R).toEqual([3, 1]);
+  await page.evaluate(() => { state.d.lieu.devices[1].rackU = 10; render(); });
+  R = await page.evaluate(() => { const L = rackLayout(state.d.lieu.racks[0]); return [L.bad.size, L.out.find(q => q.d.name === 'SW1').u]; });
+  expect(R).toEqual([0, 12]);
+  // renommer la baie : les appareils suivent ; l'étiquette réseau donne la baie et son emplacement
+  await page.click('#view .subtabs button[data-nv=racks]');
+  await expect(page.locator('#view .rackcard svg [data-rkdev]')).toHaveCount(2);
+  const nm = page.locator('#view input[data-o=racks][data-f=name]'); await nm.fill('Baie régie'); await nm.press('Tab');
+  expect(await page.evaluate(() => state.d.lieu.devices.map(d => d.rack))).toEqual(['Baie régie', 'Baie régie']);
+  expect(await page.evaluate(() => devPlace(state.d.lieu.devices[1]))).toBe('Baie régie U10 · Régie');
+});

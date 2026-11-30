@@ -556,6 +556,8 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
 .ccard .cstat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin-top: 12px; font-size: 13px; }
 .ccard .cstat > div { background: var(--bg); border-radius: 9px; padding: 8px 10px; } .ccard .cstat b { font-size: 15px; } .ccard .cstat small { display: block; color: var(--muted); font-size: 11.5px; }
 .ccard h3 { margin: 0 0 10px; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+.rackgrid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; } .rackcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.rackcard .rkh { display: flex; flex-direction: column; margin-bottom: 6px; } .rackcard .rkh span { font-size: 12px; color: var(--muted); }
 /* aide : « ? », info-bulles, fenêtre d'aide */
 .hlp { display: inline-grid; place-items: center; width: 17px; height: 17px; padding: 0; margin: 0 0 0 6px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: 700 10.5px/1 inherit; font-family: inherit; cursor: help; vertical-align: middle; flex: none; text-transform: none; letter-spacing: 0; }
 .hlp:hover, .hlp:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); outline: none; }
@@ -845,6 +847,7 @@ const I18N = {
     plOrient: 'Page', or_landscape: 'paysage', or_portrait: 'portrait', plLegEdit: 'Modifier…', lgTitle: 'Légende du plan', lgHint: 'Les réglages valent pour toutes les vues du plan de ce dossier. Décocher pour masquer une entrée, renommer en tapant, flèches pour l’ordre.', lgName: 'Titre de la légende', lgCounts: 'Afficher les quantités', lgMode: 'Afficher le mode', lgCh: 'Afficher le nombre de canaux', lgTypes: 'Types de projecteurs', lgVals: 'Regroupement de couleur', lgExtra: 'Entrées libres', lgExtraTitle: 'Titre des entrées libres', lgAdd: 'Ajouter une entrée', lgNotes: 'Notes sous la légende', lgReset: 'Revenir à la légende automatique', lgNoVals: 'La couleur des projecteurs est celle du type : choisir un autre regroupement (calque, position, univers…) dans les réglages du plan pour en avoir la liste ici.', lgSym_rect: 'carré', lgSym_circle: 'rond', lgSym_line: 'trait', lgSym_dash: 'pointillé', lgUp: 'Monter', lgDown: 'Descendre', zoneDraw: 'Zone à afficher', zoneDrawing: 'Tracer la zone sur le plan…', zoneDrawT: 'Cliquer-glisser sur le plan pour ne montrer qu’une zone (la scène, par exemple)', zoneTitle: 'Zone affichée', zFrom: 'de', zTo: 'à', zX: 'Jardin → cour', zY: 'Salle → lointain', zZ: 'Hauteur', zW: 'Largeur', zH: 'Hauteur de la zone', zoneClear: 'Tout le plan', zoneHint: 'mètres dans les axes de la vue (0 : axe, nez de scène, sol) ; « Zone à afficher » pour la retracer', pvBase: 'Vues de départ', pvMine: 'Mes vues', pvNew: 'Nouvelle vue', pvFrom: v => `à partir de : ${v}`, pvAuto: 'enregistrée au fil des modifications', pvInDos: 'dans le dossier', pvBaseHint: 'Vue de départ : la choisir remet tout à zéro (réglages, éléments masqués, étiquettes) ; ses réglages ne sont pas gardés. « Nouvelle vue » crée une vue personnalisée à partir d’elle (réglages, éléments masqués, étiquettes), à afficher ou non dans le dossier complet.', vwInDosShort: 'dans le dossier', plScaleSel: 'Échelle', plScaleAuto: 'normalisée (auto)', plScaleFit: 'ajustée à la page', plRot: 'Rotation', plRulers: 'Règles', plFitScale: s => `Ajusté à la page (≈ 1:${s})`, plFitHint: 'pas à l’échelle : mesurer avec les règles', plOver: s => `le dessin dépasse du cadre à cette échelle (tient au 1:${s})`, plOverZone: s => `la zone dépasse du cadre à cette échelle (tient au 1:${s})`, plScale: s => `Échelle 1:${s}`, plScaleHint: f => `à imprimer en ${f} paysage, taille réelle`, plLegend: 'Légende', plFix: 'projecteurs', plSchem: 'Les projecteurs n’ont pas de coordonnées (import CSV) : plan schématique, un rang par position.',
     plHint: "Plan coté à l’échelle, tiré du MVR : chaque projecteur est dessiné d’après sa forme (GDTF ou famille) vue depuis la vue choisie, avec son orientation, et les structures d’après leurs modèles. L’échelle est la plus grande échelle usuelle qui tient sur la page : imprimer en taille réelle, marges Aucune. Survoler un projecteur pour ses détails.",
     plTitle: v => ({ top: 'Plan feu', bottom: 'Plan feu — vu de dessous', front: 'Plan feu — face', back: 'Plan feu — vu du lointain', cour: 'Plan feu — vu de cour', side: 'Plan feu — vu de cour', jardin: 'Plan feu — vu de jardin' })[v] || 'Plan feu', pv_top: 'Dessus', pv_bottom: 'Dessous', pv_front: 'Face (vu de la salle)', pv_back: 'Lointain (vu de derrière)', pv_jardin: 'Jardin (vu de gauche)', pv_cour: 'Cour (vu de droite)', plJardin: 'JARDIN', plCour: 'COUR', plNone: 'Aucun projecteur à dessiner.', plShow: 'Afficher', plLabels: 'Étiquettes des projecteurs', plLabs: 'Étiquettes', plLabSize: 'Taille', plLabReset: 'replacer automatiquement', plDragHint: 'Glisser une étiquette (projecteur ou nom de perche) pour la déplacer (elle reste à sa place, point orange). Clic droit sur une étiquette : rotation de 45° (Maj + clic droit : dans l’autre sens). Double-clic sur un projecteur ou une structure pour le masquer.', plFixT: 'Projecteurs par type', plLabRot: 'Rotation', plOrigin: '0 plateau', plUp: 'LOINTAIN', plDown: 'SALLE', plFloor: 'sol',
+    nvRacks: 'Baies', rkHint: 'Les baies (racks) du lieu : nom, emplacement dans la salle (une position ou un texte : régie, plateau jardin…), hauteur en U. Chaque appareil de l’onglet Appareils se range dans une baie, à un U (le bas de l’appareil) ; sa hauteur vient de son modèle (1 U sinon). Sans U, il se place au premier U libre en partant du haut (en pointillé). Recouvrements et débordements sont signalés en rouge.', addRack: 'Ajouter une baie', newRack: 'Baie', rkName: 'Baie', rkLoc: 'Emplacement', rkUnits: 'Hauteur (U)', rkDevs: 'Appareils', rkOccT: 'U occupés', rkLines: 'Lignes élec.', rkNone: 'Aucune baie : « Ajouter une baie », puis range les appareils dans l’onglet Appareils (colonne Baie).', rkOcc: (a, b) => `${a} / ${b} U occupés`, rkFull: n => `Ne tiennent pas dans la baie : ${n}`, rkLoose: n => `${n} appareil(s) hors baie :`, delRackAsk: n => `Supprimer la baie ${n} ? Ses appareils sortent de la baie.`, dvRack: 'Baie · U',
     nvConsole: 'Console', conHint: "La ou les consoles du lieu (ou du spectacle) : modèle, nombre de paramètres de la licence, univers et ports, protocoles. OPlanFeu compare au patch du dossier. Les nombres de paramètres proposés sont ceux du manuel MA Lighting ; vérifie ceux de ta licence.",
     addConsole: 'Ajouter une console', newConsole: 'Console', delConsoleAsk: n => `Supprimer la console « ${n} » ?`,
     cnName: 'Nom', cnRole: 'Rôle', rMain: 'Principale', rBackup: 'Secours', rOnpc: 'onPC / préparation', rViz: 'Visualisation', rOther: 'Autre', cnModel: 'Modèle', cnParams: 'Paramètres de la console', cnExt: 'Extension', cnExtN: 'Nombre d’extensions', cnExtP: 'Paramètres par extension',
@@ -1010,6 +1013,7 @@ const I18N = {
     plOrient: 'Page', or_landscape: 'landscape', or_portrait: 'portrait', plLegEdit: 'Edit…', lgTitle: 'Plot legend', lgHint: 'These settings apply to every plot view of this dossier. Untick to hide an entry, type to rename, arrows to reorder.', lgName: 'Legend title', lgCounts: 'Show quantities', lgMode: 'Show the mode', lgCh: 'Show the channel count', lgTypes: 'Fixture types', lgVals: 'Colour grouping', lgExtra: 'Free entries', lgExtraTitle: 'Free entries title', lgAdd: 'Add an entry', lgNotes: 'Notes under the legend', lgReset: 'Back to the automatic legend', lgNoVals: 'Fixtures are coloured by type: pick another grouping (layer, position, universe…) in the plot settings to list it here.', lgSym_rect: 'square', lgSym_circle: 'dot', lgSym_line: 'line', lgSym_dash: 'dashed', lgUp: 'Up', lgDown: 'Down', zoneDraw: 'Area to show', zoneDrawing: 'Draw the area on the plot…', zoneDrawT: 'Click and drag on the plot to show only one area (the stage, for instance)', zoneTitle: 'Shown area', zFrom: 'from', zTo: 'to', zX: 'Stage right → left', zY: 'House → upstage', zZ: 'Height', zW: 'Width', zH: 'Area height', zoneClear: 'Whole plot', zoneHint: 'metres in the view axes (0: centre line, stage edge, floor); “Area to show” to redraw it', pvBase: 'Starting views', pvMine: 'My views', pvNew: 'New view', pvFrom: v => `from: ${v}`, pvAuto: 'saved as you edit', pvInDos: 'in the dossier', pvBaseHint: 'Starting view: choosing it resets everything (settings, hidden elements, labels); its settings are not kept. “New view” creates a custom view from it (settings, hidden elements, labels), to show or not in the full dossier.', vwInDosShort: 'in the dossier', plScaleSel: 'Scale', plScaleAuto: 'standard (auto)', plScaleFit: 'fit to page', plRot: 'Rotation', plRulers: 'Rulers', plFitScale: s => `Fit to page (≈ 1:${s})`, plFitHint: 'not to scale: measure with the rulers', plOver: s => `the drawing overflows the frame at this scale (fits at 1:${s})`, plOverZone: s => `the area overflows the frame at this scale (fits at 1:${s})`, plScale: s => `Scale 1:${s}`, plScaleHint: f => `print on ${f} landscape, actual size`, plLegend: 'Legend', plFix: 'fixtures', plSchem: 'The fixtures have no coordinates (CSV import): schematic plot, one row per position.',
     plHint: 'Scaled plot from the MVR: each fixture is drawn from its shape (GDTF or family) seen from the chosen view, with its orientation, and structures from their models. The scale is the largest usual scale that fits the page: print at actual size, margins None. Hover a fixture for its details.',
     plTitle: v => ({ top: 'Lighting plot', bottom: 'Lighting plot — from below', front: 'Lighting plot — front', back: 'Lighting plot — from upstage', cour: 'Lighting plot — from stage left', side: 'Lighting plot — from stage left', jardin: 'Lighting plot — from stage right' })[v] || 'Lighting plot', pv_top: 'Top', pv_bottom: 'Bottom', pv_front: 'Front (from the house)', pv_back: 'Back (from upstage)', pv_jardin: 'Stage right (from the left)', pv_cour: 'Stage left (from the right)', plJardin: 'STAGE RIGHT', plCour: 'STAGE LEFT', plNone: 'No fixture to draw.', plShow: 'Show', plLabels: 'Fixture labels', plLabs: 'Labels', plLabSize: 'Size', plLabReset: 'auto-place again', plDragHint: 'Drag a label (fixture or pipe name) to move it (it stays there, orange dot). Right-click a label: 45° rotation (Shift + right-click: the other way). Double-click a fixture or a structure to hide it.', plFixT: 'Fixtures by type', plLabRot: 'Rotation', plOrigin: 'stage 0', plUp: 'UPSTAGE', plDown: 'HOUSE', plFloor: 'floor',
+    nvRacks: 'Racks', rkHint: 'The venue racks: name, place in the room (a position or text: control room, stage left…), height in U. Each device of the Devices tab goes into a rack, at a U (the bottom of the device); its height comes from its model (1 U otherwise). Without a U it takes the first free U from the top (dashed). Overlaps and overflows are shown in red.', addRack: 'Add a rack', newRack: 'Rack', rkName: 'Rack', rkLoc: 'Location', rkUnits: 'Height (U)', rkDevs: 'Devices', rkOccT: 'Used U', rkLines: 'Power lines', rkNone: 'No rack: “Add a rack”, then put devices in it in the Devices tab (Rack column).', rkOcc: (a, b) => `${a} / ${b} U used`, rkFull: n => `Do not fit in the rack: ${n}`, rkLoose: n => `${n} device(s) outside racks:`, delRackAsk: n => `Delete rack ${n}? Its devices leave the rack.`, dvRack: 'Rack · U',
     nvConsole: 'Console', conHint: 'The console(s) of the venue (or show): model, licensed parameters, universes and ports, protocols. OPlanFeu compares them with the patch of the dossier. The suggested parameter counts come from the MA Lighting manual; check your own licence.',
     addConsole: 'Add a console', newConsole: 'Console', delConsoleAsk: n => `Delete the console “${n}”?`,
     cnName: 'Name', cnRole: 'Role', rMain: 'Main', rBackup: 'Backup', rOnpc: 'onPC / programming', rViz: 'Visualiser', rOther: 'Other', cnModel: 'Model', cnParams: 'Console parameters', cnExt: 'Extension', cnExtN: 'Number of extensions', cnExtP: 'Parameters per extension',
@@ -1430,7 +1434,8 @@ function ensureLieu(d) {
   d.lieu.settings = { accKg: 1.5, warnPct: 80, volts: 230, elWarnPct: 80, ...(d.lieu.settings || {}) };
   d.lieu.boards = d.lieu.boards || [];
   d.lieu.lines = d.lieu.lines || [];
-  d.lieu.sboxes = d.lieu.sboxes || [];   // boîtiers de scène : arrivées de lignes, une prise par ligne
+  d.lieu.sboxes = d.lieu.sboxes || [];
+  d.lieu.racks = d.lieu.racks || [];     // baies : appareils réseau et DMX rangés par U, à un emplacement de la salle   // boîtiers de scène : arrivées de lignes, une prise par ligne
   d.lieu.dmxLines = d.lieu.dmxLines || [];
   d.lieu.devices = d.lieu.devices || [];
   d.lieu.consoles = d.lieu.consoles || [];
@@ -3040,7 +3045,7 @@ function renderNetSyno() {
     const ty0 = by + (n.kind === 'splitter' || n.kind === 'console' || n.kind === 'dimmer' ? 3 : 0), L1 = lineBox(ty0 + 21, 13), L2 = lineBox(ty0 + 36, 10.5), L3 = lineBox(ty0 + 50, 10.5);
     const c0 = (n.cons || [])[0], m = c0 && conModel(c0);
     const l2p = [t('k' + (n.kind === 'src' ? 'other' : n.kind)), n.kind === 'merger' ? t('mg_' + (n.d.merge || 'htp')) : '', n.kind === 'dimmer' && parseInt(n.d.dimCh, 10) > 0 ? parseInt(n.d.dimCh, 10) + ' × ' + (n.d.dimAmps ? n.d.dimAmps + ' A' : '?') + ' ' + (n.d.dimSupply === 'mono' ? 'mono' : 'tri') : '', n.d && n.d.model ? n.d.model : m ? m[1] : '', n.cons && n.cons.length && c0.name !== n.name ? c0.name : ''].filter(Boolean);
-    let l3 = [n.d.ip || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
+    let l3 = [n.d.ip || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.rack ? '▤ ' + n.d.rack + (n.d.rackU ? ' U' + n.d.rackU : '') : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
     // deuxième ligne trop longue (noms de ports à sa hauteur) et troisième vide : la suite passe en troisième ligne
     if (!l3 && l2p.length > 1 && fit(l2, L2.w, 10.5 * .95) !== l2) {
       let k = 1; while (k < l2p.length - 1 && fit(l2p.slice(0, k + 1).join(' · '), L2.w, 10.5 * .95) === l2p.slice(0, k + 1).join(' · ')) k++;
@@ -3665,7 +3670,7 @@ function labNet() {
   const links = allLinks();
   const labs = devs.map(v => { const up = devUplinks(v, links)[0]; return `<div class="lab net"><div class="n">${x(v.name || '?')}<small>${x(t('k' + v.kind))}</small></div>
 <div class="l2"><b>${x(v.ip || '')}</b>${v.ip ? ' / ' + x(v.mask || st.mask || '') : ''}${up && up.vlan ? ' · VLAN ' + x(up.vlan) : ''}</div>
-<div class="l3">${up ? x(up.text) : ''}${v.location ? (up ? ' · ' : '') + x(v.location) : ''}</div><div class="l4">${x(v.mac || '')}${v.u ? (v.mac ? ' · ' : '') + 'U ' + x(v.u) : ''}</div></div>`; }).join('');
+<div class="l3">${up ? x(up.text) : ''}${devPlace(v) ? (up ? ' · ' : '') + x(devPlace(v)) : ''}</div><div class="l4">${x(v.mac || '')}${v.u ? (v.mac ? ' · ' : '') + 'U ' + x(v.u) : ''}</div></div>`; }).join('');
   return `<h1 class="ptitle">${x(t('lbNetTitle'))} — ${x(state.d.meta.titre || '')}</h1><p class="hint noprint" style="margin:12px 0 0">${x(t('lbNetHint'))}</p>
 ${devs.length ? `<div class="labs">${labs}</div>` : `<p class="hint" style="margin-top:16px">${x(t('lbNetEmpty'))}</p>`}`;
 }
@@ -3733,6 +3738,33 @@ function consoleCheck(c) {
 // ───────────── DMX et réseau ─────────────
 const DEV_KINDS = ['console', 'node', 'merger', 'splitter', 'switch', 'dimmer', 'pc', 'media', 'wifi', 'other'];
 // modèle d'un appareil (par son nom), et ports qu'il offre : Ethernet (les SFP à la suite), dont PoE les premiers
+// baies : un appareil peut être rangé dans une baie (position en U, hauteur du modèle) ; la baie a son emplacement dans la salle
+const rackOf = d => d && d.rack ? (state.d.lieu.racks || []).find(r => r.name === d.rack) || null : null;
+const devRu = d => { const m = devModel(d); return Math.max(1, Math.round(+d.ru || (m && +m.ru) || 1)); };
+const devPlace = d => { const r = rackOf(d); return [r ? r.name + (d.rackU ? ' U' + d.rackU : '') : '', d.location || (r && r.location) || ''].filter(Boolean).join(' · '); };
+// plan de baie : chaque appareil à son U (le bas de l'appareil), les non placés à la suite depuis le haut ; recouvrements signalés
+function rackLayout(r) {
+  const H = Math.max(1, Math.round(+r.units || 12)), devs = state.d.lieu.devices.filter(d => d.rack === r.name), used = new Map(), out = [], bad = new Set();
+  const put = (d, u) => { const h = devRu(d); for (let k = u; k < u + h; k++) { if (used.has(k)) { bad.add(d.id); bad.add(used.get(k)); } used.set(k, d.id); } out.push({ d, u, h }); };
+  devs.filter(d => +d.rackU > 0).forEach(d => put(d, Math.round(+d.rackU)));
+  devs.filter(d => !(+d.rackU > 0)).forEach(d => { const h = devRu(d); let u = H - h + 1; while (u > 0 && [...Array(h).keys()].some(k => used.has(u + k))) u--; put(d, u > 0 ? u : H + 1); out[out.length - 1].auto = true; });
+  const occ = out.reduce((a, q) => a + q.h, 0);
+  out.forEach(q => { if (q.u < 1 || q.u + q.h - 1 > H) bad.add(q.d.id); });
+  return { H, out, bad, occ, devs, w: devs.reduce((a, d) => a + devPower(d), 0) };
+}
+function rackSvg(r) {
+  const R = rackLayout(r), UH = 19, W = 260, X0 = 26, top = 8, Hpx = R.H * UH, x = esc, yOf = u => top + (R.H - u + 1) * UH;
+  let g = `<rect x="${X0}" y="${top}" width="${W - X0 - 6}" height="${Hpx}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>`;
+  for (let u = 1; u <= R.H; u++) g += `<text x="${X0 - 5}" y="${yOf(u) - 4}" font-size="8.5" text-anchor="end" fill="var(--muted)">${u}</text>${u > 1 ? `<line x1="${X0}" y1="${yOf(u)}" x2="${W - 6}" y2="${yOf(u)}" stroke="var(--line)" stroke-width=".6"/>` : ''}`;
+  for (const q of R.out) {
+    if (q.u > R.H) continue;
+    const y = yOf(q.u + q.h - 1) - UH, h = q.h * UH, b = R.bad.has(q.d.id);
+    g += `<g data-rkdev="${x(q.d.id)}"><rect x="${X0 + 3}" y="${y + 1.5}" width="${W - X0 - 12}" height="${h - 3}" rx="2" fill="${b ? 'color-mix(in srgb, var(--err) 18%, var(--panel))' : 'var(--panel)'}" stroke="${b ? 'var(--err)' : 'var(--ink)'}" stroke-width="${b ? 1.4 : 1}"${q.auto ? ' stroke-dasharray="4 2"' : ''}/>
+<text x="${X0 + 10}" y="${y + h / 2 + 4}" font-size="11" font-weight="600">${x(q.d.name)}</text><text x="${W - 12}" y="${y + h / 2 + 4}" font-size="9.5" text-anchor="end" fill="var(--muted)">${x(t('k' + q.d.kind))}${q.h > 1 ? ' · ' + q.h + 'U' : ''}</text></g>`;
+  }
+  const over = R.out.filter(q => q.u > R.H);
+  return `<div class="rackcard"><div class="rkh"><b>${x(r.name)}</b><span>${x([r.location, R.H + ' U', t('rkOcc', R.occ, R.H), R.w ? fmtNum(R.w) + ' W' : ''].filter(Boolean).join(' · '))}</span></div><svg viewBox="0 0 ${W} ${Hpx + top * 2}" width="${W}" height="${Hpx + top * 2}" role="img" aria-label="${x(r.name)}">${g}</svg>${over.length ? `<p class="missing" style="font-size:12px;margin:4px 0 0">${x(t('rkFull', over.map(q => q.d.name).join(', ')))}</p>` : ''}</div>`;
+}
 const devModel = d => d && d.model ? (state.d.lieu.models || []).find(m => m.name === d.model) || null : null;
 const portNum = p => { const m = /^\s*(?:[a-z]*\s*)?(\d+)\s*$/i.exec(String(p ?? '')); return m ? +m[1] : null; };
 const devByName = n => n ? state.d.lieu.devices.find(v => v.name === n) || null : null;
@@ -3948,7 +3980,7 @@ function renderNet() {
   ensureLieu(state.d);
   const L = state.d.lieu, st = L.settings, nv = ['labels', 'fxlabels', 'sheet', 'diff'].includes(state.netView) ? 'univ' : state.netView || 'univ';
   const sb = k => `<button type="button" data-nv="${k}"${k === nv ? ' class="on"' : ''}>${esc(t('nv' + k[0].toUpperCase() + k.slice(1)))}</button>`;
-  const head = `<div class="subtabs">${['console', 'univ', 'net', 'dmx', 'models'].map(sb).join('')}<span class="sep"></span><button type="button" data-gosyn="net">${esc(t('tabSyno'))} →</button><button type="button" data-golab="dmx">${esc(t('goLab'))} →</button></div>`;
+  const head = `<div class="subtabs">${['console', 'univ', 'net', 'racks', 'dmx', 'models'].map(sb).join('')}<span class="sep"></span><button type="button" data-gosyn="net">${esc(t('tabSyno'))} →</button><button type="button" data-golab="dmx">${esc(t('goLab'))} →</button></div>`;
   const title = k => `<h1 class="ptitle">${esc(t(k))} — ${esc(state.d.meta.titre || '')} — ${esc(state.d.meta.date || '')}</h1>`;
   const opt = (vals, cur, lab) => vals.map(v => `<option value="${esc(v)}"${String(v) === String(cur ?? '') ? ' selected' : ''}>${esc(lab ? lab(v) : v)}</option>`).join('');
   const inp = (o, x, f, v, w, num, cls) => `<input class="c box${cls ? ' ' + cls : ''}" data-o="${o}" data-id="${esc(x.id)}" data-f="${f}"${num ? ' inputmode="decimal"' : ''} style="width:${w}em" value="${v === null || v === undefined ? '' : esc(v)}">`;
@@ -4040,13 +4072,27 @@ ${dev && +c.dmxPorts > 0 ? `<div class="protos"><span style="color:var(--muted)"
 <td>${inp('devices', d, 'name', d.name, 9)}</td><td>${sel('devices', d, 'kind', opt(DEV_KINDS, d.kind, v => t('k' + v)))}</td>
 <td>${d.kind === 'console' ? (() => { const c = L.consoles.find(c2 => c2.device === d.name), cm = c && conModel(c); return `<button type="button" class="linkbtn" data-nv="console" title="${esc(t('dvConModel'))}">${esc(cm ? cm[1] || t('mOther') : t('dvConModel'))}</button>`; })() : sel('devices', d, 'model', '<option value=""></option>' + opt([...new Set([...L.models.filter(m => !m.kind || m.kind === d.kind || m.name === d.model).map(m => m.name).sort(natCmp), d.model].filter(Boolean))], d.model))}</td>
 <td>${inp('devices', d, 'ip', d.ip, 8, 0, pb.some(m => m.startsWith('ip')) ? 'ipbad' : '')}${pb.filter(m => m.startsWith('ip')).map(m => `<br><span class="missing" style="font-size:11px">${esc(t(m))}</span>`).join('')}</td>
-<td>${inp('devices', d, 'location', d.location, 9)}</td><td>${devLineSel(d)}</td><td class="lks">${conn || `<span class="mut">${esc(t('dvNoConn'))}</span>`}${msgs ? '<br>' + msgs : ''}</td>
+<td>${sel('devices', d, 'rack', '<option value=""></option>' + opt((L.racks || []).map(r => r.name), d.rack))}${d.rack ? inp('devices', d, 'rackU', d.rackU, 2.4, 1) : ''}</td><td><input class="c box" data-o="devices" data-id="${esc(d.id)}" data-f="location" style="width:9em" value="${esc(d.location || '')}" placeholder="${esc((rackOf(d) || {}).location || '')}"></td><td>${devLineSel(d)}</td><td class="lks">${conn || `<span class="mut">${esc(t('dvNoConn'))}</span>`}${msgs ? '<br>' + msgs : ''}</td>
 <td class="noprint">${conLinked ? `<span class="mut" title="${esc(t('dvConLinked'))}">🎛</span>` : `<button type="button" class="minibtn x" data-deldev="${esc(d.id)}">×</button>`}</td></tr>`
-        + (isOpen ? `<tr class="devsheet"><td></td><td colspan="8">${devSheet(d, P)}</td></tr>` : '');
+        + (isOpen ? `<tr class="devsheet"><td></td><td colspan="9">${devSheet(d, P)}</td></tr>` : '');
     }).join('');
     body = title('nvNet') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('netHint'))}</p>` + setRow +
       `<h2 class="sec" style="margin-top:6px">${esc(t('nvNet'))} <button type="button" class="minibtn noprint" id="addDev" style="margin-inline-start:8px">${esc(t('addDev'))}</button>${L.devices.length ? `<button type="button" class="minibtn noprint" id="devAll" style="margin-inline-start:6px">${esc(t(open.size ? 'dvCloseAll' : 'dvOpenAll'))}</button>` : ''}</h2>
-<div class="gridwrap"><table class="grid dvtab"><thead><tr><th class="nosort noprint"></th>${['dvName', 'dvKind', 'dvModel', 'dvIp', 'dvLoc', 'dvLine', 'dvConn'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${rows}</tbody></table></div>` + portMaps();
+<div class="gridwrap"><table class="grid dvtab"><thead><tr><th class="nosort noprint"></th>${['dvName', 'dvKind', 'dvModel', 'dvIp', 'dvRack', 'dvLoc', 'dvLine', 'dvConn'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${rows}</tbody></table></div>` + portMaps();
+  } else if (nv === 'racks') {
+    const rk = L.racks || [], places = [...new Set([...pointNames, ...rk.map(r => r.location), ...L.devices.map(d => d.location)].filter(Boolean))].sort(natCmp);
+    const rows = rk.map(r => {
+      const R = rackLayout(r), lines = [...new Set(R.devs.map(d => d.line).filter(Boolean))];
+      return `<tr><td>${inp('racks', r, 'name', r.name, 9)}</td><td><input class="c box" data-o="racks" data-id="${esc(r.id)}" data-f="location" list="rkPlaces" style="width:10em" value="${esc(r.location || '')}"></td><td>${inp('racks', r, 'units', r.units, 3, 1)}</td>
+<td class="ro ids2">${esc(R.devs.map(d => d.name).join(', '))}</td><td class="ro num${R.occ > R.H || R.bad.size ? ' missing' : ''}">${R.occ} / ${R.H}</td><td class="ro num">${R.w ? fmtNum(R.w) + ' W' : ''}</td><td class="ro">${esc(lines.join(', '))}</td>
+<td>${inp('racks', r, 'notes', r.notes, 12)}</td><td class="noprint"><button type="button" class="minibtn x" data-delrack="${esc(r.id)}">×</button></td></tr>`;
+    }).join('');
+    const loose = L.devices.filter(d => !d.rack && d.kind !== 'pc');
+    body = title('nvRacks') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('rkHint'))}</p>` +
+      `<div class="settings noprint"><button type="button" class="minibtn primary" id="addRack">${esc(t('addRack'))}</button></div><datalist id="rkPlaces">${places.map(q => `<option value="${esc(q)}">`).join('')}</datalist>` +
+      (rk.length ? `<div class="gridwrap"><table class="grid"><thead><tr>${['rkName', 'rkLoc', 'rkUnits', 'rkDevs', 'rkOccT', 'bdPower', 'rkLines', 'bdNotes'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="rackgrid">${rk.map(rackSvg).join('')}</div>` : `<p class="hint" style="margin-top:16px">${esc(t('rkNone'))}</p>`) +
+      (rk.length && loose.length ? `<p class="hint2" style="margin-top:12px">${esc(t('rkLoose', loose.length))} ${esc(loose.map(d => d.name).join(', '))}</p>` : '');
   } else if (nv === 'models') {
     const num = (m, f) => inp('models', m, f, m[f], 3.2, 1);
     const rows = L.models.map(m => {
@@ -5991,7 +6037,7 @@ const HELP_SECTIONS = [
   { id: 'syno', tab: 'syno', keys: ['nsHint', 'seHint', 'esHint'] },
   { id: 'rigging', tab: 'rigging', keys: ['rgHint', 'hdHint'] },
   { id: 'elec', tab: 'elec', keys: ['elHint', 'bkKindHint', 'dmHint', 'sbxHint'] },
-  { id: 'net', tab: 'net', keys: ['conHint', 'unHint', 'netHint', 'dmxHint', 'mdHint', 'dvSplitHint', 'dvLinksHint'] },
+  { id: 'net', tab: 'net', keys: ['conHint', 'unHint', 'netHint', 'rkHint', 'dmxHint', 'mdHint', 'dvSplitHint', 'dvLinksHint'] },
   { id: 'inventory', tab: 'inventory', keys: ['invHint', 'gdHint', 'gdPowered', 'pcHint', 'ecHint'] },
   { id: 'labels', tab: 'labels', keys: ['labDmxHint', 'labHint', 'lbNetHint', 'lcHint', 'lbAdhHint'] },
   { id: 'dossier', tab: 'dossier', keys: ['dosHint', 'dosFmtHint', 'cartHint'] },
@@ -6001,7 +6047,7 @@ const HELP_SECTIONS = [
 ];
 const HELP_KEYS = HELP_SECTIONS.flatMap(s => s.keys);
 // sous-titre de chaque texte dans la section Aide : la sous-vue d'où il vient
-const HELP_LBL = { conHint: 'nvConsole', unHint: 'nvUniv', netHint: 'nvNet', dmxHint: 'nvDmx', mdHint: 'nvModels', rgHint: 'rvPoints', hdHint: 'rvHeads', invHint: 'iv_inv', gdHint: 'iv_gdtf', pcHint: 'iv_parc', ecHint: 'iv_ecart',
+const HELP_LBL = { conHint: 'nvConsole', unHint: 'nvUniv', netHint: 'nvNet', rkHint: 'nvRacks', dmxHint: 'nvDmx', mdHint: 'nvModels', rgHint: 'rvPoints', hdHint: 'rvHeads', invHint: 'iv_inv', gdHint: 'iv_gdtf', pcHint: 'iv_parc', ecHint: 'iv_ecart',
   labDmxHint: 'lv_dmx', labHint: 'lv_elec', lbNetHint: 'lv_net', nsHint: 'sv_net', seHint: 'sv_net', esHint: 'sv_elec', lbHint: 'lv_fx', lcHint: 'lv_fx', lbAdhHint: 'lv_fx' };
 const helpPlain = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 let HELP_TXT = { lang: '', list: [] };
@@ -6390,6 +6436,7 @@ view.addEventListener('change', e => {
       if (v && v !== x.name && !col.some(y => y.name === v)) {
         if (go.dataset.o === 'dmxLines') state.d.fixtures.forEach(f => { if (f.dmxLine === x.name) f.dmxLine = v; });
         if (go.dataset.o === 'models') state.d.lieu.devices.forEach(d => { if (d.model === x.name) d.model = v; });
+        if (go.dataset.o === 'racks') state.d.lieu.devices.forEach(d => { if (d.rack === x.name) d.rack = v; });
         if (go.dataset.o === 'consoles') {    // l'appareil de la console, s'il porte son nom, est renommé avec elle
           const L = state.d.lieu, dv = L.devices.find(y => y.name === x.name && y.name === x.device && y.kind === 'console');
           if (dv && !L.devices.some(y => y.name === v)) { renameDeviceRefs(L, dv.name, v); dv.name = v; }
@@ -6402,7 +6449,7 @@ view.addEventListener('change', e => {
       const n = parseFloat(v.replace(',', '.')); x[k] = v === '' ? null : isNaN(n) || n < 0 ? x[k] : n;
     } else if (k === 'protocols') {
       const set = new Set(x.protocols || []); if (go.checked) set.add(go.dataset.v); else set.delete(go.dataset.v); x.protocols = CON_PROTOS.map(p => p[0]).filter(p => set.has(p));
-    } else if (['universe', 'port', 'length', 'vlan', 'params', 'extCount', 'extParams', 'universes', 'dmxPorts', 'dmxIn', 'ethPorts', 'ap', 'bp', 'destPort'].includes(k) || (go.dataset.o === 'devices' && ['power', 'dimCh', 'dimAmps'].includes(k))) {
+    } else if (['universe', 'port', 'length', 'vlan', 'params', 'extCount', 'extParams', 'universes', 'dmxPorts', 'dmxIn', 'ethPorts', 'ap', 'bp', 'destPort'].includes(k) || (go.dataset.o === 'devices' && ['power', 'dimCh', 'dimAmps', 'rackU', 'ru'].includes(k)) || (go.dataset.o === 'racks' && k === 'units')) {
       const n = parseFloat(v.replace(',', '.')); x[k] = v === '' ? null : isNaN(n) ? x[k] : n;
     } else x[k] = v;
     if (go.dataset.o === 'consoles' && k === 'model') {     // modèle choisi : paramètres et protocoles proposés
@@ -6584,6 +6631,15 @@ view.addEventListener('click', async e => {
     let i = state.d.lieu.devices.length + 1, n; do n = t('newDev') + ' ' + i++; while (state.d.lieu.devices.some(x => x.name === n));
     const v = { id: uid(), name: n, kind: 'node', ip: '', mask: '', mac: '', location: '', notes: '' }; state.d.lieu.devices.push(v); (state.devOpen || (state.devOpen = new Set())).add(v.id); touch(); render(); return;
   }
+  if (b.id === 'addRack') {
+    const L = state.d.lieu; let n, i = 1; do n = t('newRack') + ' ' + i++; while ((L.racks || []).some(r => r.name === n));
+    (L.racks = L.racks || []).push({ id: uid(), name: n, location: '', units: 12, notes: '' }); touch(); render(); return;
+  }
+  if (b.dataset.delrack) {
+    const L = state.d.lieu, r = (L.racks || []).find(y => y.id === b.dataset.delrack); if (!r) return;
+    if (L.devices.some(d => d.rack === r.name) && !confirm(t('delRackAsk', r.name))) return;
+    L.racks = L.racks.filter(y => y !== r); L.devices.forEach(d => { if (d.rack === r.name) { d.rack = ''; d.rackU = null; } }); touch(); render(); return;
+  }
   if (b.dataset.deldev) {
     const x = state.d.lieu.devices.find(y => y.id === b.dataset.deldev);
     if (x && confirm(t('delDevAsk', x.name))) { const L = state.d.lieu; L.devices = L.devices.filter(y => y !== x); L.netLinks = L.netLinks.filter(l => l.a !== x.name && l.b !== x.name); if (x.kind === 'dimmer' && !L.boards.some(b => b.name === x.name)) L.lines.forEach(l => { if (l.board === x.name) l.board = ''; }); touch(); render(); }
@@ -6648,7 +6704,7 @@ view.addEventListener('click', async e => {
     const p = state.d.lieu.points.find(x => x.id === b.dataset.delpt);
     if (p && confirm(t('delPointAsk', p.name))) { state.d.lieu.points = state.d.lieu.points.filter(x => x !== p); touch(); render(); }
   } else if (b.id === 'saveLieu') {
-    const L = { format: 'oplanfeu-lieu', version: 1, nom: state.d.meta.lieu || state.d.meta.titre || '', saved: new Date().toISOString(), points: state.d.lieu.points, boards: state.d.lieu.boards, sboxes: state.d.lieu.sboxes || [], lines: state.d.lieu.lines, dmxLines: state.d.lieu.dmxLines, devices: state.d.lieu.devices, consoles: state.d.lieu.consoles, models: state.d.lieu.models || [], netLinks: state.d.lieu.netLinks || [], parc: state.d.lieu.parc || [], settings: state.d.lieu.settings };
+    const L = { format: 'oplanfeu-lieu', version: 1, nom: state.d.meta.lieu || state.d.meta.titre || '', saved: new Date().toISOString(), points: state.d.lieu.points, boards: state.d.lieu.boards, sboxes: state.d.lieu.sboxes || [], racks: state.d.lieu.racks || [], lines: state.d.lieu.lines, dmxLines: state.d.lieu.dmxLines, devices: state.d.lieu.devices, consoles: state.d.lieu.consoles, models: state.d.lieu.models || [], netLinks: state.d.lieu.netLinks || [], parc: state.d.lieu.parc || [], settings: state.d.lieu.settings };
     download(slug(L.nom || 'lieu') + '.lieu.json', JSON.stringify(L, null, 1), 'application/json');
   } else if (b.id === 'loadLieu') $('#lieuFile').click();
   else if (b.dataset.gdtfAdd) { state.gdtfTarget = b.dataset.gdtfAdd; $('#gdtfFile').click(); }
@@ -7224,8 +7280,8 @@ $('#lieuFile').addEventListener('change', async e => {
       if (p) Object.assign(p, { ...q, id: p.id }); else state.d.lieu.points.push({ ...q, id: uid() });
       n++;
     }
-    state.d.lieu.sboxes = state.d.lieu.sboxes || [];
-    for (const [key, list] of [['boards', L.boards], ['sboxes', L.sboxes], ['lines', L.lines], ['dmxLines', L.dmxLines], ['devices', L.devices], ['consoles', L.consoles], ['models', L.models]]) for (const q of list || []) {
+    state.d.lieu.sboxes = state.d.lieu.sboxes || []; state.d.lieu.racks = state.d.lieu.racks || [];
+    for (const [key, list] of [['boards', L.boards], ['sboxes', L.sboxes], ['racks', L.racks], ['lines', L.lines], ['dmxLines', L.dmxLines], ['devices', L.devices], ['consoles', L.consoles], ['models', L.models]]) for (const q of list || []) {
       const p = state.d.lieu[key].find(x => x.name === q.name);
       if (p) Object.assign(p, { ...q, id: p.id }); else state.d.lieu[key].push({ ...q, id: uid() });
     }
