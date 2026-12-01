@@ -1170,3 +1170,19 @@ test('modèles : hauteur en baie (U) renseignée dans le modèle, reprise par le
   await page.evaluate(() => { state.d.lieu.devices[0].ru = 3; });
   expect(await page.evaluate(() => devRu(state.d.lieu.devices[0]))).toBe(3);
 });
+
+test('synoptique réseau : couleur des appareils selon leur baie, légende des baies, couleur réglable', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], dmxLines: [], boards: [], lines: [], consoles: [], models: [],
+      racks: [{ id: 'r1', name: 'Baie régie', units: 8 }, { id: 'r2', name: 'Baie plateau', units: 6, color: '#00aa00' }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', rack: 'Baie régie' }, { id: 'b', name: 'NODE1', kind: 'node', rack: 'Baie plateau' }, { id: 'c', name: 'NODE2', kind: 'node' }],
+      netLinks: [{ id: 'n1', a: 'SW1', ap: 1, b: 'NODE1', bp: 1 }, { id: 'n2', a: 'SW1', ap: 2, b: 'NODE2', bp: 1 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await expect(page.locator('.nsyn g.rk[data-sdev=NODE1]')).toHaveAttribute('style', '--rk:#00aa00');
+  await expect(page.locator('.nsyn g.rk[data-sdev=SW1]')).toHaveAttribute('style', '--rk:#2f7dd1');
+  await expect(page.locator('.nsyn g.rk0[data-sdev=NODE2]')).toHaveCount(1);
+  await expect(page.locator('.nsyn svg')).toContainText('hors baie');
+});
