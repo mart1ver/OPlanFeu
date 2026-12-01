@@ -1202,3 +1202,43 @@ test('synoptique réseau : une liaison entre deux appareils de la même baie pre
   await expect(page.locator('.nsyn path[data-lk="netLinks:n2"]:not(.lkhit)')).toHaveAttribute('stroke', 'var(--ink)');
   await expect(page.locator('.nsyn path[data-lk="dmxLines:x1"]:not(.lkhit)')).toHaveAttribute('stroke', '#cc0000');
 });
+
+test('synoptiques : sélection multiple (Maj + clic, cadre), aligner, répartir, ajouter et supprimer depuis le schéma', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], boards: [], lines: [], consoles: [], models: [], dmxLines: [], racks: [],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch' }, { id: 'b', name: 'NODE1', kind: 'node' }, { id: 'c', name: 'NODE2', kind: 'node' }, { id: 'e', name: 'NODE3', kind: 'node' }],
+      netLinks: [{ id: 'n1', a: 'SW1', ap: 1, b: 'NODE1', bp: 1 }, { id: 'n2', a: 'SW1', ap: 2, b: 'NODE2', bp: 1 }, { id: 'n3', a: 'SW1', ap: 3, b: 'NODE3', bp: 1 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  const pos = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.nsyn [data-skey]')].map(g => [g.dataset.skey, synBox(g)])));
+  // Maj + clic : deux boîtes ; aligner en haut
+  await page.locator('.nsyn [data-skey="d:a"]').click();
+  await page.locator('.nsyn [data-skey="d:e"]').click({ modifiers: ['Shift'] });
+  await expect(page.locator('#synTools .stcount')).toHaveText('2 éléments sélectionnés');
+  await page.click('[data-align=top]');
+  let P = await pos(); expect(Math.round(P['d:a'].y)).toBe(Math.round(P['d:e'].y));
+  // trois boîtes : répartir verticalement à écarts égaux
+  await page.evaluate(() => { state.synMulti = new Set(['d:b', 'd:c', 'd:e']); synMarkSel(); });
+  await page.evaluate(() => { state.d.lieu.settings.synOff['d:c'] = { dx: 0, dy: 140 }; render(); });
+  await page.click('[data-distrib=v]');
+  P = await pos(); const s = ['d:b', 'd:c', 'd:e'].map(k => P[k]).sort((p, q) => p.y - q.y);
+  expect(Math.abs((s[1].y - s[0].y - s[0].h) - (s[2].y - s[1].y - s[1].h))).toBeLessThan(2);
+  // cadre de sélection dans le vide
+  const svg = await page.locator('.nsyn svg').boundingBox();
+  await page.mouse.move(svg.x + 5, svg.y + svg.height - 5); await page.mouse.down(); await page.mouse.move(svg.x + svg.width - 5, svg.y + 70, { steps: 6 }); await page.mouse.up();
+  expect(await page.evaluate(() => state.synMulti.size)).toBe(4);
+  // ajouter un splitter depuis le schéma, puis le supprimer au clavier
+  await page.selectOption('#synAdd', 'dev:splitter');
+  const id = await page.evaluate(() => state.d.lieu.devices.find(d => d.kind === 'splitter').id);
+  await expect(page.locator(`.nsyn [data-skey="d:${id}"]`)).toHaveCount(1);
+  await page.keyboard.press('Delete');
+  expect(await page.evaluate(() => state.d.lieu.devices.some(d => d.kind === 'splitter'))).toBe(false);
+  // schéma électrique : ajouter un sabot et un boîtier de scène, ils apparaissent
+  await page.evaluate(() => { state.synView = 'elec'; render(); });
+  await page.selectOption('#synAdd', 'sabot');
+  await page.selectOption('#synAdd', 'sbox');
+  await expect(page.locator('.esyn [data-skey^="s:"]')).toHaveCount(1);
+  expect(await page.evaluate(() => state.d.lieu.boards.map(b => b.kind))).toEqual(['sabot']);
+});

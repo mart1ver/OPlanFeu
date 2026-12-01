@@ -556,6 +556,14 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
 .ccard .cstat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin-top: 12px; font-size: 13px; }
 .ccard .cstat > div { background: var(--bg); border-radius: 9px; padding: 8px 10px; } .ccard .cstat b { font-size: 15px; } .ccard .cstat small { display: block; color: var(--muted); font-size: 11.5px; }
 .ccard h3 { margin: 0 0 10px; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+.syntools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); position: sticky; top: 64px; z-index: 5; }
+.syntools .stcount { font-size: 12.5px; color: var(--muted); min-width: 9em; } .syntools .stgrp { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.syntools .stbtn { border: 0; border-right: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 5px 7px; cursor: pointer; display: grid; place-items: center; } .syntools .stbtn:last-child { border-right: 0; }
+.syntools .stbtn:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); } .syntools .stbtn:disabled { opacity: .35; cursor: default; }
+.syntools .stadd { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .syntools select { font: inherit; font-size: 13px; }
+.syn [data-skey].msel > .box, .syn [data-skey].msel > rect:first-child, .syn [data-skey].msel > path:first-child { stroke: var(--accent) !important; stroke-width: 3 !important; stroke-dasharray: 7 3; }
+.synwrap svg { -webkit-user-select: none; user-select: none; }
+.syn .selband { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 5 3; pointer-events: none; }
 .rkcol { width: 26px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 6px; vertical-align: middle; margin-right: 6px; background: none; cursor: pointer; }
 .ucell { display: inline-flex; align-items: center; gap: 3px; } .ucell span { font-size: 12px; color: var(--muted); }
 .nsyn .rk .box { stroke: var(--rk) !important; fill: color-mix(in srgb, var(--rk) 14%, var(--bg)) !important; } .nsyn .rk0 .box { stroke: #9a9a9a !important; }
@@ -905,7 +913,7 @@ const I18N = {
     autoDmx: 'Répartir automatiquement', autoDone: (n, m) => `${n} projecteur(s) raccroché(s) à une ligne DMX, ${m} sans ligne possible.`, delDmxAsk: n => `Supprimer la ligne DMX « ${n} » ?`,
     netHint: "Tous les appareils du réseau lumière : consoles, nodes, switches, mergers, ordinateurs, serveurs média… Ouvrir la fiche (▸) pour régler ses ports : nombre, nom, univers de chaque sortie DMX, VLAN des ports de switch (les câbles se branchent dans l’onglet Liaisons). Adresses en double ou hors réseau, ports pris deux fois, inexistants ou sans PoE sont signalés.",
     dvName: 'Appareil', dvLine: 'Ligne élec.', dvPower: 'Puissance (W)', dvKind: 'Type', dvIp: 'Adresse IP', dvMask: 'Masque', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Emplacement', dvU: 'Univers', dvNotes: 'Notes',
-    kconsole: 'Console', knode: 'Node DMX', ksplitter: 'Splitter', kmerger: 'Merger DMX', kswitch: 'Switch', kpc: 'Ordinateur', kmedia: 'Serveur média', kwifi: 'Borne wifi', kdimmer: 'Gradateur', bk_board: 'Tableau', bk_sabot: 'Sabot', bk_ups: 'Onduleur', bdKind: 'Type', bdUps: 'Onduleur (VA · W · autonomie)', upsLoad: p => `charge ${p} % de l’onduleur`, addSabot: 'Ajouter un sabot', addUps: 'Ajouter un onduleur', new_sabot: 'Sabot', new_ups: 'Onduleur', bkKindHint: 'Un tableau peut être un tableau électrique, un sabot (boîte de distribution : arrivée tri ou mono par sa ligne d’alimentation, disjoncteurs, départs tri et mono — ses lignes) ou un onduleur (puissance en VA et en W, autonomie ; la charge de ses départs est comparée à sa puissance, 0,8 × VA si le W manque). Chaque départ est une ligne, avec son calibre (disjoncteur) et son connecteur.', sboxes: 'Boîtiers de scène', addSbox: 'Ajouter un boîtier', newSbox: 'BS', sbLoc: 'Emplacement', sbSockets: 'Prises', sbLines: 'Lignes par prise', sbxHint: 'Un boîtier de scène regroupe les prises où arrivent des lignes (souvent des voies de gradateur) près d’une position : choisis-le comme arrivée d’une ligne et donne le numéro de prise. Les projecteurs se branchent ensuite sur la ligne.', delSboxAsk: n => `Supprimer le boîtier ${n} ? Ses lignes perdent leur arrivée.`, lnSocket: 'Prise', lnSocketS: 'P', sbSocketsS: 'prises', lnPlug: 'Connecteur', grpPos: 'Positions', ksbox: 'Boîtier de scène', kboard: 'Tableau', kpos: 'Position', bdFed: 'Alimenté par', esTitle: 'Lignes et tableaux', esNLines: n => `${n} lignes`, esNFree: n => `${n} libres`, esBundle: 'Câble groupé', esMixLg: 'lignes groupées', esExpand: 'Détailler chaque ligne dans le schéma', esConnect: 'Tirer une ligne :', esTie: 'Nouvelle ligne', esStep1: 'cliquez le tableau ou le gradateur de départ', esStep2: n => `depuis ${n} : cliquez l’arrivée (position, gradateur, tableau ou appareil)`, esHint: 'Cliquez un câble pour modifier sa ligne, un tableau ou un gradateur pour ses réglages. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Une ligne qui alimente un tableau, un gradateur ou un appareil se règle dans sa fiche (« Alimenté par »).', esSum: n => `${n} ligne${n > 1 ? 's' : ''}`, esFeeds: 'Alimente', esGuess: 'arrivée supposée', esFx: n => `${n} proj.`, esLayout: 'Présentation', esMode_graph: 'Schéma', esMode_list: 'Liste unifilaire', kother: 'Autre',
+    kconsole: 'Console', knode: 'Node DMX', ksplitter: 'Splitter', kmerger: 'Merger DMX', kswitch: 'Switch', kpc: 'Ordinateur', kmedia: 'Serveur média', kwifi: 'Borne wifi', kdimmer: 'Gradateur', stSel: n => `${n} élément${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}`, stNone: 'Maj + clic ou cadre : sélection multiple', al_left: 'Aligner à gauche', al_hcenter: 'Centrer horizontalement', al_right: 'Aligner à droite', al_top: 'Aligner en haut', al_vcenter: 'Centrer verticalement', al_bottom: 'Aligner en bas', di_h: 'Répartir horizontalement (écarts égaux)', di_v: 'Répartir verticalement (écarts égaux)', stAll: 'Tout sélectionner', stDel: 'Supprimer', stAdd: 'Ajouter :', stDelAsk: n => `Supprimer ${n} ? (liaisons et lignes rattachées détachées)`, stDelDev: 'Supprimer l’appareil', stDelEl: 'Supprimer', stHelp: '<b>Édition graphique</b> : Maj (ou Ctrl) + clic ajoute ou retire une boîte de la sélection ; glisser dans le vide trace un cadre de sélection ; <kbd>Ctrl</kbd> + <kbd>A</kbd> sélectionne tout. Les boîtes sélectionnées se déplacent ensemble (à la souris ou aux flèches, Maj : 10 px). La barre d’outils aligne (gauche, centre, droite, haut, milieu, bas) et répartit à écarts égaux, horizontalement ou verticalement (3 boîtes ou plus). « Ajouter » crée un appareil, un tableau, un sabot, un onduleur, un gradateur ou un boîtier de scène directement dans le schéma ; <kbd>Suppr</kbd> ou « Supprimer » enlève la sélection (les câbles qui y aboutissaient sont détachés). « Replacer automatiquement » efface tous les déplacements.', bk_board: 'Tableau', bk_sabot: 'Sabot', bk_ups: 'Onduleur', bdKind: 'Type', bdUps: 'Onduleur (VA · W · autonomie)', upsLoad: p => `charge ${p} % de l’onduleur`, addSabot: 'Ajouter un sabot', addUps: 'Ajouter un onduleur', new_sabot: 'Sabot', new_ups: 'Onduleur', bkKindHint: 'Un tableau peut être un tableau électrique, un sabot (boîte de distribution : arrivée tri ou mono par sa ligne d’alimentation, disjoncteurs, départs tri et mono — ses lignes) ou un onduleur (puissance en VA et en W, autonomie ; la charge de ses départs est comparée à sa puissance, 0,8 × VA si le W manque). Chaque départ est une ligne, avec son calibre (disjoncteur) et son connecteur.', sboxes: 'Boîtiers de scène', addSbox: 'Ajouter un boîtier', newSbox: 'BS', sbLoc: 'Emplacement', sbSockets: 'Prises', sbLines: 'Lignes par prise', sbxHint: 'Un boîtier de scène regroupe les prises où arrivent des lignes (souvent des voies de gradateur) près d’une position : choisis-le comme arrivée d’une ligne et donne le numéro de prise. Les projecteurs se branchent ensuite sur la ligne.', delSboxAsk: n => `Supprimer le boîtier ${n} ? Ses lignes perdent leur arrivée.`, lnSocket: 'Prise', lnSocketS: 'P', sbSocketsS: 'prises', lnPlug: 'Connecteur', grpPos: 'Positions', ksbox: 'Boîtier de scène', kboard: 'Tableau', kpos: 'Position', bdFed: 'Alimenté par', esTitle: 'Lignes et tableaux', esNLines: n => `${n} lignes`, esNFree: n => `${n} libres`, esBundle: 'Câble groupé', esMixLg: 'lignes groupées', esExpand: 'Détailler chaque ligne dans le schéma', esConnect: 'Tirer une ligne :', esTie: 'Nouvelle ligne', esStep1: 'cliquez le tableau ou le gradateur de départ', esStep2: n => `depuis ${n} : cliquez l’arrivée (position, gradateur, tableau ou appareil)`, esHint: 'Cliquez un câble pour modifier sa ligne, un tableau ou un gradateur pour ses réglages. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Une ligne qui alimente un tableau, un gradateur ou un appareil se règle dans sa fiche (« Alimenté par »).', esSum: n => `${n} ligne${n > 1 ? 's' : ''}`, esFeeds: 'Alimente', esGuess: 'arrivée supposée', esFx: n => `${n} proj.`, esLayout: 'Présentation', esMode_graph: 'Schéma', esMode_list: 'Liste unifilaire', kother: 'Autre',
     dmCh: 'Voies', dmSupply: 'Branchement', dmCtl: 'Commande', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Calibre des voies (A)', dmOut: 'Type des voies', dmFeed: 'Ligne d’alimentation', dmMake: 'Créer / mettre à jour les voies', dmMade: n => `${n} voie(s) créée(s), les autres mises à jour.`, dmHint: 'Les voies du gradateur sont des lignes électriques rangées sous son nom (comme un tableau) : leurs projecteurs font la charge du gradateur, qui s’ajoute à celle de sa ligne d’alimentation.', dimmers: 'Gradateurs', addDimmer: 'Ajouter un gradateur', newDimmer: 'GRADA', dmLoad: 'Charge', dmPhases: 'Phases (A)', dmNoLine: 'aucune voie : bouton « Créer les voies » dans sa fiche', dmChans: n => `${n} voie${n > 1 ? 's' : ''}`, dmFedBy: 'alimenté par', grpBoards: 'Tableaux', grpDimmers: 'Gradateurs',
     shConsole: 'Show console', shConsoleHint: 'Créer un show de base pour la console à partir du dossier : patch, positions des machines, groupes, layout et presets.', shMa2: 'grandMA2…', shSoon: 'bientôt',
     maTitle: 'Show de base grandMA2', maHint: 'OPlanFeu prépare un plugin grandMA2 et ses fichiers (calque XML avec le patch et les positions, layout), dans un zip à copier sur une clé USB ou dans le dossier de l’onPC. Le plugin importe les fixture types, le calque, puis crée les groupes, le layout et les presets. Testé sur grandMA2 onPC 3.9.61, à lancer dans un show neuf.',
@@ -1071,7 +1079,7 @@ const I18N = {
     autoDmx: 'Auto-assign', autoDone: (n, m) => `${n} fixture(s) attached to a DMX line, ${m} with no possible line.`, delDmxAsk: n => `Delete the DMX line “${n}”?`,
     netHint: 'Every device on the lighting network: consoles, nodes, switches, mergers, computers, media servers… Open its sheet (▸) to set its ports: count, name, universe of each DMX output, switch port VLAN (cables are plugged in the Links tab). Duplicate or off-network addresses, ports used twice, missing or without PoE are flagged.',
     dvName: 'Device', dvLine: 'Power line', dvPower: 'Power (W)', dvKind: 'Type', dvIp: 'IP address', dvMask: 'Mask', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Location', dvU: 'Universes', dvNotes: 'Notes',
-    kconsole: 'Console', knode: 'DMX node', ksplitter: 'Splitter', kmerger: 'DMX merger', kswitch: 'Switch', kpc: 'Computer', kmedia: 'Media server', kwifi: 'Wi-Fi AP', kdimmer: 'Dimmer', bk_board: 'Board', bk_sabot: 'Distro', bk_ups: 'UPS', bdKind: 'Type', bdUps: 'UPS (VA · W · runtime)', upsLoad: p => `${p} % of the UPS`, addSabot: 'Add a distro', addUps: 'Add a UPS', new_sabot: 'Distro', new_ups: 'UPS', bkKindHint: 'A board can be a distribution board, a distro box (three- or single-phase input through its supply line, breakers, three- and single-phase outputs — its lines) or a UPS (power in VA and W, runtime; its outputs load is compared to its power, 0.8 × VA when W is missing). Each output is a line, with its rating (breaker) and connector.', sboxes: 'Stage boxes', addSbox: 'Add a stage box', newSbox: 'SB', sbLoc: 'Location', sbSockets: 'Sockets', sbLines: 'Lines by socket', sbxHint: 'A stage box gathers the sockets where lines land (often dimmer channels) near a position: pick it as a line’s arrival and give the socket number. Fixtures then plug into the line.', delSboxAsk: n => `Delete stage box ${n}? Its lines lose their arrival.`, lnSocket: 'Socket', lnSocketS: 'S', sbSocketsS: 'sockets', lnPlug: 'Connector', grpPos: 'Positions', ksbox: 'Stage box', kboard: 'Board', kpos: 'Position', bdFed: 'Fed by', esTitle: 'Lines and boards', esNLines: n => `${n} lines`, esNFree: n => `${n} free`, esBundle: 'Grouped cable', esMixLg: 'grouped lines', esExpand: 'Show every line in the diagram', esConnect: 'Draw a line:', esTie: 'New line', esStep1: 'click the source board or dimmer', esStep2: n => `from ${n}: click the arrival (position, dimmer, board or device)`, esHint: 'Click a cable to edit its line, a board or dimmer for its settings. Drag a box to move it, a cable to move its vertical segment. A line feeding a board, a dimmer or a device is set in its sheet (“Fed by”).', esSum: n => `${n} line${n > 1 ? 's' : ''}`, esFeeds: 'Feeds', esGuess: 'assumed arrival', esFx: n => `${n} fixt.`, esLayout: 'Layout', esMode_graph: 'Diagram', esMode_list: 'Single-line list', kother: 'Other',
+    kconsole: 'Console', knode: 'DMX node', ksplitter: 'Splitter', kmerger: 'DMX merger', kswitch: 'Switch', kpc: 'Computer', kmedia: 'Media server', kwifi: 'Wi-Fi AP', kdimmer: 'Dimmer', stSel: n => `${n} item${n > 1 ? 's' : ''} selected`, stNone: 'Shift + click or frame: multiple selection', al_left: 'Align left', al_hcenter: 'Centre horizontally', al_right: 'Align right', al_top: 'Align top', al_vcenter: 'Centre vertically', al_bottom: 'Align bottom', di_h: 'Distribute horizontally (equal gaps)', di_v: 'Distribute vertically (equal gaps)', stAll: 'Select all', stDel: 'Delete', stAdd: 'Add:', stDelAsk: n => `Delete ${n}? (attached links and lines are detached)`, stDelDev: 'Delete the device', stDelEl: 'Delete', stHelp: '<b>Graphic editing</b>: Shift (or Ctrl) + click adds or removes a box from the selection; dragging in empty space draws a selection frame; <kbd>Ctrl</kbd> + <kbd>A</kbd> selects all. Selected boxes move together (mouse or arrow keys, Shift: 10 px). The toolbar aligns (left, centre, right, top, middle, bottom) and distributes with equal gaps, horizontally or vertically (3 boxes or more). “Add” creates a device, board, distro, UPS, dimmer or stage box right in the diagram; <kbd>Del</kbd> or “Delete” removes the selection (cables ending there are detached). “Reset layout” clears all moves.', bk_board: 'Board', bk_sabot: 'Distro', bk_ups: 'UPS', bdKind: 'Type', bdUps: 'UPS (VA · W · runtime)', upsLoad: p => `${p} % of the UPS`, addSabot: 'Add a distro', addUps: 'Add a UPS', new_sabot: 'Distro', new_ups: 'UPS', bkKindHint: 'A board can be a distribution board, a distro box (three- or single-phase input through its supply line, breakers, three- and single-phase outputs — its lines) or a UPS (power in VA and W, runtime; its outputs load is compared to its power, 0.8 × VA when W is missing). Each output is a line, with its rating (breaker) and connector.', sboxes: 'Stage boxes', addSbox: 'Add a stage box', newSbox: 'SB', sbLoc: 'Location', sbSockets: 'Sockets', sbLines: 'Lines by socket', sbxHint: 'A stage box gathers the sockets where lines land (often dimmer channels) near a position: pick it as a line’s arrival and give the socket number. Fixtures then plug into the line.', delSboxAsk: n => `Delete stage box ${n}? Its lines lose their arrival.`, lnSocket: 'Socket', lnSocketS: 'S', sbSocketsS: 'sockets', lnPlug: 'Connector', grpPos: 'Positions', ksbox: 'Stage box', kboard: 'Board', kpos: 'Position', bdFed: 'Fed by', esTitle: 'Lines and boards', esNLines: n => `${n} lines`, esNFree: n => `${n} free`, esBundle: 'Grouped cable', esMixLg: 'grouped lines', esExpand: 'Show every line in the diagram', esConnect: 'Draw a line:', esTie: 'New line', esStep1: 'click the source board or dimmer', esStep2: n => `from ${n}: click the arrival (position, dimmer, board or device)`, esHint: 'Click a cable to edit its line, a board or dimmer for its settings. Drag a box to move it, a cable to move its vertical segment. A line feeding a board, a dimmer or a device is set in its sheet (“Fed by”).', esSum: n => `${n} line${n > 1 ? 's' : ''}`, esFeeds: 'Feeds', esGuess: 'assumed arrival', esFx: n => `${n} fixt.`, esLayout: 'Layout', esMode_graph: 'Diagram', esMode_list: 'Single-line list', kother: 'Other',
     dmCh: 'Channels', dmSupply: 'Supply', dmCtl: 'Control', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Channel rating (A)', dmOut: 'Channel type', dmFeed: 'Supply line', dmMake: 'Create / update channels', dmMade: n => `${n} channel(s) created, the others updated.`, dmHint: 'Dimmer channels are power lines filed under its name (like a board): their fixtures make the dimmer load, which adds to its supply line load.', dimmers: 'Dimmers', addDimmer: 'Add a dimmer', newDimmer: 'DIM', dmLoad: 'Load', dmPhases: 'Phases (A)', dmNoLine: 'no channel yet: “Create channels” button in its sheet', dmChans: n => `${n} channel${n > 1 ? 's' : ''}`, dmFedBy: 'fed by', grpBoards: 'Boards', grpDimmers: 'Dimmers',
     shConsole: 'Console show', shConsoleHint: 'Build a basic console show from the dossier: patch, fixture positions, groups, layout and presets.', shMa2: 'grandMA2…', shSoon: 'coming',
     maTitle: 'grandMA2 basic show', maHint: 'OPlanFeu prepares a grandMA2 plugin and its files (XML layer with patch and positions, layout) in a zip to copy to a USB key or the onPC folder. The plugin imports the fixture types and the layer, then creates groups, layout and presets. Tested on grandMA2 onPC 3.9.61; run it in a new show.',
@@ -3125,6 +3133,7 @@ function elecGraph() {
   const boardN = new Map(), dimN = new Map();
   L.boards.forEach(b => { if (!boardN.has(b.name)) boardN.set(b.name, node('b:' + b.id, { t: 'board', b, name: b.name })); });
   dimDevs().forEach(d => { if (!boardN.has(d.name) && !dimN.has(d.name)) dimN.set(d.name, node('d:' + d.id, { t: 'dim', d, name: d.name })); });
+  (L.sboxes || []).forEach(sb => node('s:' + sb.id, { t: 'sbox', sb, name: sb.name }));
   let orphan = null;
   for (const l of sortedLines()) {
     let s = boardN.get(l.board) || dimN.get(l.board);
@@ -3382,19 +3391,19 @@ ${fed.length ? `<span class="sef"><span>${x(t('esFeeds'))}</span><b style="font-
   if (b) {
     const ib = (f, v, w, num) => `<input class="c box" data-b="${x(b.id)}" data-bf="${f}"${num ? ' inputmode="decimal"' : ''} style="width:${w}em" value="${x(v ?? '')}">`;
     edit = `<div class="seedit">${fld('bdName', ib('name', b.name, 8))}${fld('bdSupply', `<select class="c" data-b="${x(b.id)}" data-bf="supply">${opt(['tri', 'mono'], b.supply, v => t(v === 'tri' ? 'sTri' : 'sMono'))}</select>`)}${fld('bdAmps', ib('amps', b.amps, 3.6, 1))}
-${fld('bdLoc', ib('location', b.location, 10))}${fld('bdFed', lineSelHtml(b.line, `data-b="${x(b.id)}" data-bf="line"`, b.name))}${fld('bdNotes', ib('notes', b.notes, 12))}${expCk('b:' + b.id, L.lines.filter(l => l.board === b.name).length)}${desel}</div>`;
+${fld('bdKind', `<select class="c" data-b="${x(b.id)}" data-bf="kind">${opt(BOARD_KINDS, bKind(b), v => t('bk_' + v))}</select>`)}${fld('bdLoc', ib('location', b.location, 10))}${fld('bdFed', lineSelHtml(b.line, `data-b="${x(b.id)}" data-bf="line"`, b.name))}${bKind(b) === 'ups' ? fld('bdUps', `<span style="display:flex;gap:4px;align-items:center">${ib('va', b.va, 4, 1)} VA ${ib('uw', b.uw, 4, 1)} W ${ib('autonomy', b.autonomy, 3, 1)} min</span>`) : ''}${fld('bdNotes', ib('notes', b.notes, 12))}${expCk('b:' + b.id, L.lines.filter(l => l.board === b.name).length)}<button type="button" class="minibtn x" data-stdelone="b:${x(b.id)}">${x(t('stDelEl'))}</button>${desel}</div>`;
     sum = b.name;
   }
   const sb = state.synSbox && (L.sboxes || []).find(y => y.id === state.synSbox);
   if (sb) {
     const is = (f, v, w, num) => `<input class="c box" data-sb="${x(sb.id)}" data-sbf="${f}"${num ? ' inputmode="numeric"' : ''} style="width:${w}em" value="${x(v ?? '')}">`;
-    edit = `<div class="seedit">${fld('dvName', is('name', sb.name, 8))}${fld('sbLoc', `<select class="c" data-sb="${x(sb.id)}" data-sbf="location"><option value=""></option>${opt(posNames, sb.location)}</select>`)}${fld('sbSockets', is('sockets', sb.sockets, 3, 1))}${fld('lnPlug', `<input class="c box" data-sb="${x(sb.id)}" data-sbf="plug" list="plugList2" style="width:8em" value="${x(sb.plug || '')}"><datalist id="plugList2">${PLUGS.map(q => `<option value="${x(q)}">`).join('')}</datalist>`)}${fld('bdNotes', is('notes', sb.notes, 12))}${desel}</div>`;
+    edit = `<div class="seedit">${fld('dvName', is('name', sb.name, 8))}${fld('sbLoc', `<select class="c" data-sb="${x(sb.id)}" data-sbf="location"><option value=""></option>${opt(posNames, sb.location)}</select>`)}${fld('sbSockets', is('sockets', sb.sockets, 3, 1))}${fld('lnPlug', `<input class="c box" data-sb="${x(sb.id)}" data-sbf="plug" list="plugList2" style="width:8em" value="${x(sb.plug || '')}"><datalist id="plugList2">${PLUGS.map(q => `<option value="${x(q)}">`).join('')}</datalist>`)}${fld('bdNotes', is('notes', sb.notes, 12))}<button type="button" class="minibtn x" data-stdelone="s:${x(sb.id)}">${x(t('stDelEl'))}</button>${desel}</div>`;
     sum = sb.name;
   }
   const dv = state.synDev && L.devices.find(d => d.id === state.synDev);
   if (dv) {
     const din = (f, v, w) => `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="${f}" style="width:${w}em" value="${x(v ?? '')}">`;
-    edit = `<div class="seedit">${fld('dvName', din('name', dv.name, 9))}${fld(dv.kind === 'dimmer' ? 'dmFeed' : 'dvLine', devLineSel(dv))}${dv.kind === 'dimmer' ? dimFields(dv) : fld('dvPower', `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="power" inputmode="decimal" style="width:5em" value="${x(dv.power ?? '')}" placeholder="W">`)}${fld('dvLoc', din('location', dv.location, 9))}${dv.kind === 'dimmer' ? expCk('d:' + dv.id, L.lines.filter(l => l.board === dv.name).length) : ''}${desel}</div>`;
+    edit = `<div class="seedit">${fld('dvName', din('name', dv.name, 9))}${fld(dv.kind === 'dimmer' ? 'dmFeed' : 'dvLine', devLineSel(dv))}${dv.kind === 'dimmer' ? dimFields(dv) : fld('dvPower', `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="power" inputmode="decimal" style="width:5em" value="${x(dv.power ?? '')}" placeholder="W">`)}${fld('dvLoc', din('location', dv.location, 9))}${dv.kind === 'dimmer' ? expCk('d:' + dv.id, L.lines.filter(l => l.board === dv.name).length) : ''}<button type="button" class="minibtn x" data-stdelone="d:${x(dv.id)}">${x(t('stDelEl'))}</button>${desel}</div>`;
     sum = dv.name;
   }
   const moved = Object.keys(L.settings.synOffE || {}).length + Object.keys(L.settings.synRouteE || {}).length;
@@ -3427,7 +3436,8 @@ ${cfgBar(cfgBox('syno:' + sv + ':page', t('sbPage'), `<div class="cfgrow"><label
   $('#count').textContent = t('count', state.d.fixtures.length, state.d.fixtures.length);
   const ed = sv === 'net' ? synEditor() : esMode() === 'graph' ? elecSynEditor() : null;
   $('#view').innerHTML = head.replace('<div class="cfgbar noprint">', '<div class="cfgbar noprint">' + (ed ? cfgBox('syno:' + sv + ':edit', t(sv === 'net' ? 'seTitle' : 'esTitle'), ed.html, ed.sum, true) : ''))
-    + `<div class="synwrap${or === 'portrait' ? ' port' : ''}${ed && state.synMode ? ' synlink' : ''}">${sv === 'elec' ? elecSynHtml() : renderNetSyno()}</div>`;
+    + (ed ? synToolbar(sv === 'elec') : '') + `<div class="synwrap${or === 'portrait' ? ' port' : ''}${ed && state.synMode ? ' synlink' : ''}">${sv === 'elec' ? elecSynHtml() : renderNetSyno()}</div>`;
+  synMarkSel();
   // page : format et orientation ; hauteur du schéma limitée à la page (moins les marges et le titre de la vue)
   const ph = (fm === 'A3' ? (or === 'portrait' ? 420 : 297) : (or === 'portrait' ? 297 : 210)) - 32;
   $('#pagesize').textContent = `@page { size: ${fm} ${or}; margin: 12mm; } @media print { .syn svg { max-height: ${ph}mm !important; } }`;
@@ -3476,7 +3486,7 @@ ${fld('dlU', inp('dmxLines', l, 'universe', l.universe, 3.5, 1))}${fld('dlLen', 
     const din = (f, v, w) => `<input class="c box" data-o="devices" data-id="${x(dv.id)}" data-f="${f}" style="width:${w}em" value="${x(v ?? '')}">`;
     edit = `<div class="seedit">${fld('dvName', din('name', dv.name, 9))}${fld('dvKind', `<select class="c" data-o="devices" data-id="${x(dv.id)}" data-f="kind">${opt(DEV_KINDS, dv.kind, v => t('k' + v))}</select>`)}
 ${dv.kind === 'console' ? '' : fld('dvModel', `<select class="c" data-o="devices" data-id="${x(dv.id)}" data-f="model"><option value=""></option>${opt(ms, dv.model)}</select>`)}${fld('dvIp', din('ip', dv.ip, 8))}${fld('dvLoc', din('location', dv.location, 9))}
-<button type="button" class="linkbtn" id="synDesel">${x(t('seDesel'))}</button></div><div class="sedev">${devSheet(dv, devPortList(dv, links))}</div>`;
+${dv.kind === 'console' && L.consoles.some(c => c.device === dv.name) ? '' : `<button type="button" class="minibtn x" data-deldev="${x(dv.id)}">${x(t('stDelDev'))}</button>`}<button type="button" class="linkbtn" id="synDesel">${x(t('seDesel'))}</button></div><div class="sedev">${devSheet(dv, devPortList(dv, links))}</div>`;
     sum = dv.name;
   }
   const moved = Object.keys(L.settings.synOff || {}).length + Object.keys(L.settings.synRoute || {}).length;
@@ -3491,6 +3501,7 @@ document.getElementById('view').addEventListener('pointerdown', e => {
   const g = e.target.closest('[data-skey]'), lk = !g && e.target.closest('.lkhit');
   if (!g && !lk) return;
   const p0 = synPt(svg, e), D = { svg, g, lk, p0, moved: false };
+  D.gs = g && state.synMulti.has(g.dataset.skey) && state.synMulti.size > 1 ? [...svg.querySelectorAll('[data-skey]')].filter(q => state.synMulti.has(q.dataset.skey)) : g ? [g] : [];
   if (lk) {
     D.paths = [...svg.querySelectorAll(`[data-lk="${CSS.escape(lk.dataset.lk)}"]`)].filter(el => el.tagName === 'path');
     D.d0 = D.paths.map(el => el.getAttribute('d'));
@@ -3502,7 +3513,7 @@ document.getElementById('view').addEventListener('pointerdown', e => {
     const p = synPt(svg, ev), dx = p.x - p0.x, dy = p.y - p0.y;
     if (!D.moved && Math.hypot(dx, dy) < 4) return;
     D.moved = true; D.dx = dx; D.dy = dy;
-    if (g) g.setAttribute('transform', `translate(${dx} ${dy})`);
+    if (g) D.gs.forEach(q => q.setAttribute('transform', `translate(${dx} ${dy})`));
     else { const S = D.seg, xm = S.xm + dx; D.xm = xm; const d = `M${S.x1} ${S.y1} H${xm} V${S.y2} H${S.x2}`; D.paths.forEach(el => el.setAttribute('d', d)); }
   };
   const up = () => {
@@ -3510,11 +3521,141 @@ document.getElementById('view').addEventListener('pointerdown', e => {
     if (!D.moved) return;
     SYN_DRAG.moved = true; setTimeout(() => { SYN_DRAG.moved = false; }, 0);
     const st = state.d.lieu.settings, E = svg.closest('.esyn') ? 'E' : '', ko = 'synOff' + E, kr = 'synRoute' + E;
-    if (g) { const o = (st[ko] || {})[g.dataset.skey] || { dx: 0, dy: 0 }; st[ko] = { ...(st[ko] || {}), [g.dataset.skey]: { dx: Math.round(o.dx + D.dx), dy: Math.round(o.dy + D.dy) } }; }
+    if (g) { const O = { ...(st[ko] || {}) }; D.gs.forEach(q => { const o = O[q.dataset.skey] || { dx: 0, dy: 0 }; O[q.dataset.skey] = { dx: Math.round(o.dx + D.dx), dy: Math.round(o.dy + D.dy) }; }); st[ko] = O; }
     else st[kr] = { ...(st[kr] || {}), [lk.dataset.lk]: Math.round(D.xm - D.seg.x1) };
     touch(); render();
   };
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+});
+// ───────────── synoptiques : sélection multiple, aligner, répartir, ajouter et supprimer ─────────────
+// Maj (ou Ctrl) + clic ajoute ou retire une boîte de la sélection ; glisser dans le vide trace un cadre de sélection ;
+// les boîtes sélectionnées se déplacent ensemble. Les décalages sont ceux du glisser (réglages synOff / synOffE).
+state.synMulti = state.synMulti || new Set();
+const synSvg = () => $('#view .nsyn svg, #view .esyn svg');
+const synOffKey = svg => svg && svg.closest('.esyn') ? 'synOffE' : 'synOff';
+function synMarkSel() {
+  const svg = synSvg(); if (!svg) return;
+  svg.querySelectorAll('[data-skey]').forEach(g => g.classList.toggle('msel', state.synMulti.has(g.dataset.skey)));
+  const n = state.synMulti.size, bar = $('#synTools');
+  if (bar) {
+    bar.querySelector('.stcount').textContent = n ? t('stSel', n) : t('stNone');
+    bar.querySelectorAll('[data-align]').forEach(b => { b.disabled = n < 2; });
+    bar.querySelectorAll('[data-distrib]').forEach(b => { b.disabled = n < 3; });
+    bar.querySelectorAll('[data-stdel]').forEach(b => { b.disabled = !n; });
+  }
+}
+// boîte d'un élément dans le repère du schéma
+const synBox = g => { const b = g.getBBox(), tr = g.getAttribute('transform'), m = tr && tr.match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/); return { x: b.x + (m ? +m[1] : 0), y: b.y + (m ? +m[2] : 0), w: b.width, h: b.height }; };
+function synMoveKeys(deltas) {   // { clé: [dx, dy] } → décalages gardés
+  const svg = synSvg(); if (!svg) return;
+  const st = state.d.lieu.settings, ko = synOffKey(svg), O = { ...(st[ko] || {}) };
+  for (const [k, [dx, dy]] of Object.entries(deltas)) { if (!dx && !dy) continue; const o = O[k] || { dx: 0, dy: 0 }; O[k] = { dx: Math.round(o.dx + dx), dy: Math.round(o.dy + dy) }; }
+  st[ko] = O; touch(); render();
+}
+function synAlign(op) {
+  const svg = synSvg(); if (!svg) return;
+  const it = [...state.synMulti].map(k => { const g = svg.querySelector(`[data-skey="${CSS.escape(k)}"]`); return g && { k, ...synBox(g) }; }).filter(Boolean);
+  if (it.length < 2) return;
+  const minX = Math.min(...it.map(q => q.x)), maxX = Math.max(...it.map(q => q.x + q.w)), minY = Math.min(...it.map(q => q.y)), maxY = Math.max(...it.map(q => q.y + q.h)), D = {};
+  if (op === 'left') it.forEach(q => { D[q.k] = [minX - q.x, 0]; });
+  if (op === 'right') it.forEach(q => { D[q.k] = [maxX - q.x - q.w, 0]; });
+  if (op === 'hcenter') it.forEach(q => { D[q.k] = [(minX + maxX) / 2 - q.x - q.w / 2, 0]; });
+  if (op === 'top') it.forEach(q => { D[q.k] = [0, minY - q.y]; });
+  if (op === 'bottom') it.forEach(q => { D[q.k] = [0, maxY - q.y - q.h]; });
+  if (op === 'vcenter') it.forEach(q => { D[q.k] = [0, (minY + maxY) / 2 - q.y - q.h / 2]; });
+  if (op === 'h' || op === 'v') {   // répartir : écarts égaux entre les boîtes, la première et la dernière restent en place
+    if (it.length < 3) return;
+    const H = op === 'h', s = [...it].sort((a, b) => H ? a.x - b.x : a.y - b.y), span = H ? maxX - minX : maxY - minY, sum = s.reduce((a, q) => a + (H ? q.w : q.h), 0), gap = (span - sum) / (s.length - 1);
+    let pos = H ? minX : minY;
+    s.forEach(q => { D[q.k] = H ? [pos - q.x, 0] : [0, pos - q.y]; pos += (H ? q.w : q.h) + gap; });
+  }
+  synMoveKeys(D);
+}
+// barre d'outils au-dessus du schéma
+function synToolbar(isE) {
+  const ic = { left: 'M3 2v12M6 4h7v3H6zM6 9h4v3H6z', hcenter: 'M8 2v12M4 4h8v3H4zM5.5 9h5v3h-5z', right: 'M13 2v12M3 4h7v3H3zM6 9h4v3H6z', top: 'M2 3h12M4 6v7h3V6zM9 6v4h3V6z', vcenter: 'M2 8h12M4 4v8h3V4zM9 5.5v5h3v-5z', bottom: 'M2 13h12M4 3v7h3V3zM9 6v4h3V6z', h: 'M2 2v12M14 2v12M5 5h2v6H5zM9 5h2v6H9z', v: 'M2 2h12M2 14h12M5 5v2h6V5zM5 9v2h6V9z' };
+  const svgI = d => `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const al = ['left', 'hcenter', 'right', 'top', 'vcenter', 'bottom'].map(k => `<button type="button" class="stbtn" data-align="${k}" title="${esc(t('al_' + k))}">${svgI(ic[k])}</button>`).join('');
+  const di = ['h', 'v'].map(k => `<button type="button" class="stbtn" data-distrib="${k}" title="${esc(t('di_' + k))}">${svgI(ic[k])}</button>`).join('');
+  const adds = isE ? [['board', 'kboard'], ['sabot', 'bk_sabot'], ['ups', 'bk_ups'], ['dimmer', 'kdimmer'], ['sbox', 'ksbox']]
+    : DEV_KINDS.filter(k => k !== 'dimmer').map(k => ['dev:' + k, 'k' + k]);
+  return `<div class="syntools noprint" id="synTools"><span class="stcount"></span><span class="stgrp">${al}</span><span class="stgrp">${di}</span>
+<button type="button" class="minibtn" data-stall>${esc(t('stAll'))}</button><button type="button" class="minibtn x" data-stdel>${esc(t('stDel'))}</button><span class="spacer"></span>
+<label class="stadd">${esc(t('stAdd'))} <select id="synAdd"><option value=""></option>${adds.map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join('')}</select></label></div>`;
+}
+// noms des éléments d'une clé, et suppression (avec ce qui en dépend)
+function synKeyInfo(k, isE) {
+  const L = state.d.lieu, [p, ...r] = k.split(':'), v = r.join(':');
+  if (p === 'd') { const d = L.devices.find(y => y.id === v); return d && { name: d.name, del: () => { L.devices = L.devices.filter(y => y !== d); L.netLinks = L.netLinks.filter(l => l.a !== d.name && l.b !== d.name); L.dmxLines.forEach(l => { if (l.src === d.name) l.src = ''; if (l.dest === d.name) { l.dest = ''; l.destPort = null; } }); if (d.kind === 'dimmer' && !L.boards.some(b => b.name === d.name)) L.lines.forEach(l => { if (l.board === d.name) l.board = ''; }); } }; }
+  if (p === 'b' && isE) { const b = L.boards.find(y => y.id === v); return b && { name: b.name, del: () => { L.boards = L.boards.filter(y => y !== b); L.lines.forEach(l => { if (l.board === b.name) l.board = ''; }); } }; }
+  if (p === 's' && isE) { const sb = (L.sboxes || []).find(y => y.id === v); return sb && { name: sb.name, del: () => { L.sboxes = L.sboxes.filter(y => y !== sb); L.lines.forEach(l => { if (l.dest === sb.name) { l.dest = ''; l.socket = ''; } }); } }; }
+  return null;   // positions et éléments virtuels : pas supprimés d'ici
+}
+function synDeleteSel() {
+  const isE = state.synView === 'elec', S = synLinkOf(state.synSel);
+  const items = [...state.synMulti].map(k => synKeyInfo(k, isE)).filter(Boolean);
+  if (!items.length) { if (S) $('#synDel') && $('#synDel').click(); return; }
+  if (!confirm(t('stDelAsk', items.map(q => q.name).join(', ')))) return;
+  items.forEach(q => q.del()); if (!isE) { syncUniverses(state.d.lieu); syncDmxFixtures(); }
+  state.synMulti.clear(); state.synDev = state.synBoard = state.synSbox = state.synSel = null; touch(); render();
+}
+// ajouter depuis le schéma : l'élément est créé puis sélectionné (sa fiche s'ouvre)
+function synAdd(v) {
+  const L = state.d.lieu, isE = state.synView === 'elec', nm = (base, list) => { let n, i = 1; do n = base + ' ' + i++; while (list.some(x => x.name === n)); return n; };
+  state.synMulti.clear(); state.synDev = state.synBoard = state.synSbox = state.synSel = null;
+  if (v.startsWith('dev:') || v === 'dimmer') {
+    const k = v === 'dimmer' ? 'dimmer' : v.slice(4), d = { id: uid(), name: nm(k === 'dimmer' ? t('newDimmer') : t('k' + k), L.devices), kind: k, model: '', ip: '', mask: '', location: '', line: '', notes: '', ...(k === 'dimmer' ? { dimCh: 12, dimSupply: 'tri', dimCtl: 'dmx', dimAmps: 10, dimOut: 'grada' } : {}) };
+    L.devices.push(d); if (k === 'console') syncConsoleDevices && syncConsoleDevices(L); state.synDev = d.id; state.synMulti.add('d:' + d.id);
+  } else if (['board', 'sabot', 'ups'].includes(v)) {
+    const b = { id: uid(), name: nm(v === 'board' ? t('newBoard') : t('new_' + v), L.boards), kind: v === 'board' ? undefined : v, supply: v === 'ups' ? 'mono' : 'tri', amps: v === 'ups' ? 16 : v === 'sabot' ? 32 : 63, location: '', notes: '', ...(v === 'ups' ? { va: 3000, uw: 2700, autonomy: 10 } : {}) };
+    if (!b.kind) delete b.kind;
+    L.boards.push(b); state.synBoard = b.id; state.synMulti.add('b:' + b.id);
+  } else if (v === 'sbox') {
+    const sb = { id: uid(), name: nm(t('newSbox'), L.sboxes = L.sboxes || []), location: '', sockets: 6, plug: '', notes: '' };
+    L.sboxes.push(sb); state.synSbox = sb.id; state.synMulti.add('s:' + sb.id);
+  }
+  touch(); render();
+}
+document.getElementById('view').addEventListener('click', e => {
+  if (!state.d || state.tab !== 'syno') return;
+  const a = e.target.closest('[data-align]'); if (a) { synAlign(a.dataset.align); return; }
+  const d = e.target.closest('[data-distrib]'); if (d) { synAlign(d.dataset.distrib); return; }
+  if (e.target.closest('[data-stall]')) { const svg = synSvg(); if (svg) svg.querySelectorAll('[data-skey]').forEach(g => state.synMulti.add(g.dataset.skey)); synMarkSel(); return; }
+  if (e.target.closest('[data-stdel]')) { synDeleteSel(); return; }
+  const one = e.target.closest('[data-stdelone]'); if (one) { state.synMulti = new Set([one.dataset.stdelone]); synDeleteSel(); return; }
+}, true);
+document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'synAdd' && e.target.value) synAdd(e.target.value); });
+// Maj + clic : pas de sélection de texte de la page
+document.getElementById('view').addEventListener('mousedown', e => { if ((e.shiftKey || e.ctrlKey || e.metaKey) && e.target.closest('.nsyn svg, .esyn svg')) e.preventDefault(); });
+// cadre de sélection : glisser dans le vide du schéma
+document.getElementById('view').addEventListener('pointerdown', e => {
+  if (!state.d || state.tab !== 'syno' || state.synMode || e.button !== 0) return;
+  const svg = e.target.closest('.nsyn svg, .esyn svg'); if (!svg || e.target.closest('[data-skey], .lkhit, [data-lk]')) return;
+  const p0 = synPt(svg, e), add = e.shiftKey || e.ctrlKey || e.metaKey; let r = null;
+  const move = ev => {
+    const p = synPt(svg, ev);
+    if (!r) { if (Math.hypot(p.x - p0.x, p.y - p0.y) < 4) return; r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('class', 'selband'); svg.appendChild(r); }
+    r.setAttribute('x', Math.min(p.x, p0.x)); r.setAttribute('y', Math.min(p.y, p0.y)); r.setAttribute('width', Math.abs(p.x - p0.x)); r.setAttribute('height', Math.abs(p.y - p0.y));
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up);
+    if (!add) state.synMulti.clear();
+    if (r) {
+      const p = synPt(svg, ev), x0 = Math.min(p.x, p0.x), x1 = Math.max(p.x, p0.x), y0 = Math.min(p.y, p0.y), y1 = Math.max(p.y, p0.y);
+      svg.querySelectorAll('[data-skey]').forEach(g => { const b = synBox(g); if (b.x < x1 && b.x + b.w > x0 && b.y < y1 && b.y + b.h > y0) state.synMulti.add(g.dataset.skey); });
+      r.remove(); SYN_DRAG.moved = true; setTimeout(() => { SYN_DRAG.moved = false; }, 0);
+    } else if (!add) { state.synDev = state.synBoard = state.synSbox = state.synSel = null; render(); return; }
+    synMarkSel();
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+});
+// clavier : Suppr, Ctrl+A, flèches (1 px, Maj : 10 px)
+document.addEventListener('keydown', e => {
+  if (!state.d || state.tab !== 'syno' || (e.target.closest && e.target.closest('input, select, textarea, dialog'))) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && (state.synMulti.size || state.synSel)) { e.preventDefault(); synDeleteSel(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { const svg = synSvg(); if (!svg) return; e.preventDefault(); svg.querySelectorAll('[data-skey]').forEach(g => state.synMulti.add(g.dataset.skey)); synMarkSel(); return; }
+  const arr = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (arr && state.synMulti.size) { e.preventDefault(); const s = e.shiftKey ? 10 : 1, D = {}; state.synMulti.forEach(k => { D[k] = [arr[0] * s, arr[1] * s]; }); synMoveKeys(D); }
 });
 // premier port libre d'un appareil dans un sens (eth, out, in)
 const freePort = (dv, dir) => { if (!dv) return null; const q = devPortList(dv, allLinks()).list.find(q2 => q2.dir === dir && !q2.use.length); return q ? q.n : null; };
@@ -3548,6 +3689,9 @@ document.getElementById('view').addEventListener('click', e => {
     state.synSel = null; touch(); render(); return;
   }
   if (SYN_DRAG.moved) { SYN_DRAG.moved = false; return; }   // fin d'un glisser : pas un clic
+  const gk = !state.synMode && e.target.closest('[data-skey]');
+  if (gk && (e.shiftKey || e.ctrlKey || e.metaKey)) { const k = gk.dataset.skey; if (state.synMulti.has(k)) state.synMulti.delete(k); else state.synMulti.add(k); synMarkSel(); return; }
+  if (gk) state.synMulti = new Set([gk.dataset.skey]); else if (e.target.closest('[data-lk]')) state.synMulti.clear();
   if (isE) {   // schéma électrique : tirer une ligne, ou ouvrir ce qu'on a cliqué
     const g = e.target.closest('[data-enode]');
     if (g && state.synMode === 'line') {
@@ -3579,9 +3723,9 @@ document.getElementById('view').addEventListener('click', e => {
 });
 document.getElementById('view').addEventListener('change', e => { if (e.target.id === 'synToPos' && e.target.value && state.synFrom) synConnect(state.synFrom, e.target.value, true); });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || !state.d || state.tab !== 'syno' || !(state.synMode || state.synSel || state.synDev || state.synBoard)) return;
+  if (e.key !== 'Escape' || !state.d || state.tab !== 'syno' || !(state.synMode || state.synSel || state.synDev || state.synBoard || (state.synMulti && state.synMulti.size))) return;
   if (e.target.closest && e.target.closest('input, select, textarea')) return;
-  state.synMode = null; state.synFrom = null; state.synSel = null; state.synDev = null; state.synBoard = null; render();
+  state.synMode = null; state.synFrom = null; state.synSel = null; state.synDev = null; state.synBoard = null; state.synMulti.clear(); render();
 });
 document.getElementById('view').addEventListener('change', e => {
   if (e.target.dataset && e.target.dataset.esexp && state.d) { const S2 = state.d.lieu.settings, k = e.target.dataset.esexp; S2.synExpand = { ...(S2.synExpand || {}) }; if (e.target.checked) S2.synExpand[k] = true; else delete S2.synExpand[k]; state.synSel = null; touch(); renderSynoView(); return; }
@@ -6054,7 +6198,7 @@ const HELP_SECTIONS = [
   { id: 'fixtures', tab: 'fixtures', keys: ['sbBaseHint', 'sbCartHint', 'hideHint', 'lbHint', 'doHeadHint'] },
   { id: 'plan', tab: 'plan', keys: ['plHint', 'pvBaseHint', 'plDragHint', 'zoneHint', 'lgHint'] },
   { id: 'v3d', tab: 'v3d', keys: ['v3Hint', 'v3DblHint'] },
-  { id: 'syno', tab: 'syno', keys: ['nsHint', 'seHint', 'esHint'] },
+  { id: 'syno', tab: 'syno', keys: ['stHelp', 'nsHint', 'seHint', 'esHint'] },
   { id: 'rigging', tab: 'rigging', keys: ['rgHint', 'hdHint'] },
   { id: 'elec', tab: 'elec', keys: ['elHint', 'bkKindHint', 'dmHint', 'sbxHint'] },
   { id: 'net', tab: 'net', keys: ['conHint', 'unHint', 'netHint', 'rkHint', 'dmxHint', 'mdHint', 'dvSplitHint', 'dvLinksHint'] },
@@ -6590,7 +6734,7 @@ view.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ev) { state.elecView = b.dataset.ev; store.set('elecView', state.elecView); render(); return; }
   if (b.dataset.golab) { state.labView = b.dataset.golab; store.set('labView', state.labView); const nb = document.querySelector('#tabs button[data-v=labels]'); if (nb) nb.click(); return; }
-  if (b.dataset.sv) { state.synView = b.dataset.sv; store.set('synView', state.synView); state.synMode = state.synFrom = state.synSel = state.synDev = state.synBoard = state.synPos = null; render(); return; }
+  if (b.dataset.sv) { state.synView = b.dataset.sv; store.set('synView', state.synView); state.synMode = state.synFrom = state.synSel = state.synDev = state.synBoard = state.synPos = null; if (state.synMulti) state.synMulti.clear(); render(); return; }
   if (b.dataset.gosyn) { state.synView = b.dataset.gosyn; store.set('synView', state.synView); const nb = document.querySelector('#tabs button[data-v=syno]'); if (nb) nb.click(); return; }
   if (b.dataset.pv) { state.patchView = b.dataset.pv; store.set('patchView', state.patchView); render(); return; }
   if (b.dataset.lv) { state.labView = b.dataset.lv; store.set('labView', state.labView); render(); return; }
