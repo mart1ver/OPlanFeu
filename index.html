@@ -1437,6 +1437,12 @@ function syncConsoleDevices(L) {
     if (!v && c.name) { v = { id: uid(), name: c.name, kind: 'console', ip: '', mask: '', vlan: null, sw: '', port: '', mac: '', location: '', notes: '' }; L.devices.push(v); }
     if (v) c.device = v.name;
   }
+  // appareil de type console créé ailleurs (synoptique, onglet Appareils) : il a sa console dans l'onglet Consoles
+  for (const v of L.devices || []) {
+    if (v.kind !== 'console' || !v.name || (L.consoles || []).some(c => c.device === v.name)) continue;
+    L.consoles = L.consoles || [];
+    L.consoles.push({ id: uid(), name: v.name, role: L.consoles.length ? 'backup' : 'main', model: '', params: null, ext: '', extCount: null, extParams: null, universes: null, dmxPorts: null, protocols: [], version: '', device: v.name, showfile: '', notes: '' });
+  }
 }
 function ensureLieu(d) {
   d.version = 2;
@@ -3586,7 +3592,7 @@ function synToolbar(isE) {
 // noms des éléments d'une clé, et suppression (avec ce qui en dépend)
 function synKeyInfo(k, isE) {
   const L = state.d.lieu, [p, ...r] = k.split(':'), v = r.join(':');
-  if (p === 'd') { const d = L.devices.find(y => y.id === v); return d && { name: d.name, del: () => { L.devices = L.devices.filter(y => y !== d); L.netLinks = L.netLinks.filter(l => l.a !== d.name && l.b !== d.name); L.dmxLines.forEach(l => { if (l.src === d.name) l.src = ''; if (l.dest === d.name) { l.dest = ''; l.destPort = null; } }); if (d.kind === 'dimmer' && !L.boards.some(b => b.name === d.name)) L.lines.forEach(l => { if (l.board === d.name) l.board = ''; }); } }; }
+  if (p === 'd') { const d = L.devices.find(y => y.id === v); return d && { name: d.name, del: () => { L.devices = L.devices.filter(y => y !== d); L.consoles = L.consoles.filter(c => c.device !== d.name); L.netLinks = L.netLinks.filter(l => l.a !== d.name && l.b !== d.name); L.dmxLines.forEach(l => { if (l.src === d.name) l.src = ''; if (l.dest === d.name) { l.dest = ''; l.destPort = null; } }); if (d.kind === 'dimmer' && !L.boards.some(b => b.name === d.name)) L.lines.forEach(l => { if (l.board === d.name) l.board = ''; }); } }; }
   if (p === 'b' && isE) { const b = L.boards.find(y => y.id === v); return b && { name: b.name, del: () => { L.boards = L.boards.filter(y => y !== b); L.lines.forEach(l => { if (l.board === b.name) l.board = ''; }); } }; }
   if (p === 's' && isE) { const sb = (L.sboxes || []).find(y => y.id === v); return sb && { name: sb.name, del: () => { L.sboxes = L.sboxes.filter(y => y !== sb); L.lines.forEach(l => { if (l.dest === sb.name) { l.dest = ''; l.socket = ''; } }); } }; }
   return null;   // positions et éléments virtuels : pas supprimés d'ici
@@ -3605,7 +3611,7 @@ function synAdd(v) {
   state.synMulti.clear(); state.synDev = state.synBoard = state.synSbox = state.synSel = null;
   if (v.startsWith('dev:') || v === 'dimmer') {
     const k = v === 'dimmer' ? 'dimmer' : v.slice(4), d = { id: uid(), name: nm(k === 'dimmer' ? t('newDimmer') : t('k' + k), L.devices), kind: k, model: '', ip: '', mask: '', location: '', line: '', notes: '', ...(k === 'dimmer' ? { dimCh: 12, dimSupply: 'tri', dimCtl: 'dmx', dimAmps: 10, dimOut: 'grada' } : {}) };
-    L.devices.push(d); if (k === 'console') syncConsoleDevices && syncConsoleDevices(L); state.synDev = d.id; state.synMulti.add('d:' + d.id);
+    L.devices.push(d); syncConsoleDevices(L); state.synDev = d.id; state.synMulti.add('d:' + d.id);
   } else if (['board', 'sabot', 'ups'].includes(v)) {
     const b = { id: uid(), name: nm(v === 'board' ? t('newBoard') : t('new_' + v), L.boards), kind: v === 'board' ? undefined : v, supply: v === 'ups' ? 'mono' : 'tri', amps: v === 'ups' ? 16 : v === 'sabot' ? 32 : 63, location: '', notes: '', ...(v === 'ups' ? { va: 3000, uw: 2700, autonomy: 10 } : {}) };
     if (!b.kind) delete b.kind;
@@ -6628,6 +6634,7 @@ view.addEventListener('change', e => {
     if (go.dataset.o === 'dmxLines' && k === 'universe') { const sd = devByName(x.src); if (sd && isSet(x.port)) { const r = { ...(sd.portUniv || {}) }; if (isSet(x.universe)) r['o' + x.port] = x.universe; else delete r['o' + x.port]; sd.portUniv = r; } }
     if (go.dataset.o === 'dmxLines' && ['src', 'port', 'universe', 'dest'].includes(k)) { syncUniverses(state.d.lieu); syncDmxFixtures(); }
     if (go.dataset.o === 'consoles' && k === 'ext') { const e2 = CONSOLE_EXT.find(y => y[0] === x.ext); x.extParams = e2 ? e2[2] : null; x.extCount = x.ext ? (x.extCount || 1) : null; }
+    if (go.dataset.o === 'devices' && k === 'kind') syncConsoleDevices(state.d.lieu);
     touch(); render(); return;
   }
   const bf = e.target.closest('[data-b]');

@@ -1242,3 +1242,23 @@ test('synoptiques : sélection multiple (Maj + clic, cadre), aligner, répartir,
   await expect(page.locator('.esyn [data-skey^="s:"]')).toHaveCount(1);
   expect(await page.evaluate(() => state.d.lieu.boards.map(b => b.kind))).toEqual(['sabot']);
 });
+
+test('synoptique réseau : une console ajoutée dans le schéma apparaît dans l’onglet Consoles (et part avec lui)', async ({ page }) => {
+  await loadSynthetic(page, d => { d.lieu = { points: [], boards: [], lines: [], consoles: [], models: [], dmxLines: [], racks: [], devices: [], netLinks: [] }; });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await page.selectOption('#synAdd', 'dev:console');
+  expect(await page.evaluate(() => state.d.lieu.consoles.map(c => [c.name, c.device]))).toEqual([['Console 1', 'Console 1']]);
+  // un appareil passé en type console dans sa fiche aussi
+  await page.selectOption('#synAdd', 'dev:node');
+  await page.locator('[data-cfg="syno:net:edit"] select[data-f=kind]').first().selectOption('console');
+  expect(await page.evaluate(() => state.d.lieu.consoles.length)).toBe(2);
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=console]');
+  await expect(page.locator('#view')).toContainText('Console 1');
+  // supprimé du schéma : la console part aussi
+  await page.click('#tabs button[data-v=syno]');
+  await page.evaluate(() => { state.synMulti = new Set(['d:' + state.d.lieu.devices[0].id]); synDeleteSel(); });
+  expect(await page.evaluate(() => state.d.lieu.consoles.map(c => c.name))).toEqual(['Node DMX 1']);
+});
