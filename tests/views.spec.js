@@ -752,10 +752,13 @@ test('synoptique réseau : modifier, relier et supprimer des liaisons', async ({
   // clic sur un câble : il est sélectionné et ses champs s'ouvrent
   await page.locator('#view .nsyn .lkhit[data-lk="netLinks:n1"]').click({ force: true });
   await expect(page.locator('#view .nsyn path.lksel')).toHaveCount(1);
-  await box.locator('[data-o=netLinks][data-f=length]').fill('25');
-  await box.locator('[data-o=netLinks][data-f=length]').press('Tab');
+  await page.click('#synTools [data-syncfg]');
+  const dlg = page.locator('#synCfgDlg');
+  await dlg.locator('[data-o=netLinks][data-f=length]').fill('25');
+  await dlg.locator('[data-o=netLinks][data-f=length]').press('Tab');
   expect(await page.evaluate(() => state.d.lieu.netLinks[0].length)).toBe(25);
   await expect(page.locator('#view .nsyn')).toContainText('25 m');
+  await page.click('#synCfgClose');
   // relier la console au switch en Ethernet : deux clics, premiers ports libres
   await box.locator('[data-synmode=eth]').click();
   await page.locator('#view .nsyn [data-sdev="MA3"]').click();
@@ -768,10 +771,11 @@ test('synoptique réseau : modifier, relier et supprimer des liaisons', async ({
   await box.locator('#synToPos').selectOption('P3 Face');
   expect(await page.evaluate(() => state.d.lieu.dmxLines.map(l => [l.name, l.src, l.port, l.dest]))).toEqual([['DMX A', 'Node 1', 1, 'P1 Lointain'], ['DMX 2', 'Node 2', 1, 'P3 Face']]);
   await expect(page.locator('#view .nsyn [data-spos="P3 Face"]')).toHaveCount(1);
-  await expect(box.locator('[data-o=dmxLines][data-f=name]')).toHaveValue('DMX 2');
+  await page.click('#synTools [data-syncfg]');
+  await expect(dlg.locator('[data-o=dmxLines][data-f=name]')).toHaveValue('DMX 2');
   // supprimer la liaison sélectionnée (la dernière créée)
   const n = await page.evaluate(() => state.d.lieu.netLinks.length + state.d.lieu.dmxLines.length);
-  await box.locator('#synDel').click();
+  await dlg.locator('#synDel').click();
   expect(await page.evaluate(() => state.d.lieu.netLinks.length + state.d.lieu.dmxLines.length)).toBe(n - 1);
 });
 
@@ -786,14 +790,16 @@ test('synoptique réseau : modifier un appareil au clic, déplacer boîtes et c�
   const box = page.locator('#view details[data-cfg="syno:net:edit"]');
   // clic sur un appareil : ses réglages et sa fiche de ports
   await page.locator('#view .nsyn [data-sdev="Node 1"]').click();
-  await expect(box.locator('[data-o=devices][data-f=name]')).toHaveValue('Node 1');
-  await box.locator('[data-o=devices][data-f=ip]').fill('2.0.0.11');
-  await box.locator('[data-o=devices][data-f=ip]').press('Tab');
+  await page.click('#synTools [data-syncfg]');
+  const dlg = page.locator('#synCfgDlg');
+  await expect(dlg.locator('[data-o=devices][data-f=name]')).toHaveValue('Node 1');
+  await dlg.locator('[data-o=devices][data-f=ip]').fill('2.0.0.11');
+  await dlg.locator('[data-o=devices][data-f=ip]').press('Tab');
   expect(await page.evaluate(() => state.d.lieu.devices.find(d => d.id === 'v1').ip)).toBe('2.0.0.11');
   await expect(page.locator('#view .nsyn')).toContainText('2.0.0.11');
-  await expect(box.locator('[data-pname]').first()).toBeVisible();
-  await expect(box.locator('select[data-f=line]')).toBeVisible();
-  await box.locator('#synDesel').click();
+  await expect(dlg.locator('[data-pname]').first()).toBeVisible();
+  await expect(dlg.locator('select[data-f=line]')).toBeVisible();
+  await dlg.locator('#synDesel').click();
   await page.locator('#view .nsyn').scrollIntoViewIfNeeded();
   // glisser une boîte : décalage gardé dans le dossier
   const g = page.locator('#view .nsyn [data-sdev="Node 2"] .box');
@@ -934,14 +940,17 @@ test('schéma électrique : colonnes, lignes comme câbles, édition, tirer une 
   await expect(page.locator('.esyn .ptag', { hasText: 'TD-1 L1' })).toHaveCount(1);
   // clic sur un câble : sa ligne s'édite
   await page.locator('.esyn .lkhit[data-lk="lines:a"]').dispatchEvent('click');
-  await expect(page.locator('[data-cfg="syno:elec:edit"] input[data-lf=name]')).toHaveValue('TD-1');
-  await page.locator('[data-cfg="syno:elec:edit"] input[data-lf=amps]').fill('20');
-  await page.locator('[data-cfg="syno:elec:edit"] input[data-lf=amps]').press('Tab');
+  await page.click('#synTools [data-syncfg]');
+  await expect(page.locator('#synCfgDlg input[data-lf=name]')).toHaveValue('TD-1');
+  await page.locator('#synCfgDlg input[data-lf=amps]').fill('20');
+  await page.locator('#synCfgDlg input[data-lf=amps]').press('Tab');
   expect(await page.evaluate(() => state.d.lieu.lines.find(l => l.id === 'a').amps)).toBe(20);
   // clic sur un tableau : ses réglages
   await page.locator('#synDesel').click();
   await page.locator('.esyn [data-enode="b:b1"] text').first().click();
-  await expect(page.locator('[data-cfg="syno:elec:edit"] input[data-bf=name]')).toHaveValue('TD');
+  await page.click('#synTools [data-syncfg]');
+  await expect(page.locator('#synCfgDlg input[data-bf=name]')).toHaveValue('TD');
+  await page.click('#synCfgClose');
   // tirer une ligne du tableau TD vers une position (liste)
   await page.locator('[data-synmode=line]').click();
   await page.locator('.esyn [data-enode="b:b1"] text').first().click();
@@ -950,7 +959,7 @@ test('schéma électrique : colonnes, lignes comme câbles, édition, tirer une 
   const nl = await page.evaluate(() => state.d.lieu.lines[state.d.lieu.lines.length - 1]);
   expect([nl.board, nl.dest, nl.phase]).toEqual(['TD', p1, 'L1']);
   // glisser le gradateur : décalage gardé
-  await page.locator('#synDesel').click();
+  await page.keyboard.press('Escape');
   const box = await page.locator('.esyn [data-enode="d:g"]').boundingBox();
   await page.mouse.move(box.x + 20, box.y + 20); await page.mouse.down(); await page.mouse.move(box.x + 20, box.y + 80, { steps: 5 }); await page.mouse.up();
   expect(await page.evaluate(() => state.d.lieu.settings.synOffE['d:g'].dy)).toBeGreaterThan(10);
@@ -1058,8 +1067,9 @@ test('schéma électrique : un gradateur de 128 voies se dessine en câbles grou
   await expect(page.locator('.esyn')).toContainText('28 libres');
   // clic sur un câble groupé : ses lignes, et la case pour tout détailler
   await page.locator('.esyn path.lkhit[data-lk^="lines:Bd:g1>p:P2"]').dispatchEvent('click');
-  await expect(page.locator('[data-cfg="syno:elec:edit"]')).toContainText('50 lignes');
-  await page.locator('[data-cfg="syno:elec:edit"] input[data-esexp]').click();
+  await page.click('#synTools [data-syncfg]');
+  await expect(page.locator('#synCfgDlg')).toContainText('50 lignes');
+  await page.locator('#synCfgDlg input[data-esexp]').click();
   expect(await page.locator('.esyn path.lkhit').count()).toBe(129);
 });
 
@@ -1164,7 +1174,7 @@ test('modèles : hauteur en baie (U) renseignée dans le modèle, reprise par le
   await openCfg(page);
   await page.click('#tabs button[data-v=net]');
   await page.click('#view .subtabs button[data-nv=models]');
-  await expect(page.locator('#view table.grid thead th').nth(3)).toHaveText('U');
+  await expect(page.locator('#view table.grid thead th').nth(4)).toHaveText('U');
   const ru = page.locator('#view input[data-o=models][data-f=ru]'); await ru.fill('2'); await ru.press('Tab');
   expect(await page.evaluate(() => devRu(state.d.lieu.devices[0]))).toBe(2);
   await page.evaluate(() => { state.d.lieu.devices[0].ru = 3; });
@@ -1204,6 +1214,7 @@ test('synoptique réseau : une liaison entre deux appareils de la même baie pre
 });
 
 test('synoptiques : sélection multiple (Maj + clic, cadre), aligner, répartir, ajouter et supprimer depuis le schéma', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1300 });
   await loadSynthetic(page, d => {
     d.lieu = { points: [], boards: [], lines: [], consoles: [], models: [], dmxLines: [], racks: [],
       devices: [{ id: 'a', name: 'SW1', kind: 'switch' }, { id: 'b', name: 'NODE1', kind: 'node' }, { id: 'c', name: 'NODE2', kind: 'node' }, { id: 'e', name: 'NODE3', kind: 'node' }],
@@ -1227,18 +1238,20 @@ test('synoptiques : sélection multiple (Maj + clic, cadre), aligner, répartir,
   expect(Math.abs((s[1].y - s[0].y - s[0].h) - (s[2].y - s[1].y - s[1].h))).toBeLessThan(2);
   // cadre de sélection dans le vide
   const svg = await page.locator('.nsyn svg').boundingBox();
-  await page.mouse.move(svg.x + 5, svg.y + svg.height - 5); await page.mouse.down(); await page.mouse.move(svg.x + svg.width - 5, svg.y + 70, { steps: 6 }); await page.mouse.up();
+  await page.mouse.move(svg.x + 5, svg.y + svg.height - 5); await page.mouse.down(); await page.mouse.move(svg.x + svg.width - 5, svg.y + 30, { steps: 6 }); await page.mouse.up();
   expect(await page.evaluate(() => state.synMulti.size)).toBe(4);
   // ajouter un splitter depuis le schéma, puis le supprimer au clavier
   await page.selectOption('#synAdd', 'dev:splitter');
   const id = await page.evaluate(() => state.d.lieu.devices.find(d => d.kind === 'splitter').id);
   await expect(page.locator(`.nsyn [data-skey="d:${id}"]`)).toHaveCount(1);
+  await expect(page.locator('#synCfgDlg')).toBeVisible();   // sa fiche s'ouvre
+  await page.click('#synCfgClose');
   await page.keyboard.press('Delete');
   expect(await page.evaluate(() => state.d.lieu.devices.some(d => d.kind === 'splitter'))).toBe(false);
   // schéma électrique : ajouter un sabot et un boîtier de scène, ils apparaissent
   await page.evaluate(() => { state.synView = 'elec'; render(); });
-  await page.selectOption('#synAdd', 'sabot');
-  await page.selectOption('#synAdd', 'sbox');
+  await page.selectOption('#synAdd', 'sabot'); await page.click('#synCfgClose');
+  await page.selectOption('#synAdd', 'sbox'); await page.click('#synCfgClose');
   await expect(page.locator('.esyn [data-skey^="s:"]')).toHaveCount(1);
   expect(await page.evaluate(() => state.d.lieu.boards.map(b => b.kind))).toEqual(['sabot']);
 });
@@ -1248,12 +1261,13 @@ test('synoptique réseau : une console ajoutée dans le schéma apparaît dans l
   await openCfg(page);
   await page.evaluate(() => { state.synView = 'net'; });
   await page.click('#tabs button[data-v=syno]');
-  await page.selectOption('#synAdd', 'dev:console');
+  await page.selectOption('#synAdd', 'dev:console'); await page.click('#synCfgClose');
   expect(await page.evaluate(() => state.d.lieu.consoles.map(c => [c.name, c.device]))).toEqual([['Console 1', 'Console 1']]);
   // un appareil passé en type console dans sa fiche aussi
   await page.selectOption('#synAdd', 'dev:node');
-  await page.locator('[data-cfg="syno:net:edit"] select[data-f=kind]').first().selectOption('console');
+  await page.locator('#synCfgDlg select[data-f=kind]').first().selectOption('console');
   expect(await page.evaluate(() => state.d.lieu.consoles.length)).toBe(2);
+  await page.click('#synCfgClose');
   await page.click('#tabs button[data-v=net]');
   await page.click('#view .subtabs button[data-nv=console]');
   await expect(page.locator('#view')).toContainText('Console 1');
@@ -1261,4 +1275,37 @@ test('synoptique réseau : une console ajoutée dans le schéma apparaît dans l
   await page.click('#tabs button[data-v=syno]');
   await page.evaluate(() => { state.synMulti = new Set(['d:' + state.d.lieu.devices[0].id]); synDeleteSel(); });
   expect(await page.evaluate(() => state.d.lieu.consoles.map(c => c.name))).toEqual(['Node DMX 1']);
+});
+
+test('synoptiques : configurer un appareil dans une fenêtre (bouton ou double-clic) ; switch administrable dans son modèle', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], boards: [], lines: [], consoles: [], dmxLines: [], racks: [], models: [{ id: 'm', name: 'GS108', kind: 'switch', eth: 8 }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', model: 'GS108' }, { id: 'b', name: 'NODE1', kind: 'node' }], netLinks: [{ id: 'n1', a: 'SW1', ap: 1, b: 'NODE1', bp: 1 }] };
+  });
+  await openCfg(page);
+  // modèle : case « administrable »
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=models]');
+  await page.locator('#view input[data-o=models][data-f=managed]').check();
+  expect(await page.evaluate(() => state.d.lieu.models[0].managed)).toBe(true);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await expect(page.locator('.nsyn [data-sdev=SW1]')).toContainText('administrable');
+  // clic : sélection (la fiche ne s'ouvre pas dans la page) ; bouton Configurer : la fenêtre
+  await page.locator('.nsyn [data-skey="d:a"]').click();
+  await expect(page.locator('#synTools .stcount')).toHaveText('▸ SW1');
+  await expect(page.locator('#synCfgDlg')).toHaveCount(0);
+  await page.click('#synTools [data-syncfg]');
+  const dlg = page.locator('#synCfgDlg');
+  await expect(dlg).toBeVisible();
+  await expect(dlg).toContainText('Switch administrable');
+  // une modification garde la fenêtre ouverte, et Tab mène au champ suivant
+  const ip = dlg.locator('input[data-f=ip]'); await ip.fill('2.0.0.10'); await ip.press('Tab');
+  await expect(dlg).toBeVisible();
+  expect(await page.evaluate(() => [state.d.lieu.devices[0].ip, document.activeElement.dataset.f])).toEqual(['2.0.0.10', 'location']);
+  await page.click('#synCfgClose');
+  await expect(dlg).toHaveCount(0);
+  // double-clic : la fenêtre directement
+  await page.locator('.nsyn [data-skey="d:b"]').dblclick();
+  await expect(page.locator('#synCfgDlg input[data-f=name]').first()).toHaveValue('NODE1');
 });
