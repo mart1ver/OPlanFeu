@@ -1155,3 +1155,18 @@ test('baies : appareils rangés par U, emplacement de la baie dans la salle, pla
   expect(await page.evaluate(() => state.d.lieu.devices.map(d => d.rack))).toEqual(['Baie régie', 'Baie régie']);
   expect(await page.evaluate(() => devPlace(state.d.lieu.devices[1]))).toBe('Baie régie U10 · Régie');
 });
+
+test('modèles : hauteur en baie (U) renseignée dans le modèle, reprise par les appareils (sauf réglage propre)', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], consoles: [], dmxLines: [], netLinks: [], boards: [], lines: [], racks: [{ id: 'r', name: 'B', units: 10 }],
+      models: [{ id: 'm1', name: 'N8', kind: 'node', eth: 1, dmxOut: 8 }], devices: [{ id: 'a', name: 'NODE1', kind: 'node', model: 'N8', rack: 'B' }] };
+  });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=models]');
+  await expect(page.locator('#view table.grid thead th').nth(3)).toHaveText('U');
+  const ru = page.locator('#view input[data-o=models][data-f=ru]'); await ru.fill('2'); await ru.press('Tab');
+  expect(await page.evaluate(() => devRu(state.d.lieu.devices[0]))).toBe(2);
+  await page.evaluate(() => { state.d.lieu.devices[0].ru = 3; });
+  expect(await page.evaluate(() => devRu(state.d.lieu.devices[0]))).toBe(3);
+});
