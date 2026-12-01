@@ -1186,3 +1186,19 @@ test('synoptique réseau : couleur des appareils selon leur baie, légende des b
   await expect(page.locator('.nsyn g.rk0[data-sdev=NODE2]')).toHaveCount(1);
   await expect(page.locator('.nsyn svg')).toContainText('hors baie');
 });
+
+test('synoptique réseau : une liaison entre deux appareils de la même baie prend la couleur de la baie', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], boards: [], lines: [], consoles: [], models: [],
+      racks: [{ id: 'r1', name: 'Baie régie', units: 8, color: '#cc0000' }, { id: 'r2', name: 'Baie plateau', units: 6 }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', rack: 'Baie régie' }, { id: 'b', name: 'NODE1', kind: 'node', rack: 'Baie régie' }, { id: 'c', name: 'NODE2', kind: 'node', rack: 'Baie plateau' }, { id: 's', name: 'SPL', kind: 'splitter', rack: 'Baie régie' }],
+      netLinks: [{ id: 'n1', a: 'SW1', ap: 1, b: 'NODE1', bp: 1 }, { id: 'n2', a: 'SW1', ap: 2, b: 'NODE2', bp: 1 }],
+      dmxLines: [{ id: 'x1', name: 'L1', src: 'NODE1', port: 1, dest: 'SPL', destPort: 1, universe: 1 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await expect(page.locator('.nsyn path[data-lk="netLinks:n1"]:not(.lkhit)')).toHaveAttribute('stroke', '#cc0000');
+  await expect(page.locator('.nsyn path[data-lk="netLinks:n2"]:not(.lkhit)')).toHaveAttribute('stroke', 'var(--ink)');
+  await expect(page.locator('.nsyn path[data-lk="dmxLines:x1"]:not(.lkhit)')).toHaveAttribute('stroke', '#cc0000');
+});
