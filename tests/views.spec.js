@@ -1309,3 +1309,22 @@ test('synoptiques : configurer un appareil dans une fenêtre (bouton ou double-c
   await page.locator('.nsyn [data-skey="d:b"]').dblclick();
   await expect(page.locator('#synCfgDlg input[data-f=name]').first()).toHaveValue('NODE1');
 });
+
+test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
+  await loadSynthetic(page);
+  await openCfg(page);
+  await page.evaluate(() => { state.d.fixtures.forEach((f, i) => { f.x = -4 + (i % 8); f.y = i < 8 ? 3 : 0; f.z = 6; }); state.d.lieu.racks = [{ id: 'r1', name: 'Baie régie', units: 12 }]; });
+  await page.click('#tabs button[data-v=net]');
+  await page.click('#view .subtabs button[data-nv=racks]');
+  for (const [f, v] of [['x', '0'], ['y', '-6'], ['rz', '180']]) { const i = page.locator(`#view input[data-o=racks][data-f=${f}]`); await i.fill(v); await i.press('Tab'); }
+  expect(await page.evaluate(() => { const r = state.d.lieu.racks[0]; return [r.x, r.y, r.rz, rackPlaced(r)]; })).toEqual([0, -6, 180, true]);
+  await page.click('#tabs button[data-v=plan]');
+  const g = page.locator('#planPages g.prk[data-rack=r1]').first();
+  await expect(g).toContainText('Baie régie');
+  // façade (vue de dessus) côté plateau : la baie tournée de 180° regarde vers +y
+  const c = await page.evaluate(() => rackCorners(state.d.lieu.racks[0]).slice(0, 2).map(p => Math.round(p[1] * 10) / 10));
+  expect(c).toEqual([-5.6, -5.6]);
+  // case « Baies » des éléments affichés
+  await page.locator('#view input[data-pl=racks]').uncheck();
+  await expect(page.locator('#planPages g.prk')).toHaveCount(0);
+});
