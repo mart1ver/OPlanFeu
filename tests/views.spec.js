@@ -1021,7 +1021,7 @@ test('inventaire : bouton 3D par type, aperçu qui tourne sur lui-même', async 
   c.forEach(q => expect(q).toBeLessThan(1e-3));
   await page.click('#ttClose');
   await expect(page.locator('#ttDlg')).toBeHidden();
-  expect(await page.evaluate(() => TT.renderer)).toBeNull();
+  await expect.poll(() => page.evaluate(() => TT.renderer)).toBeNull();
 });
 
 test('étiquettes de tête : règle graduée avec la place de chaque projecteur (0 = axe)', async ({ page }) => {

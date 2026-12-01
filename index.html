@@ -5383,7 +5383,7 @@ async function openTurntable(k) {
 }
 $('#ttDlg').addEventListener('close', ttStop);
 $('#ttDlg').addEventListener('click', e => {
-  if (e.target.id === 'ttClose' || e.target === $('#ttDlg')) return $('#ttDlg').close();
+  if (e.target.id === 'ttClose' || e.target === $('#ttDlg')) { ttStop(); return $('#ttDlg').close(); }
   if (e.target.id === 'ttPause') { TT.spin = !TT.spin; e.target.textContent = t(TT.spin ? 'ttPause' : 'ttPlay'); }
   if (e.target.id === 'ttFlip' && TT.fit) { TT.flip = !TT.flip; TT.fit(); }   // pas de dérive : chaque cadrage repart de zéro
 });
