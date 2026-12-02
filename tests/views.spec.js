@@ -1494,6 +1494,26 @@ test('synoptique électrique : câble groupé de voies de gradateur, les project
   await expect(box).not.toContainText('aucun projecteur');
 });
 
+test('synoptique électrique : tirer une ligne d’un onduleur vers une console non alimentée', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], lines: [], netLinks: [], dmxLines: [], racks: [], consoles: [{ id: 'k', name: 'MA3', device: 'MA3' }],
+      boards: [{ id: 'u', name: 'OND1', kind: 'ups', supply: 'mono', va: 1500, uw: 900 }], devices: [{ id: 'c', name: 'MA3', kind: 'console', power: 400 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'elec'; });
+  await page.click('#tabs button[data-v=syno]');
+  const con = page.locator('.syn [data-enode="d:c"]');
+  await expect(con).toContainText('non alimenté');
+  await page.click('[data-synmode=line]');
+  await page.locator('.syn [data-enode="b:u"]').click();
+  await con.click();
+  const r = await page.evaluate(() => { const L = state.d.lieu, l = L.lines[0]; return [L.lines.length, l.board, L.devices[0].line === l.name]; });
+  expect(r).toEqual([1, 'OND1', true]);
+  await expect(page.locator('.syn [data-enode="d:c"]')).not.toContainText('non alimenté');
+  await expect(page.locator('.syn [data-enode="b:u"]')).toContainText('400');
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);
