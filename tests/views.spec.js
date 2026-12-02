@@ -1310,6 +1310,50 @@ test('synoptiques : configurer un appareil dans une fenêtre (bouton ou double-c
   await expect(page.locator('#synCfgDlg input[data-f=name]').first()).toHaveValue('NODE1');
 });
 
+test('synoptiques : liaisons d’un appareil configurées dans sa fenêtre (lien « Liaisons »)', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [{ id: 'p', name: 'FACE' }], boards: [], lines: [], consoles: [], dmxLines: [], racks: [], models: [{ id: 'm', name: 'GS108', kind: 'switch', eth: 8 }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', model: 'GS108' }, { id: 'b', name: 'NODE1', kind: 'node' }, { id: 'c', name: 'NODE2', kind: 'node' }], netLinks: [{ id: 'n1', a: 'SW1', ap: 1, b: 'NODE1', bp: 1 }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await page.locator('.nsyn [data-skey="d:a"]').dblclick();
+  const dlg = page.locator('#synCfgDlg');
+  await expect(dlg).toBeVisible();
+  // le lien « Liaisons » ouvre la section dans la fenêtre (on reste dans les synoptiques)
+  await dlg.locator('[data-cfglinks]').click();
+  await expect(dlg).toBeVisible();
+  expect(await page.evaluate(() => state.tab)).toBe('syno');
+  const sec = dlg.locator('#cfgLinks');
+  await expect(sec).toContainText('Liaisons de SW1');
+  await expect(sec.locator('.cfglk')).toHaveCount(1);
+  // modifier : longueur, puis arrivée
+  const len = sec.locator('input[data-o=netLinks][data-f=length]'); await len.fill('15'); await len.press('Tab');
+  expect(await page.evaluate(() => state.d.lieu.netLinks[0].length)).toBe(15);
+  // ajouter une liaison Ethernet : départ SW1 au premier port libre, arrivée à choisir
+  await dlg.locator('[data-lkadd=eth]').click();
+  await expect(dlg.locator('#cfgLinks .cfglk')).toHaveCount(2);
+  let nl = await page.evaluate(() => state.d.lieu.netLinks[1]);
+  expect([nl.a, nl.ap, nl.b]).toEqual(['SW1', 2, '']);
+  await dlg.locator(`#cfgLinks select[data-o=netLinks][data-id="${nl.id}"][data-f=b]`).selectOption('NODE2');
+  expect(await page.evaluate(() => state.d.lieu.netLinks[1].b)).toBe('NODE2');
+  await expect(dlg).toBeVisible();
+  // supprimer la première
+  await dlg.locator('[data-lkdel="netLinks:n1"]').click();
+  await expect(dlg.locator('#cfgLinks .cfglk')).toHaveCount(1);
+  expect(await page.evaluate(() => state.d.lieu.netLinks.map(l => l.b))).toEqual(['NODE2']);
+  // un node : ajout d'une ligne DMX en sortie
+  await page.click('#synCfgClose');
+  await page.locator('.nsyn [data-skey="d:b"]').dblclick();
+  await page.locator('#synCfgDlg [data-cfglinks]').click();
+  await page.locator('#synCfgDlg [data-lkadd=dmxout]').click();
+  const dl = await page.evaluate(() => state.d.lieu.dmxLines[0]);
+  expect(dl.src).toBe('NODE1');
+  await page.locator(`#synCfgDlg select[data-o=dmxLines][data-f=dest]`).selectOption('FACE');
+  expect(await page.evaluate(() => state.d.lieu.dmxLines[0].dest)).toBe('FACE');
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);
