@@ -1449,14 +1449,18 @@ test('projecteurs gradués : voie de gradateur, plage DMX du gradateur, patch, �
   await page.click('#tabs button[data-v=elec]');
   const addr = page.locator('#view .dimtab input[data-f=dimAddr]'); await addr.fill('101'); await addr.press('Tab');
   await expect(page.locator('#view .dimtab')).toContainText('3.101–112');
-  // brancher les gradués d'après le patch : 101 → voie 1, 105 → voie 5 (voies créées)
-  await page.click('#tradFrom');
+  // plage réglée : les gradués sont branchés d'après le patch, 101 → voie 1, 105 → voie 5 ; seules ces lignes sont créées, arrivée à leur position
   const F = () => page.evaluate(() => state.d.fixtures.filter(f => f.position === 'P1 Lointain').slice(0, 4).map(f => f.circuit || ''));
   expect(await F()).toEqual(['GRADA1-1', 'GRADA1-1', 'GRADA1-5', '']);
+  expect(await page.evaluate(() => state.d.lieu.lines.map(l => [l.name, l.board, l.dest, l.phase].join('|')))).toEqual(['GRADA1-1|GRADA1|P1 Lointain|L1', 'GRADA1-5|GRADA1|P1 Lointain|L2']);
+  await expect(page.locator('#view')).toContainText('GRADA1-5');
+  // le bouton ne refait rien (déjà branchés)
+  await page.click('#tradFrom');
+  expect(await page.evaluate(() => state.d.lieu.lines.length)).toBe(2);
   // pas de doublon d'adresse pour deux gradués sur la même voie
   expect(await page.evaluate(() => analyse().dupAddrList.some(x => x.startsWith('3.101')))).toBe(false);
   // la voie 5 change : patch incohérent signalé, puis repatché d'après les voies
-  await page.evaluate(() => { state.d.fixtures.filter(f => f.position === 'P1 Lointain')[2].circuit = 'GRADA1-7'; refreshSide(); });
+  await page.evaluate(() => { dimLine(state.d.lieu.devices[1], 7); state.d.fixtures.filter(f => f.position === 'P1 Lointain')[2].circuit = 'GRADA1-7'; refreshSide(); });
   await expect(page.locator('#alerts')).toContainText('dont le patch n’est pas l’adresse de leur voie');
   await page.click('#tradTo');
   expect(await page.evaluate(() => state.d.fixtures.filter(f => f.position === 'P1 Lointain')[2].addr)).toBe(107);
