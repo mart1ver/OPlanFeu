@@ -3128,7 +3128,7 @@ function renderNetSyno() {
       continue;
     }
     const d = x2 - x1 > 40 || isSet(ROUTE[lkId(q.e)]) ? `M${x1} ${y1} H${xv} V${y2} H${x2}` : `M${x1} ${y1} H${x1 + 10} V${Math.min(Y(q.a), Y(q.b)) - 10} H${xv} V${y2} H${x2}`;
-    edges += `<path d="${d}" fill="none" ${style(q.e)} stroke-dasharray="${q.e.k === 'dmx' ? '7 3' : '3 3'}" opacity=".85"/>` + dot(x1, y1, q.e) + dot(x2, y2, q.e);
+    edges += `<path d="${d}" fill="none" ${style(q.e)}${q.e.k === 'dmx' ? '' : ' stroke-dasharray="3 3" opacity=".85"'}/>` + dot(x1, y1, q.e) + dot(x2, y2, q.e);
     // nom du câble au-dessus et univers au-dessous du premier tronçon (comme les autres câbles), au départ pour ne pas s'empiler à l'arrivée
     // si ces textes touchent ceux d'un autre câble : tous deux sous le trait, ou sur le tronçon d'arrivée
     const xe = Math.max(x2 - x1 > 40 ? xv : x1 + 10, x1 + 110) - 4, cand = [[x1 + 6, xe, y1, [-5, 12]], [x1 + 6, xe, y1, [12, 23]], ...(x2 - xv > 60 ? [[xv + 4, x2 - 4, y2, [-5, 12]], [xv + 4, x2 - 4, y2, [12, 23]]] : [])];
