@@ -1478,6 +1478,22 @@ test('projecteurs gradués : voie de gradateur, plage DMX du gradateur, patch, �
   expect(await page.evaluate(() => typeTrad('led'))).toBe(true);
 });
 
+test('synoptique électrique : câble groupé de voies de gradateur, les projecteurs comptés à l’arrivée', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.types.par = { name: 'PAR 64', maker: '', modes: { '': 1 } };
+    d.fixtures.slice(0, 16).forEach((f, i) => { f.type = 'par'; f.univ = 3; f.addr = 1 + i; f.nch = 1; f.position = 'Mur 2.3'; });
+    d.lieu = { points: [], boards: [], lines: [], netLinks: [], consoles: [], racks: [], dmxLines: [],
+      devices: [{ id: 'g', name: 'GRADA1', kind: 'dimmer', dimCh: 128, dimUniv: 3, dimAddr: 1, dimSupply: 'tri', dimCtl: 'dmx', dimAmps: 10, dimOut: 'grada' }] };
+  });
+  await openCfg(page);
+  await page.evaluate(() => { tradFromPatch(); state.synView = 'elec'; });
+  expect(await page.evaluate(() => state.d.lieu.lines.length)).toBe(16);
+  await page.click('#tabs button[data-v=syno]');
+  const box = page.locator('.syn [data-skey="p:Mur 2.3"]');
+  await expect(box).toContainText('16');
+  await expect(box).not.toContainText('aucun projecteur');
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);

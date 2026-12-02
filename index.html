@@ -3410,7 +3410,8 @@ function renderElecGraph() {
       col = '#9a9a9a'; shape = devShape(n.d.kind, bx, by, BW, h, 'box', col);
       l2 = [t('k' + n.d.kind), devPower(n.d) ? kW(devPower(n.d)) : ''].filter(Boolean).join(' · ');
     } else {
-      const ls = new Set(n.inn.map(e => e.l.name)), fx = state.d.fixtures.filter(f => f.position === n.name && ls.has(f.circuit)), w = n.inn.reduce((a, e) => a + e.R.w, 0);
+      // câble groupé : on compte sur ses vraies lignes
+      const ls = new Set(n.inn.flatMap(e => (e.bundle || [e.l]).map(l => l.name))), fx = state.d.fixtures.filter(f => f.position === n.name && ls.has(f.circuit)), w = n.inn.reduce((a, e) => a + e.R.w, 0);
       shape = `<rect class="box pos" x="${bx}" y="${by}" width="${BW}" height="${h}" rx="${Math.min(16, h / 2)}"/>`;
       l2 = [fx.length ? t('esFx', fx.length) : t('nsFx0'), w ? kW(w) : ''].filter(Boolean).join(' · ');
     }
