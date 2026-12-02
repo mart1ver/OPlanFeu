@@ -92,6 +92,7 @@ textarea { resize: vertical; min-height: 56px; }
 label.f input, label.f textarea, label.f select { width: 100%; }
 .btn { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 10px; padding: 11px 14px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; text-align: center; text-decoration: none; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
+.ifc { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .ifc .ifp { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; } .ifc .ifp label { display: flex; gap: 3px; align-items: center; white-space: nowrap; }
 input.c:disabled, select.c:disabled { opacity: .4; cursor: not-allowed; background: transparent; }
 .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); font-weight: 500; font-size: 13px; padding: 8px 12px; }
 .hint { font-size: 11.5px; color: var(--muted); margin: 0; }
@@ -554,7 +555,7 @@ table.dwrap { width: 100%; border-collapse: collapse; } table.dwrap > * > tr > t
 .ccard .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 16px; }
 .ccard label.cf { display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--muted); }
 .ccard label.cf input, .ccard label.cf select { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 4px 7px; min-width: 0; }
-.ccard .protos { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-top: 8px; } .ccard .protos label { display: flex; gap: 5px; align-items: center; }
+.ccard .cifaces { margin-top: 8px; font-size: 13px; } .ccard .cifaces table { margin-top: 4px; } .ccard .protos { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-top: 8px; } .ccard .protos label { display: flex; gap: 5px; align-items: center; }
 .ccard .cstat { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px 16px; margin-top: 12px; font-size: 13px; }
 .ccard .cstat > div { background: var(--bg); border-radius: 9px; padding: 8px 10px; } .ccard .cstat b { font-size: 15px; } .ccard .cstat small { display: block; color: var(--muted); font-size: 11.5px; }
 .ccard h3 { margin: 0 0 10px; font-size: 15px; display: flex; gap: 10px; align-items: center; }
@@ -948,7 +949,7 @@ const I18N = {
     nsNoSrc: 'source inconnue', nsNoDest: 'arrivée ?', nsFx0: 'aucun projecteur', nsDmxLeg: 'DMX (couleur de l’univers)', nsExtra: 'autre câble',
     ptEth: n => `port ${n}`, ptSfp: n => `SFP ${n}`, ptOut: n => `sortie ${n}`, ptIn: n => `entrée ${n}`, pt_eth: 'Ethernet', pt_sfp: 'SFP', pt_out: 'Sortie DMX', pt_in: 'Entrée DMX',
     ptUniv: 'Univers', dvPortsCon: (e, i, o) => `${e} Ethernet, ${i} entrée(s) et ${o} sortie(s) DMX, réglés dans l’onglet Console`, dvGoCon: 'Console →', dvSplitHint: 'Un splitter recopie son entrée sur toutes ses sorties : l’univers des sorties suit celui de l’entrée, sauf s’il est réglé ici.', dvLinksHint: 'Les câbles se branchent dans l’onglet Liaisons.',
-    ptPort: 'Port', ptName: 'Nom du port', ptTo: 'Branché à', ptCable: 'Câble', ptRef: 'Repère', ptVlan: 'VLAN', lk_eth: 'Ethernet', lk_fiber: 'Fibre', lk_dmx5: 'DMX 5 br.', lk_dmx3: 'DMX 3 br.',
+    ptPort: 'Port', ptName: 'Nom du port', ptTo: 'Branché à', ptCable: 'Câble', ptRef: 'Repère', ptVlan: 'VLAN', ptIface: 'Adresse IP · masque · protocoles', cnIfaces: 'Interfaces réseau', cnIfacesHint: 'Chaque port Ethernet de la console a son adresse, son masque et ses protocoles (l’interface 1 est l’adresse de l’appareil). Le nombre d’interfaces est celui des ports Ethernet ci-dessus.', cnIfNoDev: 'Associez un appareil réseau à la console pour régler ses interfaces.', ifOther: 'autre', lk_eth: 'Ethernet', lk_fiber: 'Fibre', lk_dmx5: 'DMX 5 br.', lk_dmx3: 'DMX 3 br.',
     lkRef: 'Repère', lkKind: 'Liaison', lkFrom: 'De', lkTo: 'Vers', lkUV: 'Univers / VLAN', lkNone: 'Aucune liaison. Ajoutez un câble ici, ou branchez les ports dans la fiche des appareils.', lf_all: 'Toutes', lf_net: 'Ethernet et fibre', lf_dmx: 'DMX', addNetLink: 'Ajouter un câble Ethernet',
     dvConn: 'Raccordements', dvNoConn: 'non raccordé', dvSheet: 'Fiche et ports', dvOpenAll: 'Tout déplier', dvCloseAll: 'Tout replier', dvMerge: 'Fusion', dvPoeNeed: 'alimenté par le switch', dvPorts: 'Ports', dvPortsModel: n => `nombres du modèle ${n}, à changer pour cet appareil`, dvPortsDef: 'nombres par défaut : à régler, ou choisir un modèle', dvNoPorts: 'Aucun port.', dNetLinks: 'Liaisons Ethernet et fibre',
     nvModels: 'Modèles', mdHint: "Les modèles de switches, nodes, mergers… du lieu, avec leurs ports (les consoles se décrivent dans l’onglet Console). Chaque appareil de l’onglet Appareils se rattache à un modèle : les ports de switch et de node au-delà du nombre prévu, les univers en trop et les ports PoE manquants sont signalés, et l’occupation des ports s’affiche sous la liste des appareils.",
@@ -1114,7 +1115,7 @@ const I18N = {
     nsNoSrc: 'unknown source', nsNoDest: 'lands ?', nsFx0: 'no fixture', nsDmxLeg: 'DMX (universe colour)', nsExtra: 'other cable',
     ptEth: n => `port ${n}`, ptSfp: n => `SFP ${n}`, ptOut: n => `out ${n}`, ptIn: n => `in ${n}`, pt_eth: 'Ethernet', pt_sfp: 'SFP', pt_out: 'DMX out', pt_in: 'DMX in',
     ptUniv: 'Universe', dvPortsCon: (e, i, o) => `${e} Ethernet, ${i} DMX input(s) and ${o} output(s), set in the Console tab`, dvGoCon: 'Console →', dvSplitHint: 'A splitter copies its input to every output: output universes follow the input unless set here.', dvLinksHint: 'Cables are plugged in the Links tab.',
-    ptPort: 'Port', ptName: 'Port name', ptTo: 'Plugged into', ptCable: 'Cable', ptRef: 'Label', ptVlan: 'VLAN', lk_eth: 'Ethernet', lk_fiber: 'Fibre', lk_dmx5: 'DMX 5-pin', lk_dmx3: 'DMX 3-pin',
+    ptPort: 'Port', ptName: 'Port name', ptTo: 'Plugged into', ptCable: 'Cable', ptRef: 'Label', ptVlan: 'VLAN', ptIface: 'IP address · mask · protocols', cnIfaces: 'Network interfaces', cnIfacesHint: 'Each Ethernet port of the console has its own address, mask and protocols (interface 1 is the device address). The number of interfaces is the Ethernet port count above.', cnIfNoDev: 'Link a network device to the console to set its interfaces.', ifOther: 'other', lk_eth: 'Ethernet', lk_fiber: 'Fibre', lk_dmx5: 'DMX 5-pin', lk_dmx3: 'DMX 3-pin',
     lkRef: 'Label', lkKind: 'Link', lkFrom: 'From', lkTo: 'To', lkUV: 'Universe / VLAN', lkNone: 'No link yet. Add a cable here, or plug ports in the device sheets.', lf_all: 'All', lf_net: 'Ethernet and fibre', lf_dmx: 'DMX', addNetLink: 'Add an Ethernet cable',
     dvConn: 'Connections', dvNoConn: 'not connected', dvSheet: 'Sheet and ports', dvOpenAll: 'Expand all', dvCloseAll: 'Collapse all', dvMerge: 'Merge', dvPoeNeed: 'powered by the switch', dvPorts: 'Ports', dvPortsModel: n => `counts from model ${n}, can be changed for this device`, dvPortsDef: 'default counts: set them, or pick a model', dvNoPorts: 'No port.', dNetLinks: 'Ethernet and fibre links',
     nvModels: 'Models', mdHint: 'The venue’s switch, node, merger… models, with their ports (consoles are described in the Console tab). Each device of the Devices tab is linked to a model: switch and node ports beyond the model’s count, too many universes and missing PoE ports are flagged, and port usage is shown under the device list.',
@@ -3087,7 +3088,7 @@ function renderNetSyno() {
     const c0 = (n.cons || [])[0], m = c0 && conModel(c0);
     const mdl = n.d && n.kind === 'switch' ? devModel(n.d) : null;
     const l2p = [t('k' + (n.kind === 'src' ? 'other' : n.kind)), mdl ? t(mdl.managed ? 'swManaged' : 'swUnmanaged') : '', n.d && n.d.rack ? n.d.rack + (n.d.rackU ? ' U' + n.d.rackU : '') : '', n.kind === 'merger' ? t('mg_' + (n.d.merge || 'htp')) : '', n.kind === 'dimmer' && parseInt(n.d.dimCh, 10) > 0 ? parseInt(n.d.dimCh, 10) + ' × ' + (n.d.dimAmps ? n.d.dimAmps + ' A' : '?') + ' ' + (n.d.dimSupply === 'mono' ? 'mono' : 'tri') : '', n.d && n.d.model ? n.d.model : m ? m[1] : '', n.cons && n.cons.length && c0.name !== n.name ? c0.name : ''].filter(Boolean);
-    let l3 = [n.d.ip || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
+    let l3 = [(n.d.name ? devIps(n.d).join(' / ') : n.d.ip) || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
     // deuxième ligne trop longue (noms de ports à sa hauteur) et troisième vide : la suite passe en troisième ligne
     if (!l3 && l2p.length > 1 && fit(l2, L2.w, 10.5 * .95) !== l2) {
       let k = 1; while (k < l2p.length - 1 && fit(l2p.slice(0, k + 1).join(' · '), L2.w, 10.5 * .95) === l2p.slice(0, k + 1).join(' · ')) k++;
@@ -4066,6 +4067,20 @@ function devCounts(d) {
 const devHasNet = d => { const c = devCounts(d); return c.eth + c.sfp > 0; };
 const swUnmanaged = d => d.kind === 'switch' && !!devModel(d) && !devModel(d).managed;
 const devHasIp = d => devHasNet(d) && !swUnmanaged(d);
+// interfaces réseau d'une console, d'un ordinateur ou d'un serveur média : chaque port Ethernet / SFP a son adresse IP,
+// son masque et ses protocoles ; l'interface 1 garde l'adresse et le masque de l'appareil (d.ip, d.mask), les autres sont dans d.ifaces
+const NET_PROTOS = [['artnet', 'Art-Net'], ['sacn', 'sACN'], ['manet2', 'MA-Net2'], ['manet3', 'MA-Net3'], ['osc', 'OSC'], ['other', 'autre']];
+const MULTI_NIC = ['console', 'pc', 'media'];
+const devMultiNic = d => MULTI_NIC.includes(d.kind) && devHasIp(d);
+const devIface = (d, key) => { const r = (d.ifaces || {})[key] || {}; return key === 'e1' ? { ip: d.ip, mask: d.mask, protos: r.protos || [] } : { ip: r.ip, mask: r.mask, protos: r.protos || [] }; };
+const devIps = d => { if (!devMultiNic(d)) return d.ip ? [d.ip] : []; const c = devCounts(d), n = c.eth + c.sfp, r = []; for (let i = 1; i <= n; i++) { const ip = devIface(d, 'e' + i).ip; if (ip) r.push(ip); } return r; };
+// champs d'une interface : adresse, masque, protocoles (fiche d'appareil, carte de console)
+function ifaceHtml(d, key) {
+  const x = esc, I = devIface(d, key), e1 = key === 'e1';
+  const ip = e1 ? `<input class="c box" data-o="devices" data-id="${x(d.id)}" data-f="ip" style="width:8em" value="${x(I.ip || '')}" placeholder="IP">` : `<input class="c box" data-iface="${key}" data-ifield="ip" data-id="${x(d.id)}" style="width:8em" value="${x(I.ip || '')}" placeholder="IP">`;
+  const mk = e1 ? `<input class="c box" data-o="devices" data-id="${x(d.id)}" data-f="mask" style="width:8.5em" value="${x(I.mask || '')}" placeholder="${x(state.d.lieu.settings.mask || t('dvMask'))}">` : `<input class="c box" data-iface="${key}" data-ifield="mask" data-id="${x(d.id)}" style="width:8.5em" value="${x(I.mask || '')}" placeholder="${x(t('dvMask'))}">`;
+  return `<span class="ifc">${ip}${mk}<span class="ifp">${NET_PROTOS.map(([k, n]) => `<label><input type="checkbox" data-iface="${key}" data-iproto="${k}" data-id="${x(d.id)}"${I.protos.includes(k) ? ' checked' : ''}> ${x(k === 'other' ? t('ifOther') : n)}</label>`).join('')}</span></span>`;
+}
 // un appareil peut-il recevoir cette liaison : eth (cuivre), fiber (SFP), out / in (DMX)
 const devCanLink = (d, k) => { const c = devCounts(d); return k === 'eth' ? c.eth > 0 : k === 'fiber' ? c.sfp > 0 : k === 'net' ? c.eth + c.sfp > 0 : k === 'out' ? c.out > 0 : c.in > 0; };
 // ports : « e3 » Ethernet 3 (les SFP à la suite des ports cuivre), « o2 » sortie DMX 2, « i1 » entrée DMX 1
@@ -4170,6 +4185,11 @@ function netIssues() {   // adresses en double ou hors réseau ; ports pris deux
       const m = ipInt(d.mask) ?? msk;
       if (net !== null && m !== null && ((ip & m) >>> 0) !== ((net & m) >>> 0)) add(d.id, 'ipOut');
     }
+    if (devMultiNic(d)) Object.entries(d.ifaces || {}).forEach(([k, I]) => {
+      if (k === 'e1' || !I.ip) return; const v = ipInt(I.ip);
+      if (v === null) { add(d.id, 'ipOut'); return; }
+      if (seen.has(v)) { add(d.id, 'ipDup'); if (seen.get(v) !== d.id) add(seen.get(v), 'ipDup'); } else seen.set(v, d.id);
+    });
     const P = devPortList(d, links);
     for (const p of P.list) {
       const both = m => p.use.forEach(u => { add(u.x.l.id, m); add((devByName(u.other) || {}).id, m); add(d.id, m); });
@@ -4245,11 +4265,11 @@ function devSheet(d, P) {
     const vlan = p.dir === 'eth' && d.kind === 'switch' ? `<input class="c box"${swUnmanaged(d) ? ` disabled title="${x(t('ipNoSw'))}"` : ''} data-pvlan="${p.key}" data-id="${x(d.id)}" inputmode="numeric" style="width:3.6em" value="${x((d.portVlan || {})[p.key] ?? '')}" placeholder="—">` : '';
     return `<tr${bad ? ' class="bad"' : ''}><td class="ro" style="white-space:nowrap"><b>${x(t('pt_' + (p.sfp ? 'sfp' : p.dir)))}</b>${p.poe ? ' <i class="poe">⚡</i>' : ''}</td>
 <td><input class="c box" data-pname="${p.key}" data-id="${x(d.id)}" style="width:7em" value="${x((d.portNames || {})[p.key] || '')}" placeholder="${x(portLabel({ ...d, portNames: {} }, p.key))}"></td>
-<td>${uni}</td>${d.kind === 'switch' ? `<td>${vlan}</td>` : ''}<td class="ro">${conn}${p.use.length > 1 ? ` <span class="missing" style="font-size:11px">${x(t('portDup'))}</span>` : ''}${p.over && p.use.length ? ` <span class="missing" style="font-size:11px">${x(t('portOver'))}</span>` : ''}</td></tr>`;
+<td>${uni}</td>${d.kind === 'switch' ? `<td>${vlan}</td>` : ''}${devMultiNic(d) ? `<td>${p.dir === 'eth' ? ifaceHtml(d, p.key) : ''}</td>` : ''}<td class="ro">${conn}${p.use.length > 1 ? ` <span class="missing" style="font-size:11px">${x(t('portDup'))}</span>` : ''}${p.over && p.use.length ? ` <span class="missing" style="font-size:11px">${x(t('portOver'))}</span>` : ''}</td></tr>`;
   }).join('');
   const counts = isCon ? `<span class="cf"><span>${x(t('dvPorts'))}</span><span class="mut" style="font-size:12px">${x(t('dvPortsCon', c.eth, c.in, c.out))} <button type="button" class="linkbtn" data-nv="console">${x(t('dvGoCon'))}</button></span></span>`
     : `<span class="cf"><span>${x(t('dvPorts'))}</span><small class="mut">${x(m ? t('dvPortsModel', m.name) : t('dvPortsDef'))}</small></span>${cnt('eth', 'eth', 'mdEth')}${d.kind === 'switch' ? cnt('poe', 'poe', 'mdPoe') : ''}${cnt('sfp', 'sfp', 'mdSfp')}${cnt('in', 'dmxIn', 'mdDmxIn')}${cnt('out', 'dmxOut', 'mdDmxOut')}`;
-  const heads = ['ptPort', 'ptName', 'ptUniv', ...(d.kind === 'switch' ? ['ptVlan'] : []), 'ptTo'];
+  const heads = ['ptPort', 'ptName', 'ptUniv', ...(d.kind === 'switch' ? ['ptVlan'] : []), ...(devMultiNic(d) ? ['ptIface'] : []), 'ptTo'];
   return `<div class="dvsheet"><div class="cgrid">${fld('dvMask', (devHasIp(d) ? inp('mask', d.mask, 8) : inp('mask', d.mask, 8).replace('<input', `<input disabled title="${x(t(swUnmanaged(d) ? 'ipNoSw' : 'ipNoNet'))}"`)).replace('value=""', `value="" placeholder="${devHasIp(d) ? x(L.settings.mask || '') : ''}"`))}${fld('dvMac', devHasNet(d) ? inp('mac', d.mac, 9) : inp('mac', d.mac, 9).replace('<input', `<input disabled title="${x(t('ipNoNet'))}"`))}
 ${d.kind === 'dimmer' ? dimFields(d) : ''}
 ${d.kind === 'merger' ? fld('dvMerge', `<select class="c" data-o="devices" data-id="${x(d.id)}" data-f="merge">${opts(['htp', 'ltp', 'backup'], d.merge || 'htp', v => t('mg_' + v))}</select>`) : ''}
@@ -4293,11 +4313,16 @@ ${f('version', 'cnVersion', inp('consoles', c, 'version', c.version, 8))}
 ${f('device', 'cnDevice', sel('consoles', c, 'device', '<option value=""></option>' + opt(devs, c.device)))}
 ${f('showfile', 'cnShow', inp('consoles', c, 'showfile', c.showfile, 10))}${f('notes', 'cnNotes', inp('consoles', c, 'notes', c.notes, 10))}</div>
 ${dev && +c.dmxPorts > 0 ? `<div class="protos"><span style="color:var(--muted)">${esc(t('cnOutU'))} :</span>${Array.from({ length: +c.dmxPorts }, (_, i) => `<label>${esc(portLabel(dev, 'o' + (i + 1)))} <input class="c box" data-puniv="o${i + 1}" data-id="${esc(dev.id)}" inputmode="numeric" style="width:3.4em" value="${esc((dev.portUniv || {})['o' + (i + 1)] ?? '')}" placeholder="U"></label>`).join('')}</div>` : ''}
+${(() => {   // interfaces réseau : une par port Ethernet
+  if (!dev) return +c.ethPorts > 1 ? `<p class="hint2">${esc(t('cnIfNoDev'))}</p>` : '';
+  const cc = devCounts(dev), n = cc.eth + cc.sfp; if (!n) return '';
+  return `<div class="cifaces"><span style="color:var(--muted)">${esc(t('cnIfaces'))} :</span><table class="grid ptab"><tbody>${Array.from({ length: n }, (_, i) => `<tr><td class="ro" style="white-space:nowrap"><b>${esc(portLabel(dev, 'e' + (i + 1)))}</b></td><td>${ifaceHtml(dev, 'e' + (i + 1))}</td></tr>`).join('')}</tbody></table><p class="hint2" style="margin:4px 0 0">${esc(t('cnIfacesHint'))}</p></div>`;
+})()}
 <div class="protos"><span style="color:var(--muted)">${esc(t('cnProtos'))} :</span>${CON_PROTOS.map(([k, n]) => `<label><input type="checkbox" data-o="consoles" data-id="${esc(c.id)}" data-f="protocols" data-v="${k}"${(c.protocols || []).includes(k) ? ' checked' : ''}> ${esc(n)}</label>`).join('')}</div>
 <div class="cstat"><div><b class="${C.overP ? 'missing' : ''}">${esc(t('csParams'))}</b>${C.max ? ` <span class="gauge ${C.overP ? 'over' : pct > 90 ? 'warn' : 'ok'}"><i style="width:${pct}%"></i></span>` : ''}<small>${esc(C.max ? t('csParamsSub', C.U.ch, C.max) : t('csNoMax'))}</small></div>
 <div><b class="${C.overU ? 'missing' : ''}">${esc(t('csUniv'))}</b><small>${esc(t('csUnivSub', C.U.univ, c.universes))}</small></div>
 <div><b class="${C.protoOk ? '' : 'missing'}">${esc(t('csProto'))}</b><small>${esc(C.protoOk ? t('csProtoOk', protoName(C.proto)) : t('csProtoBad', protoName(C.proto)))}</small></div>
-<div><b>${esc(t('csDev'))}</b><small>${esc(t('csDevSub', dev ? dev.name : '', dev ? dev.ip : ''))}</small></div></div></div>`;
+<div><b>${esc(t('csDev'))}</b><small>${esc(t('csDevSub', dev ? dev.name : '', dev ? devIps(dev).join(' / ') : ''))}</small></div></div></div>`;
     }).join('');
     body = title('nvConsole') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('conHint'))}</p>` + setRow +
       `<button type="button" class="minibtn noprint" id="addConsole">${esc(t('addConsole'))}</button>${cards}`;
@@ -5466,7 +5491,7 @@ function dossierPages() {
     const dRows = [...L.dmxLines].sort((a, b) => natCmp(a.name, b.name)).map(x => { const ch = dmxChain(x); return `<tr>${td(x.name, 'b')}${td(x.src)}${td(isSet(x.port) ? pl(x.src, 'o' + x.port) || x.port : '')}${td(x.universe, 'n')}${td(x.dest + (devByName(x.dest) && isSet(x.destPort) ? ' · ' + pl(x.dest, 'i' + x.destPort) : ''))}${td(x.length ? x.length + ' m' : '', 'n')}${td(ch.length || '', 'n' + (ch.length > 32 ? ' bad' : ''))}${td(ch.map(f => f.fid || '?').join(' → '), 'w')}</tr>`; });
     const iss = netIssues();
     const links = allLinks();
-    const vRows = L.devices.map(v => { const up = devUplinks(v, links); return `<tr>${td(v.name, 'b')}${td(t('k' + v.kind))}${td(v.model || '')}${td(v.ip, iss.has(v.id) ? 'bad' : '')}${td(v.mask || L.settings.mask)}${td(up.map(u => u.text + (u.vlan ? ' (VLAN ' + u.vlan + ')' : '')).join(', '), 'w')}${td(v.mac, 'w')}${td(v.location)}</tr>`; });
+    const vRows = L.devices.map(v => { const up = devUplinks(v, links); return `<tr>${td(v.name, 'b')}${td(t('k' + v.kind))}${td(v.model || '')}${td(devIps(v).join(' / '), iss.has(v.id) ? 'bad' : '')}${td(v.mask || L.settings.mask)}${td(up.map(u => u.text + (u.vlan ? ' (VLAN ' + u.vlan + ')' : '')).join(', '), 'w')}${td(v.mac, 'w')}${td(v.location)}</tr>`; });
     const nRows = [...(L.netLinks || [])].sort((a, b) => natCmp(a.a || '', b.a || '')).map(l => `<tr>${td(l.name, 'b')}${td(t('lk_' + (l.kind || 'eth')))}${td((l.a || '') + (isSet(l.ap) ? ' · ' + pl(l.a, 'e' + l.ap) : ''))}${td((l.b || '') + (isSet(l.bp) ? ' · ' + pl(l.b, 'e' + l.bp) : ''))}${td(l.length ? l.length + ' m' : '', 'n')}${td(l.notes, 'w')}</tr>`);
     sec('dmx', `<div class="dpage"><h2>${esc(t('dDmxTitle'))}</h2><p style="margin:0 0 3mm">${esc(t('setProto'))} : ${esc(L.settings.proto === 'sacn' ? 'sACN' : 'Art-Net')} · ${esc(t('setNet'))} ${esc(L.settings.net || '')} / ${esc(L.settings.mask || '')}${L.settings.gw ? ' · ' + esc(t('setGw')) + ' ' + esc(L.settings.gw) : ''}</p>
 ${cRows.length ? `<h3>${esc(t('dConsoles'))}</h3>${dtab([t('cnName'), t('cnRole'), t('cnModel'), t('csParams'), t('csUniv'), t('cnProtos'), t('cnVersion'), t('cnDevice'), t('cnShow')], cRows)}` : ''}
@@ -6838,6 +6863,17 @@ view.addEventListener('change', e => {
   if (e.target.id === 'headFmt') { state.headFmt = e.target.value; store.set('headFmt', state.headFmt); render(); return; }
   if (e.target.id === 'headSol') { state.headSol = e.target.checked; render(); return; }
   if (e.target.id === 'labEnds' || e.target.id === 'labJar') { state[e.target.id] = e.target.checked; render(); return; }
+  // interface réseau (console, ordinateur, serveur média) : adresse, masque, protocoles
+  const ik = e.target.closest('[data-iface]');
+  if (ik) {
+    const d = state.d.lieu.devices.find(y => y.id === ik.dataset.id); if (!d) return;
+    const key = ik.dataset.iface, r = { ...((d.ifaces || {})[key] || {}) };
+    if (ik.dataset.iproto) { const set = new Set(r.protos || []); if (ik.checked) set.add(ik.dataset.iproto); else set.delete(ik.dataset.iproto); r.protos = NET_PROTOS.map(q => q[0]).filter(q => set.has(q)); if (!r.protos.length) delete r.protos; }
+    else { const v = ik.value.trim(); if (v) r[ik.dataset.ifield] = v; else delete r[ik.dataset.ifield]; }
+    const all = { ...(d.ifaces || {}) }; if (Object.keys(r).length) all[key] = r; else delete all[key];
+    if (Object.keys(all).length) d.ifaces = all; else delete d.ifaces;
+    touch(); render(); return;
+  }
   // fiche d'un appareil : port branché, nom et VLAN d'un port, nombre de ports
   const pk = e.target.closest('[data-puniv],[data-pname],[data-pvlan],[data-dport]');
   if (pk) {

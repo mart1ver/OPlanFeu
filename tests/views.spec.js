@@ -1397,6 +1397,36 @@ test('réseau : pas d’IP ni de liaison Ethernet/fibre sans port ; switch non a
   expect(await page.evaluate(() => state.d.lieu.netLinks.map(l => l.a + '>' + l.b))).toEqual(['SW1>NODE1']);
 });
 
+test('consoles : une adresse IP, un masque et des protocoles par interface réseau', async ({ page }) => {
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], boards: [], lines: [], dmxLines: [], racks: [], netLinks: [], models: [],
+      consoles: [{ id: 'k', name: 'MA3', device: 'MA3', ethPorts: 2, protocols: ['artnet', 'manet3'] }],
+      devices: [{ id: 'c', name: 'MA3', kind: 'console', ip: '2.0.0.1' }, { id: 'p', name: 'PC', kind: 'pc', ip: '2.0.0.2' }] };
+  });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=net]'); await page.click('#view [data-nv=console]');
+  const card = page.locator('#view .ccard .cifaces');
+  await expect(card.locator('tbody tr')).toHaveCount(2);
+  // interface 1 : l'adresse de l'appareil ; interface 2 : la sienne
+  await expect(card.locator('input[data-o=devices][data-f=ip]')).toHaveValue('2.0.0.1');
+  const ip2 = card.locator('input[data-iface=e2][data-ifield=ip]'); await ip2.fill('192.168.0.10'); await ip2.press('Tab');
+  const m2 = card.locator('input[data-iface=e2][data-ifield=mask]'); await m2.fill('255.255.255.0'); await m2.press('Tab');
+  await card.locator('input[data-iface=e1][data-iproto=artnet]').check();
+  await card.locator('input[data-iface=e2][data-iproto=manet3]').check();
+  expect(await page.evaluate(() => state.d.lieu.devices[0].ifaces)).toEqual({ e1: { protos: ['artnet'] }, e2: { ip: '192.168.0.10', mask: '255.255.255.0', protos: ['manet3'] } });
+  // adresse en double avec un autre appareil : signalée
+  await page.evaluate(() => { state.d.lieu.devices[1].ip = '192.168.0.10'; });
+  expect(await page.evaluate(() => netIssues().get('p') || [])).toContain('ipDup');
+  // fiche de l'appareil : la même interface dans le tableau des ports
+  await page.click('#view [data-nv=net]'); await page.click('#view [data-devtog=c]');
+  await expect(page.locator('#view tr.devsheet input[data-iface=e2][data-ifield=ip]')).toHaveValue('192.168.0.10');
+  await expect(page.locator('#view tr.devsheet input[data-iface=e2][data-iproto=manet3]')).toBeChecked();
+  // synoptique : les deux adresses dans la boîte
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await expect(page.locator('.nsyn [data-sdev=MA3]')).toContainText('2.0.0.1 / 192.168.0.10');
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);
