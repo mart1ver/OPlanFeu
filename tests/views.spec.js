@@ -1468,6 +1468,9 @@ test('baies : placer et tourner sur le plan ; pas de déplacement par simple gli
   await page.click('#tabs button[data-v=v3d]');
   await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
   const s0 = await page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.userData && o.userData.rack) m = o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
+  // info-bulle : le nom et un cadenas ouvert
+  await page.mouse.move(s0[0], s0[1]); await page.mouse.move(s0[0] + 1, s0[1] + 1);
+  await expect(page.locator('.v3tip')).toHaveText('🔓 Baie régie');
   await page.mouse.move(s0[0], s0[1]); await page.mouse.down(); await page.mouse.move(s0[0] + 60, s0[1] + 10, { steps: 6 }); await page.mouse.up();
   expect(await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; })).toEqual([-0.5, -1.5]);
 });

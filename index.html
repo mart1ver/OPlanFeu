@@ -6137,7 +6137,7 @@ function buildV3Scene(fx) {
     const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(pick, false).find(h => isShown(h.object)), rh = ray.intersectObjects(rackPick, false)[0];
     el.style.cursor = rh ? 'context-menu' : '';
-    if (rh && (!hit || rh.distance < hit.distance)) { const r0 = rh.object.userData.rack; tip.textContent = [r0.name, r0.location, r0.locked ? '🔒 ' + t('rkmLocked') : t('rkDrag3d')].filter(Boolean).join(' · '); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return; }
+    if (rh && (!hit || rh.distance < hit.distance)) { const r0 = rh.object.userData.rack; tip.textContent = (r0.locked ? '🔒 ' : '🔓 ') + (r0.name || ''); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return; }
     if (hit) {
       const f = hit.object.userData.f, o2 = hit.object.userData.st;
       tip.textContent = f ? [f.fid, typeName(f.type), f.mode, patchText(f), f.position, f.circuit, f.dmxLine, f.gel, (() => { const b = V3.beamInfo && V3.beamInfo.get(f.type); return b ? `${Math.round(b.ba)}° / ${Math.round(b.fa)}°${b.src === 'gdtf' ? ' (GDTF)' : ''}` : ''; })()].filter(Boolean).join(' · ') : `${o2.name} · ${o2.kind} · ${o2.layer}`;
