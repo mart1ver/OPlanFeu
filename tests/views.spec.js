@@ -565,7 +565,7 @@ test('les consoles figurent dans les appareils du réseau', async ({ page }) => 
 test('appareils : ports réglés dans la fiche, univers des sorties de console et de splitter', async ({ page }) => {
   await loadSynthetic(page, d => {
     d.lieu = { points: [], boards: [], lines: [], netLinks: [{ id: 'l1', kind: 'eth', a: 'SW régie', ap: 5, b: 'Node 1', bp: 1 }],
-      models: [{ id: 'm', name: 'Switch 8', kind: 'switch', eth: 6, sfp: 2, poe: 4 }],
+      models: [{ id: 'm', name: 'Switch 8', kind: 'switch', eth: 6, sfp: 2, poe: 4, managed: true }],
       consoles: [{ id: 'k', name: 'MA3', device: 'MA3' }],
       devices: [{ id: 'c', name: 'MA3', kind: 'console' }, { id: 'sr', name: 'SW régie', kind: 'switch', model: 'Switch 8' }, { id: 'n', name: 'Node 1', kind: 'node', poe: true }, { id: 'sp', name: 'Split', kind: 'splitter', ports: { in: 1, out: 4 } }],
       dmxLines: [{ id: 'a', name: 'DMX A', src: 'MA3', port: 2, universe: null, dest: 'Split', destPort: 1 }, { id: 'b', name: 'DMX B', src: 'Split', port: 1, dest: 'P1 Lointain' }, { id: 'c2', name: 'DMX C', src: 'Split', port: 3, dest: 'P2 Milieu' }] };
@@ -1352,6 +1352,49 @@ test('synoptiques : liaisons d’un appareil configurées dans sa fenêtre (lien
   expect(dl.src).toBe('NODE1');
   await page.locator(`#synCfgDlg select[data-o=dmxLines][data-f=dest]`).selectOption('FACE');
   expect(await page.evaluate(() => state.d.lieu.dmxLines[0].dest)).toBe('FACE');
+});
+
+test('réseau : pas d’IP ni de liaison Ethernet/fibre sans port ; switch non administrable sans IP ni VLAN', async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 1000 });
+  await loadSynthetic(page, d => {
+    d.lieu = { points: [], boards: [], lines: [], consoles: [], dmxLines: [], racks: [], netLinks: [],
+      models: [{ id: 'm1', name: 'GS108', kind: 'switch', eth: 8 }, { id: 'm2', name: 'GS724', kind: 'switch', eth: 22, sfp: 2, managed: true }],
+      devices: [{ id: 'a', name: 'SW1', kind: 'switch', model: 'GS108', ip: '2.0.0.9' }, { id: 'b', name: 'SW2', kind: 'switch', model: 'GS724' }, { id: 'c', name: 'SPLIT', kind: 'splitter' }, { id: 'n', name: 'NODE1', kind: 'node' }] };
+  });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=net]'); await page.click('#view [data-nv=net]');
+  const ip = id => page.locator(`#view input[data-o=devices][data-id=${id}][data-f=ip]`);
+  await expect(ip('a')).toBeDisabled(); await expect(ip('c')).toBeDisabled();
+  await expect(ip('b')).toBeEnabled(); await expect(ip('n')).toBeEnabled();
+  expect(await page.evaluate(() => netIssues().get('a') || [])).toEqual([]);
+  await page.click('#view [data-devtog=a]');
+  await expect(page.locator('#view input[data-pvlan=e1][data-id=a]')).toBeDisabled();
+  await expect(page.locator('#view input[data-o=devices][data-id=a][data-f=mac]')).toBeEnabled();
+  await page.click('#view [data-devtog=c]');
+  await expect(page.locator('#view input[data-o=devices][data-id=c][data-f=mac]')).toBeDisabled();
+  // fenêtre de configuration du splitter : ni Ethernet ni fibre à ajouter ; un switch sans SFP : pas de fibre
+  await page.evaluate(() => { state.synView = 'net'; });
+  await page.click('#tabs button[data-v=syno]');
+  await page.locator('.nsyn [data-skey="d:c"]').click(); await page.click('#synTools [data-syncfg]');
+  await page.locator('#synCfgDlg [data-cfglinks]').click();
+  await expect(page.locator('#synCfgDlg [data-lkadd=eth]')).toHaveCount(0);
+  await expect(page.locator('#synCfgDlg [data-lkadd=fiber]')).toHaveCount(0);
+  await expect(page.locator('#synCfgDlg [data-lkadd=dmxout]')).toHaveCount(1);
+  await expect(page.locator('#synCfgDlg #cfgLinks')).not.toContainText('se règlent ici');
+  await expect(page.locator('#synCfgDlg input[data-f=ip]')).toBeDisabled();
+  await page.click('#synCfgClose');
+  await page.locator('.nsyn [data-skey="d:a"]').click(); await page.click('#synTools [data-syncfg]');
+  await page.locator('#synCfgDlg [data-cfglinks]').click();
+  await expect(page.locator('#synCfgDlg [data-lkadd=eth]')).toHaveCount(1);
+  await expect(page.locator('#synCfgDlg [data-lkadd=fiber]')).toHaveCount(0);
+  await page.click('#synCfgClose');
+  // relier en Ethernet : le splitter est refusé
+  await page.click('[data-synmode=eth]');
+  await page.locator('.nsyn [data-sdev=SPLIT]').click();
+  await expect(page.locator('#view')).toContainText('SPLIT n’a pas de port de ce type');
+  expect(await page.evaluate(() => state.synFrom)).toBeNull();
+  await page.locator('.nsyn [data-sdev=SW1]').click(); await page.locator('.nsyn [data-sdev=NODE1]').click();
+  expect(await page.evaluate(() => state.d.lieu.netLinks.map(l => l.a + '>' + l.b))).toEqual(['SW1>NODE1']);
 });
 
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
