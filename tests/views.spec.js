@@ -1329,7 +1329,7 @@ test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de 
   await expect(page.locator('#planPages g.prk')).toHaveCount(0);
 });
 
-test('baies : placer, glisser et tourner sur le plan ; glisser en 3D', async ({ page }) => {
+test('baies : placer et tourner sur le plan ; pas de déplacement par simple glisser (plan et 3D)', async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 1000 });
   await loadSynthetic(page);
   await openCfg(page);
@@ -1338,23 +1338,21 @@ test('baies : placer, glisser et tourner sur le plan ; glisser en 3D', async ({ 
   // placer : au milieu des projecteurs, devant
   await page.click('#view [data-rkplace=r1]');
   expect(await page.evaluate(() => { const r = state.d.lieu.racks[0]; return [r.x, r.y]; })).toEqual([-0.5, -1.5]);
-  // glisser sur le plan (vue de dessus) : x augmente vers la droite, y vers le haut
+  await page.waitForTimeout(800);
+  // glisser sur le plan : la baie ne bouge pas
   const g = page.locator('#planPages g.prk').first(); await g.scrollIntoViewIfNeeded(); const b = await g.boundingBox();
-  const k = await page.evaluate(() => { const s = document.querySelector('#planPages svg'); return s.getBoundingClientRect().width / +s.dataset.pw * +s.dataset.k; });   // px par mètre
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
-  await page.mouse.move(b.x + b.width / 2 + 2 * k, b.y + b.height / 2 - 1 * k, { steps: 6 }); await page.mouse.up();
-  let r = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; });
-  expect(Math.abs(r[0] - 1.5)).toBeLessThan(.05); expect(Math.abs(r[1] + 0.5)).toBeLessThan(.05);
+  await page.mouse.move(b.x + b.width / 2 + 120, b.y + b.height / 2 - 60, { steps: 6 }); await page.mouse.up();
+  expect(await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; })).toEqual([-0.5, -1.5]);
   // clic droit : quart de tour
   await page.locator('#planPages g.prk').first().click({ button: 'right' });
   expect(await page.evaluate(() => state.d.lieu.racks[0].rz)).toBe(90);
-  // 3D : glisser la boîte de la baie
+  // 3D : glisser sur la baie fait tourner la caméra, pas la baie
   await page.click('#tabs button[data-v=v3d]');
   await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
   const s0 = await page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.userData && o.userData.rack) m = o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
   await page.mouse.move(s0[0], s0[1]); await page.mouse.down(); await page.mouse.move(s0[0] + 60, s0[1] + 10, { steps: 6 }); await page.mouse.up();
-  const r2 = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; });
-  expect(Math.hypot(r2[0] - r[0], r2[1] - r[1])).toBeGreaterThan(.3);
+  expect(await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; })).toEqual([-0.5, -1.5]);
 });
 
 test('baies : menu Alt + clic (position chiffrée, déplacer sur un axe, tourner, verrouiller) sur le plan et en 3D', async ({ page }) => {
