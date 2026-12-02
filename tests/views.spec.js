@@ -1427,6 +1427,53 @@ test('consoles : une adresse IP, un masque et des protocoles par interface rése
   await expect(page.locator('.nsyn [data-sdev=MA3]')).toContainText('2.0.0.1 / 192.168.0.10');
 });
 
+test('projecteurs gradués : voie de gradateur, plage DMX du gradateur, patch, étiquettes du plan', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page, d => {
+    d.types.par = { name: 'PAR 64', maker: '', modes: { '': 1 } };
+    d.types.svo = { name: 'ADB Svoboda HT 2251', maker: 'ADB', modes: { '': 1 } };
+    d.types.led = { name: 'Rush PAR 2 RGBW Zoom', maker: 'Martin', modes: { '9': 9 } };
+    const P = d.fixtures.filter(f => f.position === 'P1 Lointain');
+    P[0].type = 'par'; P[0].univ = 3; P[0].addr = 101; P[0].nch = 1;
+    P[1].type = 'par'; P[1].univ = 3; P[1].addr = 101; P[1].nch = 1;       // deux PAR en parallèle sur la même voie
+    P[2].type = 'svo'; P[2].univ = 3; P[2].addr = 105; P[2].nch = 1;
+    P[3].type = 'led';
+    d.lieu = { points: [], boards: [{ id: 'b', name: 'TGBT', supply: 'tri', amps: 63 }], lines: [], netLinks: [], consoles: [], racks: [],
+      dmxLines: [{ id: 'x', name: 'DMX G', src: 'Node', port: 1, universe: 3, dest: 'GRADA1' }, { id: 'y', name: 'DMX A', src: 'Node', port: 2, universe: 1, dest: 'P1 Lointain' }],
+      devices: [{ id: 'n', name: 'Node', kind: 'node' }, { id: 'g', name: 'GRADA1', kind: 'dimmer', dimCh: 12, dimSupply: 'tri', dimCtl: 'dmx', dimAmps: 10, dimOut: 'grada' }] };
+  });
+  await openCfg(page);
+  // type deviné : PAR 64 et Svoboda gradués, PAR LED en DMX
+  expect(await page.evaluate(() => ['par', 'svo', 'led'].map(typeTrad))).toEqual([true, true, false]);
+  // plage du gradateur : univers de sa ligne DMX d'entrée, adresse réglée
+  await page.click('#tabs button[data-v=elec]');
+  const addr = page.locator('#view .dimtab input[data-f=dimAddr]'); await addr.fill('101'); await addr.press('Tab');
+  await expect(page.locator('#view .dimtab')).toContainText('3.101–112');
+  // brancher les gradués d'après le patch : 101 → voie 1, 105 → voie 5 (voies créées)
+  await page.click('#tradFrom');
+  const F = () => page.evaluate(() => state.d.fixtures.filter(f => f.position === 'P1 Lointain').slice(0, 4).map(f => f.circuit || ''));
+  expect(await F()).toEqual(['GRADA1-1', 'GRADA1-1', 'GRADA1-5', '']);
+  // pas de doublon d'adresse pour deux gradués sur la même voie
+  expect(await page.evaluate(() => analyse().dupAddrList.some(x => x.startsWith('3.101')))).toBe(false);
+  // la voie 5 change : patch incohérent signalé, puis repatché d'après les voies
+  await page.evaluate(() => { state.d.fixtures.filter(f => f.position === 'P1 Lointain')[2].circuit = 'GRADA1-7'; refreshSide(); });
+  await expect(page.locator('#alerts')).toContainText('dont le patch n’est pas l’adresse de leur voie');
+  await page.click('#tradTo');
+  expect(await page.evaluate(() => state.d.fixtures.filter(f => f.position === 'P1 Lointain')[2].addr)).toBe(107);
+  // lignes DMX : les gradués n'y vont pas
+  await page.evaluate(() => { autoDmx(); });
+  expect(await page.evaluate(() => state.d.fixtures.filter(f => f.position === 'P1 Lointain').slice(0, 4).map(f => f.dmxLine || ''))).toEqual(['', '', '', 'DMX A']);
+  // plan : sous le Fix ID, la voie de gradateur pour un gradué, la ligne DMX sinon
+  await page.click('#tabs button[data-v=plan]');
+  await page.selectOption('select[data-pl=l2]', 'dmx');
+  const txt = await page.locator('#planPages').textContent();
+  expect(txt).toContain('GRADA1 · 1'); expect(txt).toContain('GRADA1 · 7'); expect(txt).toContain('DMX A');
+  // inventaire : réglage forcé
+  await page.click('#tabs button[data-v=inventory]');
+  await page.locator('#view select[data-t=led][data-f=trad]').selectOption('yes');
+  expect(await page.evaluate(() => typeTrad('led'))).toBe(true);
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);

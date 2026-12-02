@@ -870,7 +870,7 @@ const I18N = {
     dRigTitle: 'Accroches et charges', dElecTitle: 'Électricité', dDmxTitle: 'DMX, console et réseau', dInvTitle: 'Types et inventaire', dBoards: 'Tableaux', dLines: 'Lignes', dUnivs: 'Univers', dDmxLines: 'Lignes DMX', dDevices: 'Réseau', dConsoles: 'Consoles',
     dYes: 'oui', dNo: 'non', dEmpty: '—',
     tabPlan: 'Plan', plView: 'Vue', vTop: 'Plan (vu de dessus)', vFront: 'Face (vu de la salle)', vSide: 'Côté (vu de jardin)', plPoint: 'Points', plAll: 'Tous', plColor: 'Couleur par', cType: 'Type', cLayer: 'Calque', cPos: 'Position', cUniv: 'Univers', cCirc: 'Ligne élec.', cDmx: 'Ligne DMX',
-    plLabel2: 'Sous le Fix ID', l2none: '—', l2patch: 'Patch', l2circuit: 'Ligne élec.', l2dmx: 'Ligne DMX', l2gel: 'Gélatine', l2type: 'Type', l2name: 'Nom de la machine', cFxName: 'Nom', l2unit: 'Unit', plStruct: 'Structures et décors', plPoints: 'Points d’accroche', plGrid: 'Grille 1 m',
+    plLabel2: 'Sous le Fix ID', l2none: '—', l2patch: 'Patch', l2circuit: 'Ligne élec.', l2dmx: 'Ligne DMX ou voie de gradateur', l2gel: 'Gélatine', l2type: 'Type', l2name: 'Nom de la machine', cFxName: 'Nom', l2unit: 'Unit', plStruct: 'Structures et décors', plPoints: 'Points d’accroche', plGrid: 'Grille 1 m',
     plOrient: 'Page', or_landscape: 'paysage', or_portrait: 'portrait', plLegEdit: 'Modifier…', lgTitle: 'Légende du plan', lgHint: 'Les réglages valent pour toutes les vues du plan de ce dossier. Décocher pour masquer une entrée, renommer en tapant, flèches pour l’ordre.', lgName: 'Titre de la légende', lgCounts: 'Afficher les quantités', lgMode: 'Afficher le mode', lgCh: 'Afficher le nombre de canaux', lgTypes: 'Types de projecteurs', lgVals: 'Regroupement de couleur', lgExtra: 'Entrées libres', lgExtraTitle: 'Titre des entrées libres', lgAdd: 'Ajouter une entrée', lgNotes: 'Notes sous la légende', lgReset: 'Revenir à la légende automatique', lgNoVals: 'La couleur des projecteurs est celle du type : choisir un autre regroupement (calque, position, univers…) dans les réglages du plan pour en avoir la liste ici.', lgSym_rect: 'carré', lgSym_circle: 'rond', lgSym_line: 'trait', lgSym_dash: 'pointillé', lgUp: 'Monter', lgDown: 'Descendre', zoneDraw: 'Zone à afficher', zoneDrawing: 'Tracer la zone sur le plan…', zoneDrawT: 'Cliquer-glisser sur le plan pour ne montrer qu’une zone (la scène, par exemple)', zoneTitle: 'Zone affichée', zFrom: 'de', zTo: 'à', zX: 'Jardin → cour', zY: 'Salle → lointain', zZ: 'Hauteur', zW: 'Largeur', zH: 'Hauteur de la zone', zoneClear: 'Tout le plan', zoneHint: 'mètres dans les axes de la vue (0 : axe, nez de scène, sol) ; « Zone à afficher » pour la retracer', pvBase: 'Vues de départ', pvMine: 'Mes vues', pvNew: 'Nouvelle vue', pvFrom: v => `à partir de : ${v}`, pvAuto: 'enregistrée au fil des modifications', pvInDos: 'dans le dossier', pvBaseHint: 'Vue de départ : la choisir remet tout à zéro (réglages, éléments masqués, étiquettes) ; ses réglages ne sont pas gardés. « Nouvelle vue » crée une vue personnalisée à partir d’elle (réglages, éléments masqués, étiquettes), à afficher ou non dans le dossier complet.', vwInDosShort: 'dans le dossier', plScaleSel: 'Échelle', plScaleAuto: 'normalisée (auto)', plScaleFit: 'ajustée à la page', plRot: 'Rotation', plRulers: 'Règles', plFitScale: s => `Ajusté à la page (≈ 1:${s})`, plFitHint: 'pas à l’échelle : mesurer avec les règles', plOver: s => `le dessin dépasse du cadre à cette échelle (tient au 1:${s})`, plOverZone: s => `la zone dépasse du cadre à cette échelle (tient au 1:${s})`, plScale: s => `Échelle 1:${s}`, plScaleHint: f => `à imprimer en ${f} paysage, taille réelle`, plLegend: 'Légende', plFix: 'projecteurs', plSchem: 'Les projecteurs n’ont pas de coordonnées (import CSV) : plan schématique, un rang par position.',
     plHint: "Plan coté à l’échelle, tiré du MVR : chaque projecteur est dessiné d’après sa forme (GDTF ou famille) vue depuis la vue choisie, avec son orientation, et les structures d’après leurs modèles. L’échelle est la plus grande échelle usuelle qui tient sur la page : imprimer en taille réelle, marges Aucune. Survoler un projecteur pour ses détails.",
     plTitle: v => ({ top: 'Plan feu', bottom: 'Plan feu — vu de dessous', front: 'Plan feu — face', back: 'Plan feu — vu du lointain', cour: 'Plan feu — vu de cour', side: 'Plan feu — vu de cour', jardin: 'Plan feu — vu de jardin' })[v] || 'Plan feu', pv_top: 'Dessus', pv_bottom: 'Dessous', pv_front: 'Face (vu de la salle)', pv_back: 'Lointain (vu de derrière)', pv_jardin: 'Jardin (vu de gauche)', pv_cour: 'Cour (vu de droite)', plJardin: 'JARDIN', plCour: 'COUR', plNone: 'Aucun projecteur à dessiner.', plShow: 'Afficher', plLabels: 'Étiquettes des projecteurs', plLabs: 'Étiquettes', plLabSize: 'Taille', plLabReset: 'replacer automatiquement', plDragHint: 'Glisser une étiquette (projecteur ou nom de perche) pour la déplacer (elle reste à sa place, point orange). Clic droit sur une étiquette : rotation de 45° (Maj + clic droit : dans l’autre sens). Double-clic sur un projecteur ou une structure pour le masquer.', plFixT: 'Projecteurs par type', plLabRot: 'Rotation', plOrigin: '0 plateau', plUp: 'LOINTAIN', plDown: 'SALLE', plFloor: 'sol',
@@ -930,7 +930,7 @@ const I18N = {
     netHint: "Tous les appareils du réseau lumière : consoles, nodes, switches, mergers, ordinateurs, serveurs média… Ouvrir la fiche (▸) pour régler ses ports : nombre, nom, univers de chaque sortie DMX, VLAN des ports de switch (les câbles se branchent dans l’onglet Liaisons). Adresses en double ou hors réseau, ports pris deux fois, inexistants ou sans PoE sont signalés.",
     dvName: 'Appareil', dvLine: 'Ligne élec.', dvPower: 'Puissance (W)', dvKind: 'Type', dvIp: 'Adresse IP', dvMask: 'Masque', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Emplacement', dvU: 'Univers', dvNotes: 'Notes',
     kconsole: 'Console', knode: 'Node DMX', ksplitter: 'Splitter', kmerger: 'Merger DMX', kswitch: 'Switch', kpc: 'Ordinateur', kmedia: 'Serveur média', kwifi: 'Borne wifi', kdimmer: 'Gradateur', cfgLinks: n => `Liaisons de ${n}`, cfgNoLinks: 'Aucune liaison : ajoutez-en une ci-dessous.', cfgAddLk: 'Ajouter :', cfgAdd_eth: 'Ethernet', cfgAdd_fiber: 'Fibre', cfgAdd_dmxout: 'DMX en sortie', cfgAdd_dmxin: 'DMX en entrée', cfgLkTip: 'Configurer les liaisons de cet appareil dans cette fenêtre', cfgNoPorts: 'Aucun port : réglez ses ports (ou son modèle) pour le relier.', synNoPort: (n, k) => `${n} n’a pas de port de ce type (${k})`, cfgBtn: 'Configurer…', cfgTip: 'Ouvrir la fiche de l’élément sélectionné dans une fenêtre (ou double-clic sur une boîte)', cfgTitle: n => `Configurer ${n}`, cfgInDlg: 'La fiche est ouverte dans la fenêtre de configuration.', close: 'Fermer', mdManaged: 'Admin.', mdManagedTip: 'Switch administrable (VLAN, IGMP, configuration par une interface)', swManaged: 'administrable', swUnmanaged: 'non administrable', swManagedNote: 'Switch administrable : VLAN et adresse IP de gestion se règlent par port et dans la fiche.', swUnmanagedNote: 'Switch non administrable : pas de VLAN ni d’adresse IP de gestion (indiqué dans son modèle).', stSel: n => `${n} élément${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''}`, stNone: 'Maj + clic ou cadre : sélection multiple', al_left: 'Aligner à gauche', al_hcenter: 'Centrer horizontalement', al_right: 'Aligner à droite', al_top: 'Aligner en haut', al_vcenter: 'Centrer verticalement', al_bottom: 'Aligner en bas', di_h: 'Répartir horizontalement (écarts égaux)', di_v: 'Répartir verticalement (écarts égaux)', stAll: 'Tout sélectionner', stDel: 'Supprimer', stAdd: 'Ajouter :', stDelAsk: n => `Supprimer ${n} ? (liaisons et lignes rattachées détachées)`, stDelDev: 'Supprimer l’appareil', stDelEl: 'Supprimer', stHelp: '<b>Édition graphique</b> : Maj (ou Ctrl) + clic ajoute ou retire une boîte de la sélection ; glisser dans le vide trace un cadre de sélection ; <kbd>Ctrl</kbd> + <kbd>A</kbd> sélectionne tout. Les boîtes sélectionnées se déplacent ensemble (à la souris ou aux flèches, Maj : 10 px). La barre d’outils aligne (gauche, centre, droite, haut, milieu, bas) et répartit à écarts égaux, horizontalement ou verticalement (3 boîtes ou plus). « Ajouter » crée un appareil, un tableau, un sabot, un onduleur, un gradateur ou un boîtier de scène directement dans le schéma ; <kbd>Suppr</kbd> ou « Supprimer » enlève la sélection (les câbles qui y aboutissaient sont détachés). « Replacer automatiquement » efface tous les déplacements.', bk_board: 'Tableau', bk_sabot: 'Sabot', bk_ups: 'Onduleur', bdKind: 'Type', bdUps: 'Onduleur (VA · W · autonomie)', upsLoad: p => `charge ${p} % de l’onduleur`, addSabot: 'Ajouter un sabot', addUps: 'Ajouter un onduleur', new_sabot: 'Sabot', new_ups: 'Onduleur', bkKindHint: 'Un tableau peut être un tableau électrique, un sabot (boîte de distribution : arrivée tri ou mono par sa ligne d’alimentation, disjoncteurs, départs tri et mono — ses lignes) ou un onduleur (puissance en VA et en W, autonomie ; la charge de ses départs est comparée à sa puissance, 0,8 × VA si le W manque). Chaque départ est une ligne, avec son calibre (disjoncteur) et son connecteur.', sboxes: 'Boîtiers de scène', addSbox: 'Ajouter un boîtier', newSbox: 'BS', sbLoc: 'Emplacement', sbSockets: 'Prises', sbLines: 'Lignes par prise', sbxHint: 'Un boîtier de scène regroupe les prises où arrivent des lignes (souvent des voies de gradateur) près d’une position : choisis-le comme arrivée d’une ligne et donne le numéro de prise. Les projecteurs se branchent ensuite sur la ligne.', delSboxAsk: n => `Supprimer le boîtier ${n} ? Ses lignes perdent leur arrivée.`, lnSocket: 'Prise', lnSocketS: 'P', sbSocketsS: 'prises', lnPlug: 'Connecteur', grpPos: 'Positions', ksbox: 'Boîtier de scène', kboard: 'Tableau', kpos: 'Position', bdFed: 'Alimenté par', esTitle: 'Lignes et tableaux', esNLines: n => `${n} lignes`, esNFree: n => `${n} libres`, esBundle: 'Câble groupé', esMixLg: 'lignes groupées', esExpand: 'Détailler chaque ligne dans le schéma', esConnect: 'Tirer une ligne :', esTie: 'Nouvelle ligne', esStep1: 'cliquez le tableau ou le gradateur de départ', esStep2: n => `depuis ${n} : cliquez l’arrivée (position, gradateur, tableau ou appareil)`, esHint: 'Cliquez un câble pour modifier sa ligne, un tableau ou un gradateur pour ses réglages. Glissez une boîte pour la déplacer, un câble pour déplacer son tronçon vertical. Une ligne qui alimente un tableau, un gradateur ou un appareil se règle dans sa fiche (« Alimenté par »).', esSum: n => `${n} ligne${n > 1 ? 's' : ''}`, esFeeds: 'Alimente', esGuess: 'arrivée supposée', esFx: n => `${n} proj.`, esLayout: 'Présentation', esMode_graph: 'Schéma', esMode_list: 'Liste unifilaire', kother: 'Autre',
-    dmCh: 'Voies', dmSupply: 'Branchement', dmCtl: 'Commande', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Calibre des voies (A)', dmOut: 'Type des voies', dmFeed: 'Ligne d’alimentation', dmMake: 'Créer / mettre à jour les voies', dmMade: n => `${n} voie(s) créée(s), les autres mises à jour.`, dmHint: 'Les voies du gradateur sont des lignes électriques rangées sous son nom (comme un tableau) : leurs projecteurs font la charge du gradateur, qui s’ajoute à celle de sa ligne d’alimentation.', dimmers: 'Gradateurs', addDimmer: 'Ajouter un gradateur', newDimmer: 'GRADA', dmLoad: 'Charge', dmPhases: 'Phases (A)', dmNoLine: 'aucune voie : bouton « Créer les voies » dans sa fiche', dmChans: n => `${n} voie${n > 1 ? 's' : ''}`, dmFedBy: 'alimenté par', grpBoards: 'Tableaux', grpDimmers: 'Gradateurs',
+    dmCh: 'Voies', dmUniv: 'Univers', dmAddr: 'Adresse voie 1', dmRange: 'Plage DMX', dimVoie: (n, c) => `${n} · ${c}`, dmTradFrom: 'Brancher les gradués d’après le patch', dmTradFromTip: 'Projecteurs gradués sans ligne : l’adresse du patch tombe dans la plage d’un gradateur → ils vont sur la ligne de cette voie (créée au besoin)', dmTradTo: 'Patcher les gradués d’après leurs voies', dmTradToTip: 'Le patch des projecteurs gradués prend l’adresse de leur voie de gradateur (plage DMX du gradateur)', dmTradDone: (n, m) => `${n} projecteur(s) branché(s)${m ? `, ${m} hors de toute plage de gradateur` : ''}.`, dmTradToAsk: 'Remplacer le patch des projecteurs gradués par l’adresse de leur voie de gradateur ?', dmTradToDone: n => `${n} projecteur(s) repatché(s).`, invTrad: 'Commande', invTradTip: 'Traditionnel (gradué) : pas de DMX dans le projecteur, il est alimenté par une voie de gradateur dont il prend l’adresse. DMX : le projecteur reçoit une ligne DMX.', tr_yes: 'Gradué', tr_no: 'DMX', trAuto: v => `auto (${v})`, alTradPatch: n => `${n} projecteur(s) gradué(s) dont le patch n’est pas l’adresse de leur voie de gradateur`, alTradNoDim: n => `${n} projecteur(s) gradué(s) sans voie de gradateur`, alTradDmx: n => `${n} projecteur(s) gradué(s) sur une ligne DMX`, dmSupply: 'Branchement', dmCtl: 'Commande', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Calibre des voies (A)', dmOut: 'Type des voies', dmFeed: 'Ligne d’alimentation', dmMake: 'Créer / mettre à jour les voies', dmMade: n => `${n} voie(s) créée(s), les autres mises à jour.`, dmHint: 'Les voies du gradateur sont des lignes électriques rangées sous son nom (comme un tableau) : leurs projecteurs font la charge du gradateur, qui s’ajoute à celle de sa ligne d’alimentation.', dimmers: 'Gradateurs', addDimmer: 'Ajouter un gradateur', newDimmer: 'GRADA', dmLoad: 'Charge', dmPhases: 'Phases (A)', dmNoLine: 'aucune voie : bouton « Créer les voies » dans sa fiche', dmChans: n => `${n} voie${n > 1 ? 's' : ''}`, dmFedBy: 'alimenté par', grpBoards: 'Tableaux', grpDimmers: 'Gradateurs',
     shConsole: 'Show console', shConsoleHint: 'Créer un show de base pour la console à partir du dossier : patch, positions des machines, groupes, layout et presets.', shMa2: 'grandMA2…', shSoon: 'bientôt',
     maTitle: 'Show de base grandMA2', maHint: 'OPlanFeu prépare un plugin grandMA2 et ses fichiers (calque XML avec le patch et les positions, layout), dans un zip à copier sur une clé USB ou dans le dossier de l’onPC. Le plugin importe les fixture types, le calque, puis crée les groupes, le layout et les presets. Testé sur grandMA2 onPC 3.9.61, à lancer dans un show neuf.',
     maTypes: 'Fixture types', maTypesHint: 'Pour chaque type et mode, le fichier de la librairie de la console (fabricant@appareil@mode, tel qu’il apparaît dans l’import de fixture types) et son numéro dans le show. Un type qui a un vrai GDTF (pas le profil générique de WYSIWYG) est converti en fixture type grandMA2 et mis dans le zip (dossier library) : rien à remplir. Laisser le fichier vide si le type est déjà dans le show à ce numéro. Un show neuf contient déjà le n° 1 (réservé) et le n° 2 « Dimmer » : les projecteurs à 1 canal vont sur ce Dimmer, les autres types sont numérotés à partir de 3. Un numéro déjà occupé dans le show n’est pas réimporté.',
@@ -1036,7 +1036,7 @@ const I18N = {
     dRigTitle: 'Rigging and loads', dElecTitle: 'Electrics', dDmxTitle: 'DMX, console and network', dInvTitle: 'Types and inventory', dBoards: 'Boards', dLines: 'Lines', dUnivs: 'Universes', dDmxLines: 'DMX lines', dDevices: 'Network', dConsoles: 'Consoles',
     dYes: 'yes', dNo: 'no', dEmpty: '—',
     tabPlan: 'Plot', plView: 'View', vTop: 'Plan (top view)', vFront: 'Front (from the house)', vSide: 'Side (from stage left)', plPoint: 'Points', plAll: 'All', plColor: 'Colour by', cType: 'Type', cLayer: 'Layer', cPos: 'Position', cUniv: 'Universe', cCirc: 'Power line', cDmx: 'DMX line',
-    plLabel2: 'Under the Fix ID', l2none: '—', l2patch: 'Patch', l2circuit: 'Power line', l2dmx: 'DMX line', l2gel: 'Gel', l2type: 'Type', l2name: 'Fixture name', cFxName: 'Name', l2unit: 'Unit', plStruct: 'Structures and set', plPoints: 'Rigging points', plGrid: '1 m grid',
+    plLabel2: 'Under the Fix ID', l2none: '—', l2patch: 'Patch', l2circuit: 'Power line', l2dmx: 'DMX line or dimmer channel', l2gel: 'Gel', l2type: 'Type', l2name: 'Fixture name', cFxName: 'Name', l2unit: 'Unit', plStruct: 'Structures and set', plPoints: 'Rigging points', plGrid: '1 m grid',
     plOrient: 'Page', or_landscape: 'landscape', or_portrait: 'portrait', plLegEdit: 'Edit…', lgTitle: 'Plot legend', lgHint: 'These settings apply to every plot view of this dossier. Untick to hide an entry, type to rename, arrows to reorder.', lgName: 'Legend title', lgCounts: 'Show quantities', lgMode: 'Show the mode', lgCh: 'Show the channel count', lgTypes: 'Fixture types', lgVals: 'Colour grouping', lgExtra: 'Free entries', lgExtraTitle: 'Free entries title', lgAdd: 'Add an entry', lgNotes: 'Notes under the legend', lgReset: 'Back to the automatic legend', lgNoVals: 'Fixtures are coloured by type: pick another grouping (layer, position, universe…) in the plot settings to list it here.', lgSym_rect: 'square', lgSym_circle: 'dot', lgSym_line: 'line', lgSym_dash: 'dashed', lgUp: 'Up', lgDown: 'Down', zoneDraw: 'Area to show', zoneDrawing: 'Draw the area on the plot…', zoneDrawT: 'Click and drag on the plot to show only one area (the stage, for instance)', zoneTitle: 'Shown area', zFrom: 'from', zTo: 'to', zX: 'Stage right → left', zY: 'House → upstage', zZ: 'Height', zW: 'Width', zH: 'Area height', zoneClear: 'Whole plot', zoneHint: 'metres in the view axes (0: centre line, stage edge, floor); “Area to show” to redraw it', pvBase: 'Starting views', pvMine: 'My views', pvNew: 'New view', pvFrom: v => `from: ${v}`, pvAuto: 'saved as you edit', pvInDos: 'in the dossier', pvBaseHint: 'Starting view: choosing it resets everything (settings, hidden elements, labels); its settings are not kept. “New view” creates a custom view from it (settings, hidden elements, labels), to show or not in the full dossier.', vwInDosShort: 'in the dossier', plScaleSel: 'Scale', plScaleAuto: 'standard (auto)', plScaleFit: 'fit to page', plRot: 'Rotation', plRulers: 'Rulers', plFitScale: s => `Fit to page (≈ 1:${s})`, plFitHint: 'not to scale: measure with the rulers', plOver: s => `the drawing overflows the frame at this scale (fits at 1:${s})`, plOverZone: s => `the area overflows the frame at this scale (fits at 1:${s})`, plScale: s => `Scale 1:${s}`, plScaleHint: f => `print on ${f} landscape, actual size`, plLegend: 'Legend', plFix: 'fixtures', plSchem: 'The fixtures have no coordinates (CSV import): schematic plot, one row per position.',
     plHint: 'Scaled plot from the MVR: each fixture is drawn from its shape (GDTF or family) seen from the chosen view, with its orientation, and structures from their models. The scale is the largest usual scale that fits the page: print at actual size, margins None. Hover a fixture for its details.',
     plTitle: v => ({ top: 'Lighting plot', bottom: 'Lighting plot — from below', front: 'Lighting plot — front', back: 'Lighting plot — from upstage', cour: 'Lighting plot — from stage left', side: 'Lighting plot — from stage left', jardin: 'Lighting plot — from stage right' })[v] || 'Lighting plot', pv_top: 'Top', pv_bottom: 'Bottom', pv_front: 'Front (from the house)', pv_back: 'Back (from upstage)', pv_jardin: 'Stage right (from the left)', pv_cour: 'Stage left (from the right)', plJardin: 'STAGE RIGHT', plCour: 'STAGE LEFT', plNone: 'No fixture to draw.', plShow: 'Show', plLabels: 'Fixture labels', plLabs: 'Labels', plLabSize: 'Size', plLabReset: 'auto-place again', plDragHint: 'Drag a label (fixture or pipe name) to move it (it stays there, orange dot). Right-click a label: 45° rotation (Shift + right-click: the other way). Double-click a fixture or a structure to hide it.', plFixT: 'Fixtures by type', plLabRot: 'Rotation', plOrigin: 'stage 0', plUp: 'UPSTAGE', plDown: 'HOUSE', plFloor: 'floor',
@@ -1096,7 +1096,7 @@ const I18N = {
     netHint: 'Every device on the lighting network: consoles, nodes, switches, mergers, computers, media servers… Open its sheet (▸) to set its ports: count, name, universe of each DMX output, switch port VLAN (cables are plugged in the Links tab). Duplicate or off-network addresses, ports used twice, missing or without PoE are flagged.',
     dvName: 'Device', dvLine: 'Power line', dvPower: 'Power (W)', dvKind: 'Type', dvIp: 'IP address', dvMask: 'Mask', dvVlan: 'VLAN', dvSwitch: 'Switch', dvPort: 'Port', dvMac: 'MAC', dvLoc: 'Location', dvU: 'Universes', dvNotes: 'Notes',
     kconsole: 'Console', knode: 'DMX node', ksplitter: 'Splitter', kmerger: 'DMX merger', kswitch: 'Switch', kpc: 'Computer', kmedia: 'Media server', kwifi: 'Wi-Fi AP', kdimmer: 'Dimmer', cfgLinks: n => `Links of ${n}`, cfgNoLinks: 'No link: add one below.', cfgAddLk: 'Add:', cfgAdd_eth: 'Ethernet', cfgAdd_fiber: 'Fibre', cfgAdd_dmxout: 'DMX out', cfgAdd_dmxin: 'DMX in', cfgLkTip: 'Set up this device’s links in this window', cfgNoPorts: 'No port: set its ports (or model) to link it.', synNoPort: (n, k) => `${n} has no port of this kind (${k})`, cfgBtn: 'Configure…', cfgTip: 'Open the selected item’s sheet in a window (or double-click a box)', cfgTitle: n => `Configure ${n}`, cfgInDlg: 'The sheet is open in the configuration window.', close: 'Close', mdManaged: 'Managed', mdManagedTip: 'Managed switch (VLANs, IGMP, configured through an interface)', swManaged: 'managed', swUnmanaged: 'unmanaged', swManagedNote: 'Managed switch: VLANs and management IP are set per port and in the sheet.', swUnmanagedNote: 'Unmanaged switch: no VLAN nor management IP (set in its model).', stSel: n => `${n} item${n > 1 ? 's' : ''} selected`, stNone: 'Shift + click or frame: multiple selection', al_left: 'Align left', al_hcenter: 'Centre horizontally', al_right: 'Align right', al_top: 'Align top', al_vcenter: 'Centre vertically', al_bottom: 'Align bottom', di_h: 'Distribute horizontally (equal gaps)', di_v: 'Distribute vertically (equal gaps)', stAll: 'Select all', stDel: 'Delete', stAdd: 'Add:', stDelAsk: n => `Delete ${n}? (attached links and lines are detached)`, stDelDev: 'Delete the device', stDelEl: 'Delete', stHelp: '<b>Graphic editing</b>: Shift (or Ctrl) + click adds or removes a box from the selection; dragging in empty space draws a selection frame; <kbd>Ctrl</kbd> + <kbd>A</kbd> selects all. Selected boxes move together (mouse or arrow keys, Shift: 10 px). The toolbar aligns (left, centre, right, top, middle, bottom) and distributes with equal gaps, horizontally or vertically (3 boxes or more). “Add” creates a device, board, distro, UPS, dimmer or stage box right in the diagram; <kbd>Del</kbd> or “Delete” removes the selection (cables ending there are detached). “Reset layout” clears all moves.', bk_board: 'Board', bk_sabot: 'Distro', bk_ups: 'UPS', bdKind: 'Type', bdUps: 'UPS (VA · W · runtime)', upsLoad: p => `${p} % of the UPS`, addSabot: 'Add a distro', addUps: 'Add a UPS', new_sabot: 'Distro', new_ups: 'UPS', bkKindHint: 'A board can be a distribution board, a distro box (three- or single-phase input through its supply line, breakers, three- and single-phase outputs — its lines) or a UPS (power in VA and W, runtime; its outputs load is compared to its power, 0.8 × VA when W is missing). Each output is a line, with its rating (breaker) and connector.', sboxes: 'Stage boxes', addSbox: 'Add a stage box', newSbox: 'SB', sbLoc: 'Location', sbSockets: 'Sockets', sbLines: 'Lines by socket', sbxHint: 'A stage box gathers the sockets where lines land (often dimmer channels) near a position: pick it as a line’s arrival and give the socket number. Fixtures then plug into the line.', delSboxAsk: n => `Delete stage box ${n}? Its lines lose their arrival.`, lnSocket: 'Socket', lnSocketS: 'S', sbSocketsS: 'sockets', lnPlug: 'Connector', grpPos: 'Positions', ksbox: 'Stage box', kboard: 'Board', kpos: 'Position', bdFed: 'Fed by', esTitle: 'Lines and boards', esNLines: n => `${n} lines`, esNFree: n => `${n} free`, esBundle: 'Grouped cable', esMixLg: 'grouped lines', esExpand: 'Show every line in the diagram', esConnect: 'Draw a line:', esTie: 'New line', esStep1: 'click the source board or dimmer', esStep2: n => `from ${n}: click the arrival (position, dimmer, board or device)`, esHint: 'Click a cable to edit its line, a board or dimmer for its settings. Drag a box to move it, a cable to move its vertical segment. A line feeding a board, a dimmer or a device is set in its sheet (“Fed by”).', esSum: n => `${n} line${n > 1 ? 's' : ''}`, esFeeds: 'Feeds', esGuess: 'assumed arrival', esFx: n => `${n} fixt.`, esLayout: 'Layout', esMode_graph: 'Diagram', esMode_list: 'Single-line list', kother: 'Other',
-    dmCh: 'Channels', dmSupply: 'Supply', dmCtl: 'Control', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Channel rating (A)', dmOut: 'Channel type', dmFeed: 'Supply line', dmMake: 'Create / update channels', dmMade: n => `${n} channel(s) created, the others updated.`, dmHint: 'Dimmer channels are power lines filed under its name (like a board): their fixtures make the dimmer load, which adds to its supply line load.', dimmers: 'Dimmers', addDimmer: 'Add a dimmer', newDimmer: 'DIM', dmLoad: 'Load', dmPhases: 'Phases (A)', dmNoLine: 'no channel yet: “Create channels” button in its sheet', dmChans: n => `${n} channel${n > 1 ? 's' : ''}`, dmFedBy: 'fed by', grpBoards: 'Boards', grpDimmers: 'Dimmers',
+    dmCh: 'Channels', dmUniv: 'Universe', dmAddr: 'Address of ch. 1', dmRange: 'DMX range', dimVoie: (n, c) => `${n} · ${c}`, dmTradFrom: 'Plug dimmed fixtures from the patch', dmTradFromTip: 'Dimmed fixtures without a line: if the patch address falls in a dimmer range, they go on the line of that channel (created if needed)', dmTradTo: 'Patch dimmed fixtures from their channels', dmTradToTip: 'The patch of dimmed fixtures takes the address of their dimmer channel (dimmer DMX range)', dmTradDone: (n, m) => `${n} fixture(s) plugged${m ? `, ${m} outside any dimmer range` : ''}.`, dmTradToAsk: 'Replace the patch of dimmed fixtures with the address of their dimmer channel?', dmTradToDone: n => `${n} fixture(s) repatched.`, invTrad: 'Control', invTradTip: 'Conventional (dimmed): no DMX in the fixture, it is fed by a dimmer channel whose address it takes. DMX: the fixture gets a DMX line.', tr_yes: 'Dimmed', tr_no: 'DMX', trAuto: v => `auto (${v})`, alTradPatch: n => `${n} dimmed fixture(s) whose patch is not the address of their dimmer channel`, alTradNoDim: n => `${n} dimmed fixture(s) without a dimmer channel`, alTradDmx: n => `${n} dimmed fixture(s) on a DMX line`, dmSupply: 'Supply', dmCtl: 'Control', dmCtl_dmx: 'DMX', dmCtl_eth: 'Ethernet', dmCtl_both: 'Ethernet + DMX', dmAmps: 'Channel rating (A)', dmOut: 'Channel type', dmFeed: 'Supply line', dmMake: 'Create / update channels', dmMade: n => `${n} channel(s) created, the others updated.`, dmHint: 'Dimmer channels are power lines filed under its name (like a board): their fixtures make the dimmer load, which adds to its supply line load.', dimmers: 'Dimmers', addDimmer: 'Add a dimmer', newDimmer: 'DIM', dmLoad: 'Load', dmPhases: 'Phases (A)', dmNoLine: 'no channel yet: “Create channels” button in its sheet', dmChans: n => `${n} channel${n > 1 ? 's' : ''}`, dmFedBy: 'fed by', grpBoards: 'Boards', grpDimmers: 'Dimmers',
     shConsole: 'Console show', shConsoleHint: 'Build a basic console show from the dossier: patch, fixture positions, groups, layout and presets.', shMa2: 'grandMA2…', shSoon: 'coming',
     maTitle: 'grandMA2 basic show', maHint: 'OPlanFeu prepares a grandMA2 plugin and its files (XML layer with patch and positions, layout) in a zip to copy to a USB key or the onPC folder. The plugin imports the fixture types and the layer, then creates groups, layout and presets. Tested on grandMA2 onPC 3.9.61; run it in a new show.',
     maTypes: 'Fixture types', maTypesHint: 'For each type and mode, the console library file (manufacturer@fixture@mode, as shown in the fixture type import) and its number in the show. A type with a real GDTF (not the generic WYSIWYG profile) is converted to a grandMA2 fixture type and put in the zip (library folder): nothing to fill in. Leave the file empty if the type is already in the show at that number. A new show already holds no. 1 (reserved) and no. 2 “Dimmer”: 1-channel fixtures use that Dimmer, other types are numbered from 3. A number already used in the show is not imported again.',
@@ -1770,7 +1770,9 @@ function analyse() {
   }
   out.dupIdList = [...ids.entries()].filter(([, n]) => n > 1).map(([k]) => k);
   out.dupId = out.dupIdList.length;
-  out.dupAddrList = [...starts.entries()].filter(([, n]) => n > 1).map(([k]) => {
+  // des gradués sur la même voie (en parallèle) partagent leur adresse : pas un doublon
+  const allTrad = k => fx.filter(f => f.univ + '.' + f.addr === k).every(fixTrad);
+  out.dupAddrList = [...starts.entries()].filter(([k, n]) => n > 1 && !allTrad(k)).map(([k]) => {
     const [u, a] = k.split('.'); return `${u}.${a.padStart(3, '0')} (${fx.filter(f => f.univ + '.' + f.addr === k).map(f => f.fid || '?').join(' / ')})`; });
   out.dupAddr = out.dupAddrList.length;
   out.unpList = fx.filter(f => !f.univ).map(f => f.fid || '?');
@@ -1808,6 +1810,14 @@ function refreshSide() {
       const bo = state.d.lieu.boards.filter(b => boardLoad(b).over).map(b => b.name);
       if (bo.length) al.push([t('alBoardOver', bo.length), cut(bo)]);
     }
+    if (dimDevs().length) {   // projecteurs gradués : une voie de gradateur, et le patch de cette voie
+      const tr = state.d.fixtures.filter(fixTrad), noD = tr.filter(f => { const D = fixDim(f); return !D || !D.ch; });
+      if (noD.length) al.push([t('alTradNoDim', noD.length), cut(noD.map(f => f.fid || '?'))]);
+      const badP = tr.filter(f => { const D = fixDim(f); return D && D.addr && f.univ && (f.univ !== D.u || f.addr !== D.addr); });
+      if (badP.length) al.push([t('alTradPatch', badP.length), cut(badP.map(f => { const D = fixDim(f); return `${f.fid || '?'} (${f.univ}.${pad3(f.addr)} ≠ ${D.u}.${pad3(D.addr)})`; }))]);
+    }
+    const trDmx = state.d.fixtures.filter(f => f.dmxLine && fixTrad(f));
+    if (trDmx.length) al.push([t('alTradDmx', trDmx.length), cut(trDmx.map(f => `${f.fid || '?'} (${f.dmxLine})`))]);
     const DL = new Map(state.d.lieu.dmxLines.map(x => [x.name, x]));
     if (DL.size) {
       const unk = state.d.fixtures.filter(f => f.dmxLine && !DL.has(f.dmxLine));
@@ -1846,7 +1856,7 @@ const COLS = [
   { k: 'type', label: 'cType', ro: f => esc(typeName(f.type)) }, { k: 'mode', label: 'cMode', ro: f => esc(f.mode) },
   { k: 'nch', label: 'cNch', edit: true, cls: 'w-unit', num: true }, { k: 'patch', label: 'cPatch', edit: true, cls: 'w-patch' },
   { k: 'position', label: 'cPosition', edit: true, cls: 'w-md', list: 'posList' }, { k: 'layer', label: 'cLayer', edit: true, cls: 'w-sm', list: 'layerList' },
-  { k: 'circuit', label: 'cCircuit', edit: true, cls: 'w-unit2', list: 'lineList' }, { k: 'dmxLine', label: 'cDmxLine', edit: true, cls: 'w-unit2', list: 'dmxList' },
+  { k: 'circuit', label: 'cCircuit', edit: true, cls: 'w-unit2', list: 'lineList' }, { k: 'dmxLine', label: 'cDmxLine', edit: true, cls: 'w-unit2', list: 'dmxList', ph: f => fixTrad(f) ? fixDimTxt(f) : '' },
   { k: 'gel', label: 'cGel', edit: true, cls: 'w-sm' }, { k: 'acc', label: 'cAcc', edit: true, cls: 'w-sm' },
   { k: 'purpose', label: 'cPurpose', edit: true, cls: 'w-md' }, { k: 'notes', label: 'cNotes', edit: true, cls: 'w-md' },
   { k: 'xyz', label: 'cXyz', ro: f => f.x === null || f.x === undefined ? '' : `<span class="xyz">${[f.x, f.y, f.z].map(v => v.toFixed(2)).join(' · ')}</span>` },
@@ -2684,6 +2694,58 @@ const devPower = d => devLoad(d).w;
 // gradateurs : ils rangent leurs voies comme un tableau ; branchement tri ou mono, calibre de leur ligne d'alimentation
 const dimDevs = () => (state.d.lieu.devices || []).filter(d => d.kind === 'dimmer' && d.name);
 const dimBoard = d => { const fl = state.d.lieu.lines.find(l => l.name === d.line); return { name: d.name, supply: d.dimSupply === 'mono' ? 'mono' : 'tri', amps: fl && +fl.amps || null, location: d.location || '', dim: d }; };
+// projecteurs traditionnels (gradués : PAR, découpes, PC, svobodas…) : pas de DMX à eux, une ligne électrique qui part
+// d'une voie de gradateur. Réglage par type (inventaire) ; sinon deviné : famille trad, pas de LED, pas de mode à plusieurs canaux.
+const TRAD_NOT = /led|rgb|zoom|pixel|\bcw\b|\bww\b|motori|moving|spot|wash|beam/i;
+function tradGuess(ty) {
+  if (!ty || !['par', 'decoupe', 'pc', 'barre', 'blinder'].includes(shapeGuess(ty.name))) return false;
+  if (TRAD_NOT.test((ty.name || '') + ' ' + (ty.maker || ''))) return false;
+  return Object.values(ty.modes || {}).map(Number).filter(n => n > 0).every(n => n <= 1);
+}
+const typeTrad = k => { const ty = state.d.types[k]; return ty && ty.trad === 'yes' ? true : ty && ty.trad === 'no' ? false : tradGuess(ty || { name: k }); };
+const fixTrad = f => typeTrad(f.type);
+// plage DMX d'un gradateur : univers (le sien, sinon celui de la ligne DMX qui arrive sur son entrée) et adresse de sa voie 1
+function dimRange(d) {
+  const inU = (state.d.lieu.dmxLines || []).find(x => x.dest === d.name && x.universe), n = Math.max(0, parseInt(d.dimCh, 10) || 0);
+  const u = +d.dimUniv || (inU ? +inU.universe : null), a = +d.dimAddr || null;
+  return { u, a, n, uAuto: !+d.dimUniv && !!inU };
+}
+const dimRangeTxt = d => { const R = dimRange(d); return R.u && R.a ? `${R.u}.${pad3(R.a)}${R.n > 1 ? '–' + pad3(R.a + R.n - 1) : ''}` : ''; };
+// voie de gradateur d'une ligne : « GRADA1-12 » (ses voies) ou le texte « Gradateur » de la ligne (« GRADA1 12 ») ; adresse DMX qui en découle
+function lineDim(l) {
+  if (!l) return null;
+  const d = dimDevs().find(q => q.name === l.board); if (!d) return null;
+  let ch = l.name.startsWith(d.name + '-') ? parseInt(l.name.slice(d.name.length + 1), 10) : NaN;
+  if (!(ch > 0)) { const m = String(l.dimmer || '').match(/(\d+)\s*$/); ch = m ? +m[1] : NaN; }
+  if (!(ch > 0)) return { d, ch: null, u: null, addr: null };
+  const R = dimRange(d), ok = R.u && R.a && (!R.n || ch <= R.n);
+  return { d, ch, u: ok ? R.u : null, addr: ok ? R.a + ch - 1 : null };
+}
+const fixDim = f => f.circuit ? lineDim(state.d.lieu && state.d.lieu.lines.find(l => l.name === f.circuit)) : null;
+// ce qui commande le projecteur : sa ligne DMX, ou pour un gradué sa voie de gradateur (étiquettes, info-bulles, couleurs)
+const fixDimTxt = f => { const D = fixDim(f); return D && D.ch ? t('dimVoie', D.d.name, D.ch) : f.circuit || ''; };
+const fixDmxTxt = f => fixTrad(f) ? fixDimTxt(f) : f.dmxLine || '';
+const fixDmxKey = f => fixTrad(f) ? ((fixDim(f) || {}).d || {}).name || '' : f.dmxLine;
+// projecteurs gradués branchés d'après le patch : l'adresse tombe dans la plage d'un gradateur → la ligne de cette voie
+function tradFromPatch() {
+  const L = state.d.lieu; let n = 0, m = 0;
+  state.d.fixtures.forEach(f => {
+    if (!fixTrad(f) || f.circuit || !f.univ || !f.addr) return;
+    const d = dimDevs().find(q => { const R = dimRange(q); return R.u === f.univ && R.a && f.addr >= R.a && f.addr < R.a + (R.n || 512); });
+    if (!d) { m++; return; }
+    const ch = f.addr - dimRange(d).a + 1, nm = d.name + '-' + ch;
+    if (!L.lines.some(l => l.name === nm)) dimMakeLines(d);
+    if (!L.lines.some(l => l.name === nm)) { m++; return; }
+    f.circuit = nm; n++;
+  });
+  return [n, m];
+}
+// patch des projecteurs gradués d'après leur voie de gradateur
+function tradToPatch() {
+  let n = 0;
+  state.d.fixtures.forEach(f => { if (!fixTrad(f)) return; const D = fixDim(f); if (!D || !D.addr) return; if (f.univ !== D.u || f.addr !== D.addr) { f.univ = D.u; f.addr = D.addr; n++; } if (!f.nch) f.nch = 1; });
+  return n;
+}
 const isGroup = n => !!n && (state.d.lieu.boards.some(b => b.name === n) || dimDevs().some(d => d.name === n));
 // voies du gradateur : « GRADA1-1 » … ; les phases tournent en tri, suivent la ligne d'alimentation en mono
 function dimMakeLines(d) {
@@ -2764,6 +2826,7 @@ function renderElec() {
     return `<tr><td><input class="c box" data-o="devices" data-id="${id}" data-f="name" style="width:8em" value="${esc(d.name)}"></td><td>${ni('dimCh', 3)}</td>
 <td>${so('dimSupply', ['tri', 'mono'], d.dimSupply === 'mono' ? 'mono' : 'tri', v => t(v === 'tri' ? 'sTri' : 'sMono'))}</td><td>${devLineSel(d)}</td>
 <td>${so('dimCtl', ['dmx', 'eth', 'both'], d.dimCtl || 'dmx', v => t('dmCtl_' + v))}</td><td>${ni('dimAmps', 3)}</td><td>${so('dimOut', ['grada', 'direct'], d.dimOut === 'direct' ? 'direct' : 'grada', v => t('k' + v))}</td>
+<td>${ni('dimUniv', 3).replace('value=""', `value="" placeholder="${esc(dimRange(d).uAuto ? dimRange(d).u : 'U')}"`)}</td><td>${ni('dimAddr', 3)}</td><td class="ro num">${esc(dimRangeTxt(d))}</td>
 <td class="ro num">${R.ls.length}${parseInt(d.dimCh, 10) > 0 ? ' / ' + parseInt(d.dimCh, 10) : ''}</td>
 <td class="ro num">${R.w ? fmtNum(R.w) + ' W' : ''}${R.miss ? `<br><span class="missing" style="font-size:11px">${esc(t('stPMiss', R.miss))}</span>` : ''}</td><td class="ro num${R.over ? ' missing' : ''}">${phs}</td>
 <td class="noprint"><button type="button" class="minibtn" data-dimmake="${id}"${parseInt(d.dimCh, 10) > 0 ? '' : ' disabled'}>${esc(t('dmMake'))}</button></td></tr>`;
@@ -2790,7 +2853,7 @@ function renderElec() {
 <td>${inL(l, 'amps', l.amps, 3, 1)}</td>
 <td><select class="c" data-l="${esc(l.id)}" data-lf="dest">${destOpt(l.dest)}</select></td><td>${sboxOf(l.dest) ? inL(l, 'socket', l.socket, 2.6) : ''}</td>
 <td><input class="c box" data-l="${esc(l.id)}" data-lf="plug" list="plugList" style="width:7.5em" value="${esc(l.plug || '')}"></td>
-<td>${inL(l, 'dimmer', l.dimmer, 5)}</td><td>${inL(l, 'dmx', l.dmx, 4.5)}</td>
+<td>${inL(l, 'dimmer', l.dimmer, 5)}</td><td>${(() => { const D = lineDim(l); return inL(l, 'dmx', l.dmx, 4.5).replace('value=""', `value="" placeholder="${esc(D && D.addr ? D.u + '.' + pad3(D.addr) : '')}"`); })()}</td>
 <td class="ro ids2">${esc(ids)}</td>
 <td class="ro num">${R.w ? fmtNum(R.w) : ''}${R.miss ? `<br><span class="missing" style="font-size:11px;white-space:nowrap">${esc(t('stPMiss', R.miss))}</span>` : ''}</td>
 <td class="ro" style="white-space:nowrap">${gauge}${R.g.length ? `<br><span class="st ${R.status}">${esc(stText(R.status))}</span> <span class="xyz">${esc(t('stA', fmtNum(R.amps)))}</span>` : `<span class="st na">${esc(t('stFree'))}</span>`}</td>
@@ -2806,7 +2869,7 @@ function renderElec() {
 <p class="hint2 noprint">${esc(t('bkKindHint'))}</p>
 <div class="gridwrap"><table class="grid"><thead><tr>${['bdName', 'bdKind', 'bdSupply', 'bdAmps', 'bdLoc', 'bdFed', 'bdLines', 'bdPower', 'bdPhases', 'bdImb', 'bdUps', 'bdNotes'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${bRows}</tbody></table></div>
 <h2 class="sec">${esc(t('dimmers'))} <button type="button" class="minibtn noprint" id="addDimmer" style="margin-inline-start:8px">${esc(t('addDimmer'))}</button></h2>
-${dims.length ? `<p class="hint2 noprint" style="margin:0 0 6px">${esc(t('dmHint'))}</p><div class="gridwrap"><table class="grid dimtab"><thead><tr>${['dvName', 'dmCh', 'dmSupply', 'dmFeed', 'dmCtl', 'dmAmps', 'dmOut', 'bdLines', 'dmLoad', 'dmPhases'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${dRows}</tbody></table></div>` : ''}
+${dims.length ? `<p class="hint2 noprint" style="margin:0 0 6px">${esc(t('dmHint'))}</p><div class="gridwrap"><table class="grid dimtab"><thead><tr>${['dvName', 'dmCh', 'dmSupply', 'dmFeed', 'dmCtl', 'dmAmps', 'dmOut', 'dmUniv', 'dmAddr', 'dmRange', 'bdLines', 'dmLoad', 'dmPhases'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${dRows}</tbody></table></div><div class="settings noprint" style="margin-top:6px"><button type="button" class="minibtn" id="tradFrom" title="${esc(t('dmTradFromTip'))}">${esc(t('dmTradFrom'))}</button><button type="button" class="minibtn" id="tradTo" title="${esc(t('dmTradToTip'))}">${esc(t('dmTradTo'))}</button></div>` : ''}
 <h2 class="sec">${esc(t('sboxes'))} <button type="button" class="minibtn noprint" id="addSbox" style="margin-inline-start:8px">${esc(t('addSbox'))}</button></h2>
 <p class="hint2 noprint">${esc(t('sbxHint'))}</p>
 ${sbx.length ? `<div class="gridwrap"><table class="grid"><thead><tr>${['dvName', 'sbLoc', 'sbSockets', 'lnPlug', 'sbLines', 'bdLines', 'bdPower', 'bdNotes'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${sRows}</tbody></table></div>` : ''}
@@ -3088,7 +3151,7 @@ function renderNetSyno() {
     const c0 = (n.cons || [])[0], m = c0 && conModel(c0);
     const mdl = n.d && n.kind === 'switch' ? devModel(n.d) : null;
     const l2p = [t('k' + (n.kind === 'src' ? 'other' : n.kind)), mdl ? t(mdl.managed ? 'swManaged' : 'swUnmanaged') : '', n.d && n.d.rack ? n.d.rack + (n.d.rackU ? ' U' + n.d.rackU : '') : '', n.kind === 'merger' ? t('mg_' + (n.d.merge || 'htp')) : '', n.kind === 'dimmer' && parseInt(n.d.dimCh, 10) > 0 ? parseInt(n.d.dimCh, 10) + ' × ' + (n.d.dimAmps ? n.d.dimAmps + ' A' : '?') + ' ' + (n.d.dimSupply === 'mono' ? 'mono' : 'tri') : '', n.d && n.d.model ? n.d.model : m ? m[1] : '', n.cons && n.cons.length && c0.name !== n.name ? c0.name : ''].filter(Boolean);
-    let l3 = [(n.d.name ? devIps(n.d).join(' / ') : n.d.ip) || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
+    let l3 = [n.kind === 'dimmer' && n.d.name && dimRangeTxt(n.d) ? 'DMX ' + dimRangeTxt(n.d) : '', (n.d.name ? devIps(n.d).join(' / ') : n.d.ip) || (n.virtual ? t('nsNoIp') : ''), n.vlan ? 'VLAN ' + n.vlan : '', n.d.line ? '⚡' + n.d.line : ''].filter(Boolean).join(' · '), l2 = l2p.join(' · '), l3m = true;
     // deuxième ligne trop longue (noms de ports à sa hauteur) et troisième vide : la suite passe en troisième ligne
     if (!l3 && l2p.length > 1 && fit(l2, L2.w, 10.5 * .95) !== l2) {
       let k = 1; while (k < l2p.length - 1 && fit(l2p.slice(0, k + 1).join(' · '), L2.w, 10.5 * .95) === l2p.slice(0, k + 1).join(' · ')) k++;
@@ -3332,7 +3395,7 @@ function renderElecGraph() {
     } else if (n.t === 'dim') {
       const BL = boardLoad(dimBoard(n.d)), d = n.d; col = '#d08a1e';
       shape = devShape('dimmer', bx, by, BW, h, 'box', col);
-      l2 = [parseInt(d.dimCh, 10) > 0 ? parseInt(d.dimCh, 10) + ' × ' + (d.dimAmps ? d.dimAmps + ' A' : '?') : '', t('k' + (d.dimOut === 'direct' ? 'direct' : 'grada') + 'S'), d.dimSupply === 'mono' ? t('sMono') : t('sTri'), t('dmCtl_' + (d.dimCtl || 'dmx'))].filter(Boolean).join(' · ');
+      l2 = [parseInt(d.dimCh, 10) > 0 ? parseInt(d.dimCh, 10) + ' × ' + (d.dimAmps ? d.dimAmps + ' A' : '?') : '', t('k' + (d.dimOut === 'direct' ? 'direct' : 'grada') + 'S'), d.dimSupply === 'mono' ? t('sMono') : t('sTri'), t('dmCtl_' + (d.dimCtl || 'dmx')), dimRangeTxt(d) ? 'DMX ' + dimRangeTxt(d) : ''].filter(Boolean).join(' · ');
       l3 = BL.w ? (d.dimSupply === 'mono' ? fmtNum(BL.A.L1 + BL.A.L2 + BL.A.L3) + ' A' : amps(BL)) : ''; tot = BL.w; bad = BL.over;
     } else if (n.t === 'dev') {
       col = '#9a9a9a'; shape = devShape(n.d.kind, bx, by, BW, h, 'box', col);
@@ -3884,7 +3947,7 @@ function renderSyno() {
 <rect x="194" y="${y - 8}" width="${l.phase === 'tri' ? 30 : 24}" height="16" rx="3" fill="${col}"/><text x="${l.phase === 'tri' ? 209 : 206}" y="${y + 4}" font-size="10.5" font-weight="700" text-anchor="middle" style="fill:#fff">${x(l.phase === 'tri' ? '3P' : l.phase)}</text>
 <text x="250" y="${y + 4}" font-size="12">${x(l.amps ? l.amps + ' A' : '')}</text>
 <text x="318" y="${y + 4}" font-size="12" font-weight="600" style="fill:${l.kind === 'grada' ? '#b5651d' : 'var(--accent)'}">${x(t('k' + (l.kind || 'direct') + 'S'))}</text>
-<text x="380" y="${y + 4}" font-size="12">${x([l.dimmer, l.dmx].filter(Boolean).join(' · '))}</text>
+<text x="380" y="${y + 4}" font-size="12">${x([l.dimmer, l.dmx || (D2 => D2 && D2.addr ? D2.u + '.' + pad3(D2.addr) : '')(lineDim(l))].filter(Boolean).join(' · '))}</text>
 <line x1="520" y1="${y}" x2="548" y2="${y}" class="wire" stroke-dasharray="3 3"/><path d="M546 ${y - 4} L552 ${y} L546 ${y + 4}" class="wire"/>
 <text x="560" y="${y + 4}" font-size="12.5" font-weight="600"${!l.dest && R.dv.some(d => d.kind === 'dimmer') ? ' style="fill:#d08a1e"' : ''}>${x(l.dest || R.dv.filter(d => d.kind === 'dimmer').map(d => d.name).join(', '))}</text>
 <text x="740" y="${y + 4}" font-size="11.5" class="mut">${x(idTxt)}</text>
@@ -3966,7 +4029,7 @@ function renderElecLabels() {
     for (const l of [...ls].sort((a, c) => natCmp(a.name, c.name))) {
       const R = lineLoad(l), ids = lineWho(R);
       out += `<div class="lab"><div class="n">${esc(l.name)}<small><span class="ph ${esc(l.phase)}">${esc(l.phase === 'tri' ? '3P' : l.phase || '')}</span> ${esc(l.amps ? l.amps + ' A' : '')}</small></div>
-<div class="l2">${esc(t('k' + (l.kind || 'direct')))}${l.dimmer ? ' · ' + esc(l.dimmer) : ''}${l.dmx ? ' · DMX ' + esc(l.dmx) : ''}</div>
+<div class="l2">${esc(t('k' + (l.kind || 'direct')))}${l.dimmer ? ' · ' + esc(l.dimmer) : ''}${(v => v ? ' · DMX ' + esc(v) : '')(l.dmx || (D2 => D2 && D2.addr ? D2.u + '.' + pad3(D2.addr) : '')(lineDim(l)))}</div>
 <div class="l3">→ ${esc(l.dest || '')}</div><div class="l4">${esc(ids.join(' '))}</div></div>`;
     }
     out += `</div>`;
@@ -4243,7 +4306,8 @@ function dimFields(d) {
   const so = (f, vals, cur, lab) => `<select class="c" data-o="devices" data-id="${id}" data-f="${f}">${vals.map(v => `<option value="${v}"${v === cur ? ' selected' : ''}>${x(lab(v))}</option>`).join('')}</select>`;
   const ni = (f, w, ph) => `<input class="c box" data-o="devices" data-id="${id}" data-f="${f}" inputmode="numeric" style="width:${w}em" value="${x(d[f] ?? '')}" placeholder="${ph}">`;
   const n = d.name ? state.d.lieu.lines.filter(l => l.board === d.name).length : 0;
-  return fld('dmCh', ni('dimCh', 3.6, '12')) + fld('dmSupply', so('dimSupply', ['tri', 'mono'], d.dimSupply === 'mono' ? 'mono' : 'tri', v => t(v === 'tri' ? 'sTri' : 'sMono')))
+  const R = dimRange(d);
+  return fld('dmCh', ni('dimCh', 3.6, '12')) + fld('dmUniv', ni('dimUniv', 3.6, R.uAuto ? R.u : 'U')) + fld('dmAddr', ni('dimAddr', 3.6, '1')) + (dimRangeTxt(d) ? `<span class="cf"><span>${x(t('dmRange'))}</span><b style="font-size:13px">${x(dimRangeTxt(d))}</b></span>` : '') + fld('dmSupply', so('dimSupply', ['tri', 'mono'], d.dimSupply === 'mono' ? 'mono' : 'tri', v => t(v === 'tri' ? 'sTri' : 'sMono')))
     + fld('dmCtl', so('dimCtl', ['dmx', 'eth', 'both'], d.dimCtl || 'dmx', v => t('dmCtl_' + v))) + fld('dmAmps', ni('dimAmps', 3.6, '10'))
     + fld('dmOut', so('dimOut', ['grada', 'direct'], d.dimOut === 'direct' ? 'direct' : 'grada', v => t('k' + v)))
     + `<span class="cf"><span>${x(t('dmChans', n))}</span><button type="button" class="minibtn" data-dimmake="${id}"${parseInt(d.dimCh, 10) > 0 ? '' : ' disabled'}>${x(t('dmMake'))}</button></span>`;
@@ -4423,6 +4487,7 @@ function syncDmxFixtures(d = state.d) {
   const D = d.lieu.dmxLines, byName = new Map(D.map(l => [l.name, l])); let n = 0;
   const cand = f => { const c = D.filter(x => x.universe && x.universe === f.univ && x.dest && x.dest === f.position); return c.length === 1 ? c[0] : null; };
   for (const f of d.fixtures) {
+    if (fixTrad(f)) continue;                                                    // gradué : sa commande passe par le gradateur
     const cur = f.dmxLine && byName.get(f.dmxLine);
     if (f.dmxLine && !cur) continue;                                             // ligne inconnue : signalée dans les alertes, laissée telle quelle
     if (cur && (!cur.universe || !f.univ || cur.universe === f.univ)) continue;  // ligne cohérente, ou univers inconnu
@@ -4435,7 +4500,7 @@ function syncDmxFixtures(d = state.d) {
 function autoDmx() {
   const D = state.d.lieu.dmxLines; let n = 0, m = 0;
   state.d.fixtures.forEach(f => {
-    if (f.dmxLine || !f.univ) return;
+    if (f.dmxLine || !f.univ || fixTrad(f)) return;
     let c = D.filter(x => x.universe === f.univ && x.dest && x.dest === f.position);
     if (!c.length) { const any = D.filter(x => x.universe === f.univ); if (any.length === 1) c = any; }
     if (c.length === 1) { f.dmxLine = c[0].name; n++; } else m++;
@@ -4742,7 +4807,7 @@ function renderPlan(forPrint) {
   const cnt = new Map(); fx.forEach(f => cnt.set(f.type, (cnt.get(f.type) || 0) + 1));
   const tOrder = [...cnt.keys()].sort((a, b) => cnt.get(b) - cnt.get(a) || typeName(a).localeCompare(typeName(b)));
   const shapeOf = new Map(tOrder.map((k2, i) => [k2, SHAPES[i % SHAPES.length]]));
-  const ckey = f => ({ type: f.type, layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: f.dmxLine })[P.color] || '—';
+  const ckey = f => ({ type: f.type, layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: fixDmxKey(f) })[P.color] || '—';
   const cvals = [...new Set(fx.map(ckey))].sort(natCmp), colOf = new Map(cvals.map((v, i) => [v, pal[(P.color === 'type' ? tOrder.indexOf(v) : i) % pal.length]]));
   const fs = (P.fmt === 'A4' ? 2.1 : 2.5) * Math.min(4, Math.max(.3, (+P.labSize || 100) / 100)), r = P.fmt === 'A4' ? 1.7 : 2.1;
   let g = '';
@@ -4837,7 +4902,7 @@ function renderPlan(forPrint) {
   const sym = [];
   [...fx].sort((a, b) => depthSign * (at(a)[2] - at(b)[2])).forEach(f => {
     const [a, b] = at(f), x = X(a), y = Y(b), c = colOf.get(ckey(f)) || '#999', ps = fpoly.get(f.uid);
-    const tip = esc([f.fid, typeName(f.type), f.mode, patchText(f), f.position, f.layer, f.circuit, f.dmxLine, f.gel].filter(Boolean).join(' · '));
+    const tip = esc([f.fid, typeName(f.type), f.mode, patchText(f), f.position, f.layer, f.circuit, fixTrad(f) ? fixDimTxt(f) : f.dmxLine, f.gel].filter(Boolean).join(' · '));
     let body, bb;
     if (ps && ps.length) {
       const ord = [...ps].sort((p1, p2) => partCmp(p1, p2, depthSign));
@@ -4855,7 +4920,7 @@ function renderPlan(forPrint) {
   });
   ptagDraw(sym.map(q => q.bb));
   // étiquettes : placement automatique (évite les formes et les autres étiquettes), ou position posée à la main
-  const l2 = f => ({ patch: patchText(f), name: f.name, circuit: f.circuit, dmx: f.dmxLine, gel: f.gel, type: typeName(f.type), unit: f.unit })[P.l2] || '';
+  const l2 = f => ({ patch: patchText(f), name: f.name, circuit: f.circuit, dmx: fixDmxTxt(f), gel: f.gel, type: typeName(f.type), unit: f.unit })[P.l2] || '';
   const man = ((d.planLab2 || {})[planLabKey()]) || {};
   const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
   let labs = '', leads = '';   // les traits de rappel d'abord, les étiquettes par-dessus
@@ -5047,7 +5112,7 @@ function legSections() {
   const d = state.d, P = state.plan, LG = planLegend(d), cnt = new Map();
   d.fixtures.forEach(f => cnt.set(f.type, (cnt.get(f.type) || 0) + 1));
   const tOrder = [...cnt.keys()].sort((a, b) => cnt.get(b) - cnt.get(a) || typeName(a).localeCompare(typeName(b)));
-  const ckey = f => ({ layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: f.dmxLine })[P.color] || '—';
+  const ckey = f => ({ layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: fixDmxKey(f) })[P.color] || '—';
   const cvals = P.color === 'type' ? [] : [...new Set(d.fixtures.map(ckey))].sort(natCmp);
   const ix = k => { const i = LG.order.indexOf(k); return i < 0 ? 1e6 : i; };
   const ord = keys => keys.map((k, i) => [k, i]).sort((a, b) => ix(a[0]) - ix(b[0]) || a[1] - b[1]).map(a => a[0]);
@@ -5960,7 +6025,7 @@ function buildV3Scene(fx) {
   const pal = typeof G_PALETTE !== 'undefined' ? G_PALETTE : ['#e6194b', '#3cb44b', '#4363d8', '#f58231'];
   const cnt = new Map(); fx.forEach(f => cnt.set(f.type, (cnt.get(f.type) || 0) + 1));
   const tOrder = [...cnt.keys()].sort((a, b) => cnt.get(b) - cnt.get(a));
-  const ckey = f => ({ type: f.type, layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: f.dmxLine })[S.color] || '—';
+  const ckey = f => ({ type: f.type, layer: f.layer, position: f.position, univ: f.univ ? 'U' + f.univ : '', circuit: f.circuit, dmx: fixDmxKey(f) })[S.color] || '—';
   const cvals = [...new Set(fx.map(ckey))].sort(natCmp), colOf = new Map(cvals.map((v, i) => [v, pal[(S.color === 'type' ? tOrder.indexOf(v) : i) % pal.length]]));
   const lab = v => S.color === 'type' ? typeName(v) : v;
   wrap.querySelector('.v3leg').innerHTML = cvals.map(v => `<div><i style="background:${colOf.get(v)}"></i>${esc(lab(v))}${S.color === 'type' ? ` <b>${cnt.get(v)}</b>` : ''}</div>`).join('');
@@ -6140,7 +6205,7 @@ function buildV3Scene(fx) {
     if (rh && (!hit || rh.distance < hit.distance)) { const r0 = rh.object.userData.rack; tip.textContent = (r0.locked ? '🔒 ' : '🔓 ') + (r0.name || ''); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return; }
     if (hit) {
       const f = hit.object.userData.f, o2 = hit.object.userData.st;
-      tip.textContent = f ? [f.fid, typeName(f.type), f.mode, patchText(f), f.position, f.circuit, f.dmxLine, f.gel, (() => { const b = V3.beamInfo && V3.beamInfo.get(f.type); return b ? `${Math.round(b.ba)}° / ${Math.round(b.fa)}°${b.src === 'gdtf' ? ' (GDTF)' : ''}` : ''; })()].filter(Boolean).join(' · ') : `${o2.name} · ${o2.kind} · ${o2.layer}`;
+      tip.textContent = f ? [f.fid, typeName(f.type), f.mode, patchText(f), f.position, f.circuit, fixTrad(f) ? fixDimTxt(f) : f.dmxLine, f.gel, (() => { const b = V3.beamInfo && V3.beamInfo.get(f.type); return b ? `${Math.round(b.ba)}° / ${Math.round(b.fa)}°${b.src === 'gdtf' ? ' (GDTF)' : ''}` : ''; })()].filter(Boolean).join(' · ') : `${o2.name} · ${o2.kind} · ${o2.layer}`;
       tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false;
     } else tip.hidden = true;
   });
@@ -6467,13 +6532,14 @@ function renderInventory() {
 <td class="w-unit">${inp('weight', ty.weight)}</td><td class="w-unit">${inp('power', ty.power)}</td>
 <td style="white-space:nowrap"><select class="c" data-t="${esc(k)}" data-f="shape">${['auto', 'gdtf', ...SHAPE_KINDS].map(v => `<option value="${v}"${v === (ty.shape || 'auto') ? ' selected' : ''}>${esc(v === 'auto' ? t('shAuto', t('sh_' + shapeGuess(ty.name))) : t('sh_' + v))}</option>`).join('')}</select>
 ${['barre', 'blinder', 'strobe', 'video', 'fog', 'cube'].includes(ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)) ? `<input class="c box" data-t="${esc(k)}" data-f="shapeLen" inputmode="decimal" style="width:3.6em" title="${esc(t('shLenTip', SHAPE_LEN[ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)] || 30))}" placeholder="${SHAPE_LEN[ty.shape && ty.shape !== 'auto' ? ty.shape : shapeGuess(ty.name)] || 30} cm" value="${ty.shapeLen ?? ''}">` : ''}</td>
+<td><select class="c" data-t="${esc(k)}" data-f="trad" title="${esc(t('invTradTip'))}">${['auto', 'yes', 'no'].map(v => `<option value="${v}"${v === (ty.trad || 'auto') ? ' selected' : ''}>${esc(v === 'auto' ? t('trAuto', t(tradGuess(ty) ? 'tr_yes' : 'tr_no')) : t('tr_' + v))}</option>`).join('')}</select></td>
 <td class="ro">${ty.gdtfData ? `<span class="gdtfok" title="${esc(ty.gdtf || '')}">✓ GDTF</span><button type="button" class="minibtn noprint" data-gdtf-get="${esc(k)}">${esc(t('gdtfGet'))}</button>` : `<button type="button" class="minibtn noprint" data-gdtf-add="${esc(k)}">${esc(t('gdtfAdd'))}</button>`}</td></tr>`;
   }).join('');
   $('#count').textContent = t('count', state.d.fixtures.length, state.d.fixtures.length);
   $('#view').innerHTML = ihead + `<h1 class="ptitle">${esc(state.d.meta.titre || '')} — ${esc(t('tabInventory'))}</h1><p class="hint" style="margin:14px 0 6px">${esc(t('invHint'))}</p>
-<div class="gridwrap"><table class="grid"><thead><tr>${['invType', 'invMaker', 'invModes', 'invQty', 'invStock', 'invMissing', 'invWeight', 'invPower', 'invShape', 'invGdtf'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}</tr></thead>
+<div class="gridwrap"><table class="grid"><thead><tr>${['invType', 'invMaker', 'invModes', 'invQty', 'invStock', 'invMissing', 'invWeight', 'invPower', 'invShape', 'invTrad', 'invGdtf'].map(k => `<th class="nosort"${k === 'invTrad' ? ` title="${esc(t('invTradTip'))}"` : ''}>${esc(t(k))}</th>`).join('')}</tr></thead>
 <tbody>${rows}<tr class="ttot"><td class="ro" style="color:var(--ink)"><b>${esc(t('invTotal'))}</b></td><td></td><td></td><td class="ro num" style="color:var(--ink)"><b>${tq}</b></td><td></td>
-<td class="ro num">${tm ? `<span class="missing">${tm}</span>` : ''}</td><td class="ro num">${tw ? fmtNum(tw) + ' kg' : ''}</td><td class="ro num">${tp ? fmtNum(tp) + ' W' : ''}</td><td></td><td></td></tr></tbody></table></div>`;
+<td class="ro num">${tm ? `<span class="missing">${tm}</span>` : ''}</td><td class="ro num">${tw ? fmtNum(tw) + ' kg' : ''}</td><td class="ro num">${tp ? fmtNum(tp) + ' W' : ''}</td><td></td><td></td><td></td></tr></tbody></table></div>`;
 }
 const TAB_KEYS = { shows: 'tabShows', syno: 'tabSyno', labels: 'tabLabels', fixtures: 'tabFixtures', plan: 'tabPlan', v3d: 'tab3d', rigging: 'tabRigging', elec: 'tabElec', net: 'tabNet', inventory: 'tabInventory', dossier: 'tabDossier' };
 // ───────────── aide : info-bulles partout, « ? » à la place des textes d'aide, et une section Aide ─────────────
@@ -6912,7 +6978,7 @@ view.addEventListener('change', e => {
       const n = parseFloat(v.replace(',', '.')); x[k] = v === '' ? null : isNaN(n) || n < 0 ? x[k] : n;
     } else if (k === 'protocols') {
       const set = new Set(x.protocols || []); if (go.checked) set.add(go.dataset.v); else set.delete(go.dataset.v); x.protocols = CON_PROTOS.map(p => p[0]).filter(p => set.has(p));
-    } else if (['universe', 'port', 'length', 'vlan', 'params', 'extCount', 'extParams', 'universes', 'dmxPorts', 'dmxIn', 'ethPorts', 'ap', 'bp', 'destPort'].includes(k) || (go.dataset.o === 'devices' && ['power', 'dimCh', 'dimAmps', 'rackU', 'ru'].includes(k)) || (go.dataset.o === 'racks' && ['units', 'x', 'y', 'z', 'rz', 'w', 'dp'].includes(k))) {
+    } else if (['universe', 'port', 'length', 'vlan', 'params', 'extCount', 'extParams', 'universes', 'dmxPorts', 'dmxIn', 'ethPorts', 'ap', 'bp', 'destPort'].includes(k) || (go.dataset.o === 'devices' && ['power', 'dimCh', 'dimAmps', 'dimUniv', 'dimAddr', 'rackU', 'ru'].includes(k)) || (go.dataset.o === 'racks' && ['units', 'x', 'y', 'z', 'rz', 'w', 'dp'].includes(k))) {
       const n = parseFloat(v.replace(',', '.')); x[k] = v === '' ? null : isNaN(n) ? x[k] : n;
     } else x[k] = v;
     if (go.dataset.o === 'consoles' && k === 'model') {     // modèle choisi : paramètres et protocoles proposés
@@ -7054,6 +7120,8 @@ view.addEventListener('click', async e => {
     if (x && confirm(t('delDmxAsk', x.name))) { state.d.lieu.dmxLines = state.d.lieu.dmxLines.filter(y => y !== x); touch(); render(); }
     return;
   }
+  if (b.id === 'tradFrom') { const [n, m] = tradFromPatch(); touch(); render(); alert(t('dmTradDone', n, m)); return; }
+  if (b.id === 'tradTo') { if (!confirm(t('dmTradToAsk'))) return; const n = tradToPatch(); touch(); render(); alert(t('dmTradToDone', n)); return; }
   if (b.id === 'autoDmx') { const [n, m] = autoDmx(); touch(); render(); alert(t('autoDone', n, m)); return; }
   if (b.id === 'addConsole') {
     let i = state.d.lieu.consoles.length + 1, n; do n = t('newConsole') + ' ' + i++; while (state.d.lieu.consoles.some(x => x.name === n));
@@ -7246,7 +7314,7 @@ function docFx(d = state.d) {
     return {
       k: 'u:' + f.uid, id: f.fid || '', chid: f.chid || '', key: f.fid ? numKey(f.fid) : [2, f.univ ? f.univ * 1000 + f.addr : 1e9, ''],
       layer: grp, pos: f.position || '—', name: f.name || f.purpose || tname, tname, tshort: shortType(tfull), univ: f.univ || null, addr: f.univ ? f.addr : null, nch: f.nch || 0,
-      circuit: f.circuit || '', dmxLine: f.dmxLine || '', position: f.position || '',
+      circuit: f.circuit || '', dmxLine: fixDmxTxt(f), position: f.position || '',
     };
   });
 }
