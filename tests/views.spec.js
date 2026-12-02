@@ -1356,3 +1356,51 @@ test('baies : placer, glisser et tourner sur le plan ; glisser en 3D', async ({ 
   const r2 = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; });
   expect(Math.hypot(r2[0] - r[0], r2[1] - r[1])).toBeGreaterThan(.3);
 });
+
+test('baies : menu Alt + clic (position chiffrée, déplacer sur un axe, tourner, verrouiller) sur le plan et en 3D', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page);
+  await openCfg(page);
+  await page.evaluate(() => { state.d.fixtures.forEach((f, i) => { f.x = -4 + (i % 8); f.y = i < 8 ? 3 : 0; f.z = 6; }); state.d.lieu.racks = [{ id: 'r1', name: 'Baie régie', units: 12, x: 0, y: -2, z: 0 }]; });
+  await page.click('#tabs button[data-v=plan]');
+  await page.waitForTimeout(800);
+  const g = page.locator('#planPages g.prk').first(); await g.scrollIntoViewIfNeeded();
+  let b = await g.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  const menu = page.locator('#rkMenu');
+  await expect(menu).toBeVisible();
+  // position chiffrée
+  await menu.locator('input[data-rkm=y]').fill('-3'); await menu.locator('input[data-rkm=y]').press('Tab');
+  expect(await page.evaluate(() => state.d.lieu.racks[0].y)).toBe(-3);
+  // déplacer en X seulement : la baie suit le pointeur le long de X, Y ne bouge pas
+  await page.locator('#rkMenu [data-rkax=x]').click();
+  const k = await page.evaluate(() => { const s = document.querySelector('#planPages svg'); return s.getBoundingClientRect().width / +s.dataset.pw * +s.dataset.k; });
+  await page.mouse.move(600, 500); await page.mouse.move(600 + 2 * k, 500 - 3 * k, { steps: 5 }); await page.mouse.down(); await page.mouse.up();
+  let r = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; });
+  expect(Math.abs(r[0] - 2)).toBeLessThan(.05); expect(r[1]).toBe(-3);
+  // verrouiller : plus de glisser
+  b = await page.locator('#planPages g.prk').first().boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await page.locator('#rkMenu [data-rklock]').click();
+  expect(await page.evaluate(() => state.d.lieu.racks[0].locked)).toBe(true);
+  await expect(page.locator('#rkMenu [data-rkax=x]')).toBeDisabled();
+  await page.keyboard.press('Escape');
+  b = await page.locator('#planPages g.prk').first().boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + 200, b.y + 100, { steps: 5 }); await page.mouse.up();
+  r = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.y]; });
+  expect(Math.abs(r[0] - 2)).toBeLessThan(.05);
+  // 3D : Alt + clic ouvre le même menu ; déverrouiller, déplacer en Z
+  await page.click('#tabs button[data-v=v3d]');
+  await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
+  const s0 = await page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.userData && o.userData.rack) m = o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
+  await page.mouse.move(s0[0], s0[1]);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await expect(page.locator('#rkMenu')).toBeVisible();
+  await page.locator('#rkMenu [data-rklock]').click();
+  await page.locator('#rkMenu [data-rkax=z]').click();
+  await page.mouse.move(s0[0], s0[1]); await page.mouse.move(s0[0], s0[1] - 80, { steps: 5 }); await page.mouse.down(); await page.mouse.up();
+  r = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.z, q.locked]; });
+  expect(Math.abs(r[0] - 2)).toBeLessThan(.05); expect(r[1]).toBeGreaterThan(.1); expect(r[2]).toBe(false);
+});
