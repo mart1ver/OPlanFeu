@@ -503,6 +503,7 @@ dialog#mapDlg h2 { margin: 0 0 6px; font-size: 17px; }
 .v3page img { flex: 1; min-height: 0; width: 100%; object-fit: contain; background: #15161a; border-radius: 2mm; }
 .v3page .v3cap { font-size: 8pt; color: #666; margin-top: 2mm; }
 .v3warn { position: absolute; left: 50%; transform: translateX(-50%); top: 10px; max-width: 340px; z-index: 2; background: rgba(120,60,0,.88); color: #fff; font-size: 12px; padding: 8px 10px; border-radius: 9px; }
+.v3warn.plwarn { position: static; transform: none; max-width: none; margin: 0 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .v3warn.plwarn button { margin-top: 0; }
 .v3warn button { font: inherit; margin-top: 6px; display: block; background: #e8a317; color: #111; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .v3msg { position: absolute; inset: 0; display: grid; place-items: center; color: #cfcfd4; text-align: center; padding: 30px; }
 #dosPages { padding: 18px 0 40px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -4794,7 +4795,8 @@ function renderPlan(forPrint) {
   if (geo && hasXY) for (const f of fx) { const parts = PLAN_GEO.types.get(f.type); if (parts && parts.length) fpoly.set(f.uid, rotPolys(projPolys(parts, fxMatrix(f), false, VW))); }
   // structures et décors : leurs modèles projetés (sinon un repère)
   const stVis = o => !hidL.has(o.layer || '—') && !hidN.has((o.layer || '—') + '\u0001' + (o.name || o.kind)) && !hidO.has('s:' + (o.uid || o.name));
-  const st = P.struct && hasXY && !P.point ? (d.structures || []).filter(o => [o.x, o.y, o.z].every(Number.isFinite) && o.kind !== 'FocusPoint' && stVis(o)) : [];
+  // plan d'une seule perche : seulement le pont ou la perche du MVR qui la porte
+  const st = P.struct && hasXY ? (P.point ? barStructs(P.point) : d.structures || []).filter(o => [o.x, o.y, o.z].every(Number.isFinite) && o.kind !== 'FocusPoint' && stVis(o)) : [];
   const spoly = st.map(o => {
     let polys = [];
     if (geo) for (const g of o.geo || []) { const parts = PLAN_GEO.files.get(g.f); if (parts) polys = polys.concat(rotPolys(projPolys(parts, compose(o.m, g.m), true, VW))); }
@@ -5279,6 +5281,8 @@ function renderPlanView() {
     PP.racks ? cfgBox('plan:racks', t('nvRacks'), PP.racks, String((state.d.lieu.racks || []).filter(rackPlaced).length) + '/' + (state.d.lieu.racks || []).length) : '',
     cfgBox('plan:labs', t('plLabs'), PP.labs, (+P.labSize || 100) + ' %'))
 + zoneEditor() + `<div class="plopts noprint"><span class="spacer"></span><span class="plstate">${geoOk ? '' : esc(t('v3Shaping'))}</span><button type="button" class="minibtn primary" id="dPrint">${esc(t('print'))}</button><label>${esc(t('zoom'))} <input type="range" id="plZoom" min="20" max="160" value="${P.zoom}"></label></div>
+${(() => { const d = state.d, n = (d.structures || []).filter(o => (o.geo || []).length && !o.geo.every(g => d.meshes && d.meshes[g.f])).length;   // modèles des structures perdus : ponts absents du plan
+  return n ? `<div class="v3warn plwarn noprint">${esc(t('v3MeshMiss', n))} <button type="button" data-v3mvr="1">${esc(t('v3MeshBtn'))}</button></div>` : ''; })()}
 <div id="planPages" class="fullw${state.planZoneDraw ? ' zdraw' : ''}">${renderPlan()}</div>`;
   planViewSync();
   $('#pagesize').textContent = `@page { size: ${P.fmt} ${P.orient === 'portrait' ? 'portrait' : 'landscape'}; margin: 0; }`;
@@ -6198,7 +6202,7 @@ function buildV3Scene(fx) {
       if (Math.max(...ys) - Math.min(...ys) > 1.5 || Math.max(...zs) - Math.min(...zs) > 1.2) continue;
       const x0 = Math.min(...g.map(f => f.x)) - .4, x1 = Math.max(...g.map(f => f.x)) + .4, y = ys.reduce((a, b) => a + b, 0) / ys.length, z = Math.max(...zs) + .22;
       const tube = new T.Mesh(new T.CylinderGeometry(.024, .024, x1 - x0, 10), pmat); tube.rotation.z = Math.PI / 2; tube.position.set((x0 + x1) / 2, y, z); world.add(tube);
-      if (S.struct && barStructs(name).length) tube.material = barGrabMat;   // le vrai pont ou la vraie perche du MVR est dessiné : pas de tube en plus
+      if (S.struct && barStructs(name).some(o => (o.geo || []).length && o.geo.every(gg => V3.meshes && V3.meshes.has(gg.f)))) tube.material = barGrabMat;   // (modèle absent : on garde le tube)   // le vrai pont ou la vraie perche du MVR est dessiné : pas de tube en plus
       // gaine invisible plus épaisse : on attrape la perche (Alt + clic) sans viser le tube au pixel près
       const grab = new T.Mesh(new T.CylinderGeometry(.11, .11, x1 - x0, 8), barGrabMat); grab.userData.bar = name; tube.add(grab); barPick.push(grab);
       const it = { o: tube, bar: name }; V3.items.push(it);

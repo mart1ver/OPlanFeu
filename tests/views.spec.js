@@ -1572,6 +1572,18 @@ test('perches : la hauteur déplace les projecteurs et le pont ou la perche du M
   expect(st.fz).toEqual([8]);
   expect(st.fm).toBe(8000);
   expect(st.s).toEqual([[7.1, 7100], [8.2, 8200], [8.2, 8200], [8.2, 8200], [1, 1000]]);
+  // plan d'une perche : son pont seulement
+  await page.click('#tabs button[data-v=plan]');
+  await expect(page.locator('#view .plwarn')).toHaveCount(0);
+  await page.evaluate(() => { state.d.structures[1].geo = [{ f: 'perdu.3ds', m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0] }]; replan(); render(); });
+  await expect(page.locator('#view .plwarn')).toContainText('1 structure(s) sans leur modèle 3D');
+  await page.evaluate(() => { state.d.structures[1].geo = []; render(); });
+  await page.selectOption('select[data-pl=point]', 'P2');
+  await expect(page.locator('#planPages .pst')).toHaveCount(3);
+  await page.selectOption('select[data-pl=point]', 'P1');
+  await expect(page.locator('#planPages .pst')).toHaveCount(1);
+  await page.selectOption('select[data-pl=point]', '');
+  await expect(page.locator('#planPages .pst')).toHaveCount(5);
   // la 3D : pas de tube en plus pour une perche portée par une structure du MVR ; Alt + clic sur la structure : le menu de la perche
   await page.click('#tabs button[data-v=v3d]');
   await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
