@@ -1575,6 +1575,12 @@ test('perches : la hauteur déplace les projecteurs et le pont ou la perche du M
   // la 3D : pas de tube en plus pour une perche portée par une structure du MVR ; Alt + clic sur la structure : le menu de la perche
   await page.click('#tabs button[data-v=v3d]');
   await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
+  // l'étiquette de P2 est au bout du pont (de -6,09 à 2,09 m), pas au bout de ses projecteurs (de -3 à 4 m)
+  const lx = () => page.evaluate(() => { let p = null; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P2') p = o; }); return [Math.round(p.position.x * 100) / 100, p.center.x]; });
+  expect(await lx()).toEqual([-6.19, 1]);
+  await page.evaluate(() => { state.d.lieu.points.find(q => q.name === 'P2').lbl3 = 'r'; rackRefresh(); });
+  await page.waitForFunction(() => { let p = null; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P2') p = o; }); return p && p.center.x === 0; });
+  expect(await lx()).toEqual([2.19, 0]);
   const s0 = await page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.isMesh && o.userData.st && o.userData.st.name === 'Perche: P1') m = o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
   await page.mouse.move(s0[0], s0[1]);
   await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
