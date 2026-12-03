@@ -974,7 +974,7 @@ const I18N = {
     alLineOver: n => `${n} ligne(s) électrique(s) en surcharge`, alLineWarn: n => `${n} ligne(s) électrique(s) proches du calibre`, alNoLine: n => `${n} projecteur(s) branché(s) sur une ligne inconnue`, alBoardOver: n => `${n} tableau(x) au-delà de son calibre sur une phase`,
     synTitle: 'Synoptique électrique', labTitle: 'Étiquettes de tableaux', labHint: 'Une étiquette par tableau et une par ligne, à découper (62 × 26 mm).', synEmpty: 'Aucune ligne déclarée : commence par « Tableaux et lignes ».',
     synCont: '(suite)', synTotal: 'Total',
-    tabRigging: 'Accroches et charges', rgPoint: "Point d’accroche", rgKind: 'Type', rgLen: 'Long. (m)', rgH: 'Haut. (m)', rgCmu: 'CMU (kg)', rgCmuM: 'CMU/m (kg)', rgExtra: 'Ajouts (kg)',
+    tabRigging: 'Accroches et charges', rgPoint: "Point d’accroche", rgKind: 'Type', rgLen: 'Long. (m)', rgH: 'Haut. (m)', rgHTip: 'Hauteur de la perche (celle de ses projecteurs) : la changer monte ou descend ses projecteurs et le pont ou la perche du MVR qui les porte', rgCmu: 'CMU (kg)', rgCmuM: 'CMU/m (kg)', rgExtra: 'Ajouts (kg)',
     rgFix: 'Proj.', rgFixKg: 'Projecteurs (kg)', rgAccKg: 'Access. (kg)', rgTotal: 'Total (kg)', rgLoad: 'Charge', rgStatus: 'État', rgIds: 'Fix ID (ordre en x)', rgNotes: 'Notes',
     kperche: 'Perche', kporteuse: 'Porteuse', kpont: 'Pont', kpasserelle: 'Passerelle', kgril: 'Gril', kmur: 'Mur', kverticale: 'Verticale', ksol: 'Sol', kautre: 'Autre',
     setAcc: 'Forfait accessoires par projecteur (kg)', setWarn: 'Alerte à partir de (% CMU)',
@@ -1140,7 +1140,7 @@ const I18N = {
     alLineOver: n => `${n} overloaded power line(s)`, alLineWarn: n => `${n} power line(s) close to their rating`, alNoLine: n => `${n} fixture(s) plugged into an unknown line`, alBoardOver: n => `${n} board(s) over rating on a phase`,
     synTitle: 'Electrical one-line diagram', labTitle: 'Board labels', labHint: 'One label per board and one per line, to cut out (62 × 26 mm).', synEmpty: 'No line declared yet: start with “Boards and lines”.',
     synCont: '(cont.)', synTotal: 'Total',
-    tabRigging: 'Rigging and loads', rgPoint: 'Rigging point', rgKind: 'Type', rgLen: 'Length (m)', rgH: 'Height (m)', rgCmu: 'WLL (kg)', rgCmuM: 'WLL/m (kg)', rgExtra: 'Extra (kg)',
+    tabRigging: 'Rigging and loads', rgPoint: 'Rigging point', rgKind: 'Type', rgLen: 'Length (m)', rgH: 'Height (m)', rgHTip: 'Bar height (that of its fixtures): changing it raises or lowers its fixtures and the MVR truss or pipe that carries them', rgCmu: 'WLL (kg)', rgCmuM: 'WLL/m (kg)', rgExtra: 'Extra (kg)',
     rgFix: 'Fix.', rgFixKg: 'Fixtures (kg)', rgAccKg: 'Access. (kg)', rgTotal: 'Total (kg)', rgLoad: 'Load', rgStatus: 'Status', rgIds: 'Fix ID (in x order)', rgNotes: 'Notes',
     kperche: 'Bar', kporteuse: 'Flown bar', kpont: 'Truss', kpasserelle: 'Catwalk', kgril: 'Grid', kmur: 'Wall', kverticale: 'Boom', ksol: 'Floor', kautre: 'Other',
     setAcc: 'Accessories allowance per fixture (kg)', setWarn: 'Warn from (% WLL)',
@@ -1298,9 +1298,9 @@ async function parseMVR(buf, fileName) {
     return out.filter(g => g.f);
   };
   const OBJ = new Set(['Fixture', 'Truss', 'SceneObject', 'Support', 'VideoScreen', 'Projector', 'GroupObject', 'FocusPoint']);
-  const walk = (el, M, layer) => {
+  const walk = (el, M, layer, grp) => {   // grp : le GroupObject qui contient l'objet (un pont fait de plusieurs éléments)
     for (const c of el.children) {
-      if (c.tagName === 'ChildList') { walk(c, M, layer); continue; }
+      if (c.tagName === 'ChildList') { walk(c, M, layer, grp); continue; }
       if (!OBJ.has(c.tagName)) continue;
       const L = parseMatrix(childText(c, 'Matrix'));
       const W = L ? compose(M, L) : M;
@@ -1323,9 +1323,9 @@ async function parseMVR(buf, fileName) {
           color: cieToHex(childText(c, 'Color')), x: xyz[0], y: xyz[1], z: xyz[2], m: W.map(v => +v.toFixed(4)),
         });
       } else if (c.tagName !== 'GroupObject') {
-        structures.push({ uid: c.getAttribute('uuid') || '', kind: c.tagName, name: (c.getAttribute('name') || '').trim(), layer, x: xyz[0], y: xyz[1], z: xyz[2], m: W.map(v => +v.toFixed(4)), geo: objGeo(c) });
+        structures.push({ uid: c.getAttribute('uuid') || '', kind: c.tagName, name: (c.getAttribute('name') || '').trim(), layer, x: xyz[0], y: xyz[1], z: xyz[2], m: W.map(v => +v.toFixed(4)), geo: objGeo(c), ...(grp ? { grp } : {}) });
       }
-      walk(c, W, layer);
+      walk(c, W, layer, c.tagName === 'GroupObject' ? (c.getAttribute('uuid') || grp || uid()) : grp);
     }
   };
   for (const ly of root.querySelectorAll('Scene > Layers > Layer')) {
@@ -5384,18 +5384,50 @@ function rackRefresh() {   // redessine la vue en cours sans perdre la caméra 3
   if (state.tab === 'v3d' && V3.getCam) V3.pendingCam = V3.getCam();
   render();
 }
-// perche (point d'accroche) dans la 3D : hauteur = celle du tube dessiné au-dessus de ses projecteurs
+// perche (point d'accroche) dans la 3D
 const barFx = name => state.d.fixtures.filter(f => f.position === name && Number.isFinite(f.z));
-const barZ = name => { const g = barFx(name); return g.length ? Math.round((Math.max(...g.map(f => f.z)) + .22) * 100) / 100 : null; };
+const barZ = name => { const g = barFx(name); return g.length ? Math.round(g.reduce((a, f) => a + f.z, 0) / g.length * 100) / 100 : null; };   // hauteur de ses projecteurs (moyenne), comme le point d'accroche créé à l'import
 function barPoint(name) {   // le point d'accroche de ce nom, créé s'il manque
   const L = state.d.lieu; let pt = L.points.find(q => q.name === name);
   if (!pt) { pt = { id: uid(), name, kind: 'perche', length: null, height: null, cmu: null, cmuM: null, extra: 0, notes: '' }; L.points.push(pt); }
   return pt;
 }
-// changer la hauteur d'une perche : ses projecteurs montent ou descendent d'autant
+// structures du MVR (ponts, perches) qui portent une position : par leur nom (WYSIWYG : « Perche: Mur 2.3 »),
+// sinon un pont (Truss) le long des projecteurs, à leur hauteur ; un pont fait de plusieurs éléments (GroupObject) vient en entier
+let BARST = { key: '', map: new Map() };
+function barStructMap() {
+  const d = state.d, key = d.fixtures.length + '|' + d.structures.length + '|' + d.fixtures.reduce((a, f) => a + (f.z || 0) + (f.position || '').length, 0) + '|' + d.structures.reduce((a, o) => a + (o.z || 0), 0);
+  if (BARST.key === key && BARST.d === d) return BARST.map;
+  const map = new Map(), norm = v => String(v || '').trim().toLowerCase(), byP = new Map();
+  d.fixtures.forEach(f => { if (f.position && Number.isFinite(f.z)) { if (!byP.has(f.position)) byP.set(f.position, []); byP.get(f.position).push(f); } });
+  const names = new Map([...byP.keys()].map(n => [norm(n), n]));
+  const st = (d.structures || []).filter(o => o.kind !== 'FocusPoint' && [o.x, o.y, o.z].every(Number.isFinite));
+  st.forEach(o => { const m = /:\s*(.+)$/.exec(o.name || ''), n = m && names.get(norm(m[1])); if (n) map.set(o, n); });
+  const named = new Set(map.values()), best = new Map();
+  for (const [n, g] of byP) {
+    if (named.has(n)) continue;
+    const ys = g.map(f => f.y), zs = g.map(f => f.z), y = ys.reduce((a, b) => a + b, 0) / ys.length, zt = Math.max(...zs), x0 = Math.min(...g.map(f => f.x)), x1 = Math.max(...g.map(f => f.x));
+    if (Math.max(...ys) - Math.min(...ys) > 1.5 || zt - Math.min(...zs) > 1.2) continue;   // pas une perche alignée
+    st.forEach(o => {
+      if (o.kind !== 'Truss' || map.has(o)) return;
+      const dy = Math.abs(o.y - y), dz = o.z - zt;
+      if (dy > .7 || dz < -.4 || dz > .9 || o.x < x0 - 4.5 || o.x > x1 + 4.5) return;
+      const sc = dy + Math.abs(dz); if (!best.has(o) || best.get(o)[1] > sc) best.set(o, [n, sc]);
+    });
+  }
+  best.forEach(([n], o) => map.set(o, n));
+  // le reste du groupe suit
+  const grpOf = new Map(); map.forEach((n, o) => { if (o.grp && !grpOf.has(o.grp)) grpOf.set(o.grp, n); });
+  st.forEach(o => { if (o.grp && grpOf.has(o.grp) && !map.has(o)) map.set(o, grpOf.get(o.grp)); });
+  BARST = { key, d, map }; return map;
+}
+const barStructs = name => [...barStructMap()].filter(([, n]) => n === name).map(([o]) => o);
+// changer la hauteur d'une perche : ses projecteurs et ses structures (pont, perche du MVR) montent ou descendent d'autant
 function barSetZ(name, H) {
   const z0 = barZ(name); if (z0 === null || !Number.isFinite(H)) return;
-  const dz = H - z0; barFx(name).forEach(f => { f.z = Math.round((f.z + dz) * 1000) / 1000; });
+  const dz = H - z0, sts = barStructs(name), r3 = v => Math.round(v * 1000) / 1000;
+  barFx(name).forEach(f => { f.z = r3(f.z + dz); if (Array.isArray(f.m) && f.m.length === 12) f.m[11] = Math.round((f.m[11] + dz * 1000) * 10) / 10; });
+  sts.forEach(o => { o.z = r3(o.z + dz); if (Array.isArray(o.m) && o.m.length === 12) o.m[11] = Math.round((o.m[11] + dz * 1000) * 10) / 10; });
   barPoint(name).height = Math.round(H * 100) / 100; touch();
 }
 function barMenu(name, cx, cy, onAxis) {
@@ -6166,6 +6198,7 @@ function buildV3Scene(fx) {
       if (Math.max(...ys) - Math.min(...ys) > 1.5 || Math.max(...zs) - Math.min(...zs) > 1.2) continue;
       const x0 = Math.min(...g.map(f => f.x)) - .4, x1 = Math.max(...g.map(f => f.x)) + .4, y = ys.reduce((a, b) => a + b, 0) / ys.length, z = Math.max(...zs) + .22;
       const tube = new T.Mesh(new T.CylinderGeometry(.024, .024, x1 - x0, 10), pmat); tube.rotation.z = Math.PI / 2; tube.position.set((x0 + x1) / 2, y, z); world.add(tube);
+      if (S.struct && barStructs(name).length) tube.material = barGrabMat;   // le vrai pont ou la vraie perche du MVR est dessiné : pas de tube en plus
       // gaine invisible plus épaisse : on attrape la perche (Alt + clic) sans viser le tube au pixel près
       const grab = new T.Mesh(new T.CylinderGeometry(.11, .11, x1 - x0, 8), barGrabMat); grab.userData.bar = name; tube.add(grab); barPick.push(grab);
       const it = { o: tube, bar: name }; V3.items.push(it);
@@ -6241,7 +6274,7 @@ function buildV3Scene(fx) {
   V3.axisCancel = () => { if (AX) axEnd(false); if (BAX) barEnd(false); };
   // perche : monter / descendre (menu Alt + clic) ; le tube, son étiquette et ses projecteurs suivent le pointeur, clic pour poser
   let BAX = null;
-  const barParts = name => V3.items.filter(it => (it.f && it.f.position === name) || it.bar === name);
+  const barParts = name => { const sm = barStructMap(); return V3.items.filter(it => (it.f && it.f.position === name) || it.bar === name || (it.st && sm.get(it.st) === name)); };
   V3.barMove = name => {
     const parts = barParts(name); if (!parts.length) return;
     BAX = { name, parts, sy: null, dz: 0, z0: barZ(name), o: parts.map(it => [it, it.o.matrixAutoUpdate ? it.o.position.z : it.o.matrix.elements[14], it.label ? it.label.position.z : 0]) };
@@ -6250,8 +6283,9 @@ function buildV3Scene(fx) {
   const barShift = dz => { BAX.dz = dz; for (const [it, z, lz] of BAX.o) { if (it.o.matrixAutoUpdate) it.o.position.z = z + dz; else { it.o.matrix.elements[14] = z + dz; it.o.matrixWorldNeedsUpdate = true; } if (it.label) it.label.position.z = lz + dz; } };
   const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; barSetZ(B.name, Math.round((B.z0 + B.dz) * 100) / 100); rackRefresh(); };
   const barHit = e => { const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam);
-    const b = ray.intersectObjects(barPick, false)[0], f = ray.intersectObjects(pick, false).find(h => isShown(h.object) && h.object.userData.f && h.object.userData.f.position);
-    return b && (!f || b.distance <= f.distance + .05) ? b.object.userData.bar : f ? f.object.userData.f.position : null; };
+    const sm = barStructMap(), b = ray.intersectObjects(barPick, false)[0], f = ray.intersectObjects(pick, false).find(h => isShown(h.object) && ((h.object.userData.f && h.object.userData.f.position) || (h.object.userData.st && sm.get(h.object.userData.st))));
+    const fn = f && (f.object.userData.f ? f.object.userData.f.position : sm.get(f.object.userData.st));
+    return b && (!f || b.distance <= f.distance + .05) ? b.object.userData.bar : fn || null; };
   el.addEventListener('pointerdown', e => {
     if (AX) { e.preventDefault(); axEnd(e.button === 0); return; }
     if (BAX) { e.preventDefault(); barEnd(e.button === 0); return; }
@@ -6374,7 +6408,7 @@ function renderRigging() {
     const stTxt = { ok: t('stOk'), part: t('stPart'), warn: t('stWarn'), over: t('stOver'), unk: t('stUnk'), na: t('stNa') }[R.status];
     return `<tr data-pt="${esc(p.id)}"><td class="w-md"><input class="c box" data-p="${esc(p.id)}" data-pf="name" value="${esc(p.name)}"></td>
 <td><select class="c" data-p="${esc(p.id)}" data-pf="kind">${KINDS.map(k => `<option value="${k}"${k === p.kind ? ' selected' : ''}>${esc(t('k' + k))}</option>`).join('')}</select></td>
-<td>${num(p.id, 'length', p.length, 3.6)}</td><td>${num(p.id, 'height', p.height, 3.6)}</td><td>${num(p.id, 'cmu', p.cmu)}</td><td>${num(p.id, 'cmuM', p.cmuM)}</td>
+<td>${num(p.id, 'length', p.length, 3.6)}</td><td>${p.kind !== 'sol' && barZ(p.name) !== null ? num(p.id, 'height', p.height ?? barZ(p.name), 3.6).replace('<input', `<input title="${esc(t('rgHTip'))}"`) : num(p.id, 'height', p.height, 3.6)}</td><td>${num(p.id, 'cmu', p.cmu)}</td><td>${num(p.id, 'cmuM', p.cmuM)}</td>
 <td class="ro num" style="color:var(--ink)">${R.g.length}</td>
 <td class="ro num">${R.miss === R.g.length && R.miss ? '?' : fmtNum(R.fx)}${R.miss ? `<br><span class="missing" style="font-size:11px;white-space:nowrap">${esc(t('stMiss', R.miss))}</span>` : ''}</td>
 <td class="ro num">${fmtNum(R.acc)}</td><td>${num(p.id, 'extra', p.extra)}</td>
@@ -7123,6 +7157,7 @@ view.addEventListener('change', e => {
     if (k === 'name') {                    // renommer un point renomme la position de ses projecteurs
       if (v && v !== p.name && !state.d.lieu.points.some(x => x.name === v)) { state.d.fixtures.forEach(f => { if (f.position === p.name) f.position = v; }); state.d.lieu.lines.forEach(l => { if (l.dest === p.name) l.dest = v; }); state.d.lieu.dmxLines.forEach(l => { if (l.dest === p.name) l.dest = v; }); p.name = v; }
     } else if (k === 'kind' || k === 'notes') p[k] = v;
+    else if (k === 'height' && p.kind !== 'sol' && barZ(p.name) !== null && v !== '') { const n = parseFloat(v.replace(',', '.')); if (!isNaN(n)) barSetZ(p.name, n); }   // perche : ses projecteurs et son pont suivent
     else { const n = parseFloat(v.replace(',', '.')); p[k] = v === '' ? (k === 'extra' ? 0 : null) : (isNaN(n) ? p[k] : n); }
     touch(); render(); return;
   }

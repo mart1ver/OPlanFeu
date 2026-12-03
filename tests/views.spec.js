@@ -1528,9 +1528,9 @@ test('3D : Alt + clic sur une perche, hauteur (les projecteurs suivent) et place
   await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
   const menu = page.locator('#rkMenu');
   await expect(menu).toContainText('P1');
-  await expect(menu.locator('input[data-bmh]')).toHaveValue('6.22');
+  await expect(menu.locator('input[data-bmh]')).toHaveValue('6');
   await menu.locator('input[data-bmh]').fill('7.5'); await menu.locator('input[data-bmh]').press('Enter');
-  expect(await page.evaluate(() => [...new Set(state.d.fixtures.map(f => f.z))])).toEqual([7.28]);
+  expect(await page.evaluate(() => [...new Set(state.d.fixtures.map(f => f.z))])).toEqual([7.5]);
   expect(await page.evaluate(() => state.d.lieu.points[0].height)).toBe(7.5);
   await expect(page.locator('#rkMenu input[data-bmh]')).toHaveValue('7.5');
   // étiquette à droite
@@ -1545,10 +1545,42 @@ test('3D : Alt + clic sur une perche, hauteur (les projecteurs suivent) et place
   const R = await page.evaluate(() => { const r = V3.renderer.domElement.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(r.bottom, innerHeight) - 60]; });
   await page.mouse.move(R[0], R[1]); await page.mouse.move(R[0], R[1] - 60, { steps: 4 }); await page.mouse.down(); await page.mouse.up();
   const z = await page.evaluate(() => state.d.fixtures[0].z);
-  expect(z).toBeGreaterThan(7.3);
+  expect(z).toBeGreaterThan(7.55);
   // étiquette masquée
   await page.evaluate(() => { state.d.lieu.points[0].lbl3 = 'off'; rackRefresh(); });
   await page.waitForFunction(() => { let n = 0; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P1') n++; }); return n === 0; });
+});
+
+test('perches : la hauteur déplace les projecteurs et le pont ou la perche du MVR qui les porte', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page, d => {
+    d.fixtures.forEach((f, i) => { f.position = i < 8 ? 'P1' : i < 16 ? 'P2' : 'Sol'; f.x = -3 + (i % 8); f.y = i < 8 ? 2 : 6; f.z = i < 16 ? 7 : 0.5; f.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, f.x * 1000, f.y * 1000, f.z * 1000]; });
+    const tr = (name, x, y, z, grp) => ({ uid: name + x, kind: 'Truss', name, layer: 'Ponts', x, y, z, m: [1, 0, 0, 0, 1, 0, 0, 0, 1, x * 1000, y * 1000, z * 1000], geo: [], ...(grp ? { grp } : {}) });
+    // P1 : perche nommée comme dans WYSIWYG ; P2 : un pont en trois éléments groupés, juste au-dessus des projecteurs ; un floater au sol
+    d.structures = [tr('Perche: P1', -3, 2, 7.1), tr('Stacco 4m', -6, 6, 7.2, 'g1'), tr('Stacco 4m', -2, 6, 7.2, 'g1'), tr('Stacco 4m', 2, 6, 7.2, 'g1'), tr('Floater', 0, 4, 1)];
+    d.lieu = null;
+  });
+  await openCfg(page);
+  expect(await page.evaluate(() => [barStructs('P1').map(o => o.name), barStructs('P2').length, barStructs('Sol').length])).toEqual([['Perche: P1'], 3, 0]);
+  // Accroches et charges : la hauteur proposée est celle de la perche ; la changer déplace tout
+  await page.click('#tabs button[data-v=rigging]');
+  const row = page.locator('#view tr', { has: page.locator('input[data-pf=name][value="P2"]') });
+  const h = row.locator('input[data-pf=height]');
+  await expect(h).toHaveValue('7');
+  await h.fill('8'); await h.press('Tab');
+  const st = await page.evaluate(() => ({ fz: [...new Set(state.d.fixtures.filter(f => f.position === 'P2').map(f => f.z))], fm: state.d.fixtures.find(f => f.position === 'P2').m[11], s: state.d.structures.map(o => [o.z, o.m[11]]) }));
+  expect(st.fz).toEqual([8]);
+  expect(st.fm).toBe(8000);
+  expect(st.s).toEqual([[7.1, 7100], [8.2, 8200], [8.2, 8200], [8.2, 8200], [1, 1000]]);
+  // la 3D : pas de tube en plus pour une perche portée par une structure du MVR ; Alt + clic sur la structure : le menu de la perche
+  await page.click('#tabs button[data-v=v3d]');
+  await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
+  const s0 = await page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.isMesh && o.userData.st && o.userData.st.name === 'Perche: P1') m = o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
+  await page.mouse.move(s0[0], s0[1]);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await expect(page.locator('#rkMenu')).toContainText('P1');
+  await page.locator('#rkMenu input[data-bmh]').fill('6'); await page.locator('#rkMenu input[data-bmh]').press('Enter');
+  expect(await page.evaluate(() => [state.d.structures[0].z, state.d.fixtures[0].z])).toEqual([6.1, 6]);
 });
 
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
