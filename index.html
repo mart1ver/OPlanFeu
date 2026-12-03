@@ -573,6 +573,7 @@ dialog.syncfg .bkhead h2 { margin: 0; font-size: 17px; flex: 1; } dialog.syncfg 
 .rkmenu { position: fixed; z-index: 2147483001; min-width: 230px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 6px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .rkmenu .rkmh { display: flex; align-items: center; gap: 7px; padding: 4px 8px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; } .rkmenu .rkmh i { width: 11px; height: 11px; border-radius: 3px; }
 .rkmenu .rkmrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 6px 6px; } .rkmenu .rkmrow label { display: flex; flex-direction: column; font-size: 10.5px; color: var(--muted); gap: 2px; }
+.rkmenu .bmlbl { display: flex; flex-wrap: wrap; gap: 3px; padding: 2px 6px 6px; } .rkmenu .bmlbl button { padding: 3px 8px; border: 1px solid var(--line); font-size: 12px; } .rkmenu .bmlbl button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } .rkmenu .bmsec { font-size: 10.5px; color: var(--muted); padding: 2px 8px 2px; }
 .rkmenu .rkmrow input { font: inherit; font-size: 12.5px; width: 100%; min-width: 0; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .rkmenu button { display: flex; align-items: center; gap: 9px; font: inherit; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 6px 9px; border-radius: 7px; cursor: pointer; } .rkmenu button span { width: 16px; text-align: center; }
 .rkmenu button:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); } .rkmenu button:disabled { opacity: .4; cursor: default; }
@@ -889,7 +890,7 @@ const I18N = {
     hs_shows: 'Shows et console', hs_shows_i: 'La vue Shows est l’accueil : les dossiers gardés dans ce navigateur, l’ouverture d’un fichier, et la préparation d’un show de base pour la console (grandMA2) à partir du dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'Le tableau du patch : une ligne par projecteur (Fix ID, type, mode, adresse, position, calque, ligne électrique, gélatine…). Cocher des lignes ouvre la barre de modification groupée (valeur, numérotation, lignes à la suite, suppression). L’onglet Feuille de patch met le patch en pages A4/A3 à imprimer, avec ses vues (par position, calque, univers…).',
     hs_plan: 'Plan', hs_plan_i: 'Le plan feu coté à l’échelle, vu de dessus, de dessous, de face ou de côté. Les réglages (vue, échelle, format A3/A4, orientation, symboles, étiquettes) sont dans les boîtes au-dessus du plan ; « Enregistrer comme vue » garde un réglage pour le dossier complet. Les étiquettes et les noms de perches se déplacent à la souris.',
-    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier.',
+    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier. Alt + clic sur une perche, son étiquette ou un de ses projecteurs : sa hauteur (les projecteurs suivent) et la place de son étiquette.', bmH: 'Hauteur (m)', bmMove: 'Monter / descendre', bmLbl: 'Étiquette', bl_l: 'à gauche', bl_r: 'à droite', bl_t: 'au-dessus', bl_b: 'au-dessous', bl_off: 'masquée', bmHint: 'Les projecteurs de la perche suivent.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Synoptiques', hs_syno_i: 'Deux schémas tirés du dossier : électrique (tableaux, gradateurs, lignes et arrivées) et réseau et DMX (consoles, switches, nodes, splitters et lignes DMX). On les modifie directement : clic pour éditer, glisser pour déplacer, « Nouvelle ligne » ou « Relier » pour tracer. Format A3/A4 et orientation dans la boîte Mise en page. Au-delà de 12 lignes sur un même départ, les lignes qui vont au même endroit sont groupées en un câble.',
     hs_rigging: 'Accroches et charges', hs_rigging_i: 'Les points d’accroche (perches, ponts, sol…) avec leur hauteur, longueur et CMU, la charge calculée et l’alerte en cas de dépassement ; les étiquettes de tête de perche, avec la règle graduée qui donne la place de chaque projecteur depuis l’axe.',
     hs_elec: 'Électricité', hs_elec_i: 'Tableaux, gradateurs et lignes électriques : phase, calibre, type (graduée ou directe), point d’arrivée. La charge de chaque ligne et de chaque phase se calcule d’après les projecteurs branchés (puissance du type).',
@@ -1055,7 +1056,7 @@ const I18N = {
     hs_shows: 'Shows and console', hs_shows_i: 'The Shows view is the home page: dossiers kept in this browser, opening a file, and preparing a base show for the console (grandMA2) from the dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'The patch table: one row per fixture (Fix ID, type, mode, address, position, layer, power line, gel…). Ticking rows opens the bulk edit bar (value, numbering, consecutive lines, delete). The Patch sheet tab lays the patch out on printable A4/A3 pages, with its views (by position, layer, universe…).',
     hs_plan: 'Plot', hs_plan_i: 'The scaled lighting plot, seen from above, below, the front or a side. Settings (view, scale, A3/A4 size, orientation, symbols, labels) are in the boxes above the plot; “Save as view” keeps a setting for the complete dossier. Labels and bar names can be dragged.',
-    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier.',
+    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier. Alt + click a bar, its label or one of its fixtures: its height (fixtures follow) and where its label goes.', bmH: 'Height (m)', bmMove: 'Raise / lower', bmLbl: 'Label', bl_l: 'left', bl_r: 'right', bl_t: 'above', bl_b: 'below', bl_off: 'hidden', bmHint: 'The bar fixtures follow.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Diagrams', hs_syno_i: 'Two diagrams built from the dossier: power (boards, dimmers, lines and arrivals) and network and DMX (consoles, switches, nodes, splitters and DMX lines). Edit them directly: click to edit, drag to move, “New line” or “Connect” to draw. A3/A4 size and orientation in the Page box. Beyond 12 lines on one source, lines going to the same place are grouped into one cable.',
     hs_rigging: 'Rigging and loads', hs_rigging_i: 'Rigging points (bars, trusses, floor…) with height, length and WLL, the computed load and an alert when exceeded; bar head labels, with the ruler giving each fixture’s place from the centre line.',
     hs_elec: 'Power', hs_elec_i: 'Boards, dimmers and power lines: phase, rating, type (dimmed or direct), arrival point. The load of each line and phase is computed from the fixtures plugged in (type power).',
@@ -5383,6 +5384,43 @@ function rackRefresh() {   // redessine la vue en cours sans perdre la caméra 3
   if (state.tab === 'v3d' && V3.getCam) V3.pendingCam = V3.getCam();
   render();
 }
+// perche (point d'accroche) dans la 3D : hauteur = celle du tube dessiné au-dessus de ses projecteurs
+const barFx = name => state.d.fixtures.filter(f => f.position === name && Number.isFinite(f.z));
+const barZ = name => { const g = barFx(name); return g.length ? Math.round((Math.max(...g.map(f => f.z)) + .22) * 100) / 100 : null; };
+function barPoint(name) {   // le point d'accroche de ce nom, créé s'il manque
+  const L = state.d.lieu; let pt = L.points.find(q => q.name === name);
+  if (!pt) { pt = { id: uid(), name, kind: 'perche', length: null, height: null, cmu: null, cmuM: null, extra: 0, notes: '' }; L.points.push(pt); }
+  return pt;
+}
+// changer la hauteur d'une perche : ses projecteurs montent ou descendent d'autant
+function barSetZ(name, H) {
+  const z0 = barZ(name); if (z0 === null || !Number.isFinite(H)) return;
+  const dz = H - z0; barFx(name).forEach(f => { f.z = Math.round((f.z + dz) * 1000) / 1000; });
+  barPoint(name).height = Math.round(H * 100) / 100; touch();
+}
+function barMenu(name, cx, cy, onAxis) {
+  closeRackMenu();
+  const m = document.createElement('div'); m.id = 'rkMenu'; m.className = 'rkmenu noprint'; m.setAttribute('role', 'menu');
+  const pt = state.d.lieu.points.find(q => q.name === name), lb = (pt && pt.lbl3) || 'l', z = barZ(name);
+  m.innerHTML = `<div class="rkmh"><b>${esc(name)}</b></div>
+<div class="rkmrow" style="grid-template-columns:1fr"><label>${esc(t('bmH'))}<input data-bmh inputmode="decimal" value="${esc(z ?? '')}"></label></div>
+<button type="button" data-bmz class="ax-z"><span>↕</span>${esc(t('bmMove'))}</button>
+<div class="bmsec">${esc(t('bmLbl'))}</div><div class="bmlbl">${['l', 'r', 't', 'b', 'off'].map(k => `<button type="button" data-bml="${k}"${k === lb ? ' class="on"' : ''}>${esc(t('bl_' + k))}</button>`).join('')}</div>
+<div class="bmsec" style="padding-bottom:4px">${esc(t('bmHint'))}</div>`;
+  (document.querySelector('dialog[open]') || document.body).appendChild(m);
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, cx + 6)) + 'px'; m.style.top = Math.max(6, Math.min(window.innerHeight - h - 6, cy + 6)) + 'px';
+  m.addEventListener('change', e => {
+    if (!e.target.hasAttribute('data-bmh')) return; const v = parseFloat(String(e.target.value).replace(',', '.'));
+    if (Number.isFinite(v)) { barSetZ(name, v); rackRefresh(); } barMenu(name, cx, cy, onAxis);
+  });
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-bmz')) { closeRackMenu(); onAxis(); return; }
+    if (b.dataset.bml) { const p2 = barPoint(name); if (b.dataset.bml === 'l') delete p2.lbl3; else p2.lbl3 = b.dataset.bml; touch(); rackRefresh(); barMenu(name, cx, cy, onAxis); }
+  });
+  const first = m.querySelector('input'); if (first) { first.focus(); first.select(); }
+}
 function rackMenu(r, cx, cy, onAxis) {
   closeRackMenu();
   const m = document.createElement('div'); m.id = 'rkMenu'; m.className = 'rkmenu noprint'; m.setAttribute('role', 'menu');
@@ -6072,7 +6110,7 @@ function buildV3Scene(fx) {
     return M;
   };
   // baies placées : une boîte à leur couleur, façade plus sombre ; on les attrape pour les déplacer sur le sol
-  const rackPick = [];
+  const rackPick = [], barPick = [];
   for (const r of (state.d.lieu.racks || []).filter(rackPlaced)) {
     const { w, d: dp, h } = rackDims(r), c = new T.Color(rackColor(r));
     const mesh = new T.Mesh(new T.BoxGeometry(w, dp, h), new T.MeshStandardMaterial({ color: c, roughness: .6, metalness: .2 }));
@@ -6121,15 +6159,25 @@ function buildV3Scene(fx) {
   // perches : un tube sur l'étendue des projecteurs de chaque point aligné
   if (S.points) {
     const byP = new Map(); fx.forEach(f => { if (f.position) { if (!byP.has(f.position)) byP.set(f.position, []); byP.get(f.position).push(f); } });
-    const pmat = new T.MeshStandardMaterial({ color: 0x9a9aa2, roughness: .4, metalness: .6 });
+    const pmat = new T.MeshStandardMaterial({ color: 0x9a9aa2, roughness: .4, metalness: .6 }), barGrabMat = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
     for (const [name, g] of byP) {
       const pt = d.lieu.points.find(q => q.name === name); if (pt && pt.kind === 'sol') continue;
       const ys = g.map(f => f.y), zs = g.map(f => f.z);
       if (Math.max(...ys) - Math.min(...ys) > 1.5 || Math.max(...zs) - Math.min(...zs) > 1.2) continue;
       const x0 = Math.min(...g.map(f => f.x)) - .4, x1 = Math.max(...g.map(f => f.x)) + .4, y = ys.reduce((a, b) => a + b, 0) / ys.length, z = Math.max(...zs) + .22;
       const tube = new T.Mesh(new T.CylinderGeometry(.024, .024, x1 - x0, 10), pmat); tube.rotation.z = Math.PI / 2; tube.position.set((x0 + x1) / 2, y, z); world.add(tube);
+      // gaine invisible plus épaisse : on attrape la perche (Alt + clic) sans viser le tube au pixel près
+      const grab = new T.Mesh(new T.CylinderGeometry(.11, .11, x1 - x0, 8), barGrabMat); grab.userData.bar = name; tube.add(grab); barPick.push(grab);
       const it = { o: tube, bar: name }; V3.items.push(it);
-      if (S.labels) { const sp = sprite(name, .3, 448); sp.center.set(1, .5); sp.position.set(x0 - .15, y, z); world.add(sp); it.label = sp; }
+      const lp = (pt && pt.lbl3) || 'l', zl = Math.min(...zs);
+      if (S.labels && lp !== 'off') {
+        const sp = sprite(name, .3, 448);
+        if (lp === 'r') { sp.center.set(0, .5); sp.position.set(x1 + .15, y, z); }
+        else if (lp === 't') { sp.center.set(.5, 0); sp.position.set((x0 + x1) / 2, y, z + .1); }
+        else if (lp === 'b') { sp.center.set(.5, 1); sp.position.set((x0 + x1) / 2, y, zl - .55); }
+        else { sp.center.set(1, .5); sp.position.set(x0 - .15, y, z); }
+        sp.userData.bar = name; world.add(sp); it.label = sp; barPick.push(sp);
+      }
     }
   }
   let nst = 0, nMissing = 0;
@@ -6190,11 +6238,27 @@ function buildV3Scene(fx) {
     const { h } = rackDims(A.r), r2 = v => Math.round(v * 100) / 100;
     A.r.x = r2(A.m.position.x); A.r.y = r2(A.m.position.y); A.r.z = r2(Math.max(0, A.m.position.z - h / 2)); touch();
   };
-  V3.axisCancel = () => { if (AX) axEnd(false); };
+  V3.axisCancel = () => { if (AX) axEnd(false); if (BAX) barEnd(false); };
+  // perche : monter / descendre (menu Alt + clic) ; le tube, son étiquette et ses projecteurs suivent le pointeur, clic pour poser
+  let BAX = null;
+  const barParts = name => V3.items.filter(it => (it.f && it.f.position === name) || it.bar === name);
+  V3.barMove = name => {
+    const parts = barParts(name); if (!parts.length) return;
+    BAX = { name, parts, sy: null, dz: 0, z0: barZ(name), o: parts.map(it => [it, it.o.matrixAutoUpdate ? it.o.position.z : it.o.matrix.elements[14], it.label ? it.label.position.z : 0]) };
+    el.style.cursor = 'ns-resize';
+  };
+  const barShift = dz => { BAX.dz = dz; for (const [it, z, lz] of BAX.o) { if (it.o.matrixAutoUpdate) it.o.position.z = z + dz; else { it.o.matrix.elements[14] = z + dz; it.o.matrixWorldNeedsUpdate = true; } if (it.label) it.label.position.z = lz + dz; } };
+  const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; barSetZ(B.name, Math.round((B.z0 + B.dz) * 100) / 100); rackRefresh(); };
+  const barHit = e => { const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam);
+    const b = ray.intersectObjects(barPick, false)[0], f = ray.intersectObjects(pick, false).find(h => isShown(h.object) && h.object.userData.f && h.object.userData.f.position);
+    return b && (!f || b.distance <= f.distance + .05) ? b.object.userData.bar : f ? f.object.userData.f.position : null; };
   el.addEventListener('pointerdown', e => {
     if (AX) { e.preventDefault(); axEnd(e.button === 0); return; }
+    if (BAX) { e.preventDefault(); barEnd(e.button === 0); return; }
     const h = e.button === 0 && !e.shiftKey && rackHit(e);
     if (h && e.altKey) { const r0 = h.object.userData.rack; rackMenu(r0, e.clientX, e.clientY, (ax, x, y) => V3.axisMove(r0, ax, x, y)); return; }
+    const bn = e.button === 0 && e.altKey && !e.shiftKey && barHit(e);
+    if (bn) { e.preventDefault(); barMenu(bn, e.clientX, e.clientY, () => V3.barMove(bn)); return; }
     drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointerup', e => {
@@ -6209,6 +6273,12 @@ function buildV3Scene(fx) {
       else { const p = floorAt(e, A.yc); if (p) { if (!A.p0) A.p0 = p; A.m.position[A.axis] = A.o[A.axis] + (p[A.axis] - A.p0[A.axis]); } }
       A.line.position.copy(A.m.position); tip.hidden = true; return;
     }
+    if (BAX) {
+      if (BAX.sy === null) BAX.sy = e.clientY;
+      const dz = Math.round((BAX.sy - e.clientY) * sph.r / el.clientHeight * 20) / 20;
+      barShift(Math.max(-BAX.z0, dz));
+      const r = el.getBoundingClientRect(); tip.textContent = t('bmTip', BAX.name, fmtNum(Math.round((BAX.z0 + BAX.dz) * 100) / 100)); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return;
+    }
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
       if (drag.pan) {
@@ -6219,7 +6289,9 @@ function buildV3Scene(fx) {
     }
     const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(pick, false).find(h => isShown(h.object)), rh = ray.intersectObjects(rackPick, false)[0];
-    el.style.cursor = rh ? 'context-menu' : '';
+    const bh = !rh && !hit && ray.intersectObjects(barPick, false)[0];
+    el.style.cursor = rh || bh ? 'context-menu' : '';
+    if (bh) { const nm = bh.object.userData.bar; tip.textContent = t('bmTip', nm, fmtNum(barZ(nm))); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return; }
     if (rh && (!hit || rh.distance < hit.distance)) { const r0 = rh.object.userData.rack; tip.textContent = (r0.locked ? '🔒 ' : '🔓 ') + (r0.name || ''); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.hidden = false; return; }
     if (hit) {
       const f = hit.object.userData.f, o2 = hit.object.userData.st;

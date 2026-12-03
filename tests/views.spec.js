@@ -1514,6 +1514,43 @@ test('synoptique électrique : tirer une ligne d’un onduleur vers une console 
   await expect(page.locator('.syn [data-enode="b:u"]')).toContainText('400');
 });
 
+test('3D : Alt + clic sur une perche, hauteur (les projecteurs suivent) et place de son étiquette', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page);
+  await openCfg(page);
+  await page.evaluate(() => { state.d.fixtures.forEach(f => { f.position = 'P1'; f.y = 2; f.z = 6; }); state.d.fixtures.forEach((f, i) => { f.x = -3 + i * .5; }); state.d.lieu.points = [{ id: 'p1', name: 'P1', kind: 'perche' }]; });
+  await page.click('#tabs button[data-v=v3d]');
+  await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
+  // l'étiquette de la perche, à l'écran
+  const at = () => page.evaluate(() => { let m = null; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P1') m = o; }); const T = window.THREE, p = new T.Vector3(); m.updateMatrixWorld(true); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height, m.center.x]; });
+  let s0 = await at();
+  await page.mouse.move(s0[0] - 20, s0[1]);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  const menu = page.locator('#rkMenu');
+  await expect(menu).toContainText('P1');
+  await expect(menu.locator('input[data-bmh]')).toHaveValue('6.22');
+  await menu.locator('input[data-bmh]').fill('7.5'); await menu.locator('input[data-bmh]').press('Enter');
+  expect(await page.evaluate(() => [...new Set(state.d.fixtures.map(f => f.z))])).toEqual([7.28]);
+  expect(await page.evaluate(() => state.d.lieu.points[0].height)).toBe(7.5);
+  await expect(page.locator('#rkMenu input[data-bmh]')).toHaveValue('7.5');
+  // étiquette à droite
+  await page.locator('#rkMenu [data-bml=r]').click();
+  expect(await page.evaluate(() => state.d.lieu.points[0].lbl3)).toBe('r');
+  await page.waitForFunction(() => { let c = null; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P1') c = o.center.x; }); return c === 0; });
+  // monter / descendre au pointeur : clic pour poser
+  s0 = await at();
+  await page.mouse.move(s0[0] + 20, s0[1]);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await page.locator('#rkMenu [data-bmz]').click();
+  const R = await page.evaluate(() => { const r = V3.renderer.domElement.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(r.bottom, innerHeight) - 60]; });
+  await page.mouse.move(R[0], R[1]); await page.mouse.move(R[0], R[1] - 60, { steps: 4 }); await page.mouse.down(); await page.mouse.up();
+  const z = await page.evaluate(() => state.d.fixtures[0].z);
+  expect(z).toBeGreaterThan(7.3);
+  // étiquette masquée
+  await page.evaluate(() => { state.d.lieu.points[0].lbl3 = 'off'; rackRefresh(); });
+  await page.waitForFunction(() => { let n = 0; V3.scene.traverse(o => { if (o.isSprite && o.userData.bar === 'P1') n++; }); return n === 0; });
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);
