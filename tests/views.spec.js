@@ -1734,6 +1734,13 @@ test('perches : déplacer une seule perche d’une position (sa structure du MVR
   const z = await page.evaluate(() => ({ f: [...new Set(state.d.fixtures.filter(q => q.position === 'Mur').map(q => q.z))].sort(), s: state.d.structures.map(o => o.z) }));
   expect(z.f).toEqual([2, 4, 6.5]);
   expect(z.s).toEqual([2.05, 4.05, 6.55]);
+  // sans ses projecteurs : seule la structure bouge (réglage retenu)
+  await page.locator('#rkMenu [data-bmfx]').uncheck();
+  await expect(page.locator('#rkMenu')).toContainText('Seule la structure de cette perche bouge.');
+  await page.locator('#rkMenu input[data-ppp=z]').fill('7.05'); await page.locator('#rkMenu input[data-ppp=z]').press('Enter');
+  const z2 = await page.evaluate(() => ({ f: [...new Set(state.d.fixtures.filter(q => q.position === 'Mur').map(q => q.z))].sort(), s: state.d.structures.map(o => o.z), k: store.get('barWithFx') }));
+  expect(z2).toEqual({ f: [2, 4, 6.5], s: [2.05, 4.05, 7.05], k: false });
+  await page.locator('#rkMenu [data-bmfx]').check();
   // « Toute la position » : le menu de la position entière
   await page.locator('#rkMenu [data-ppbar]').click();
   await expect(page.locator('#rkMenu')).not.toContainText('Perche 1 / 3');
