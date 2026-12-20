@@ -1707,6 +1707,23 @@ test('bibliothèque de la communauté : ajouter des définitions partagées, par
   await sd.locator('[data-libx]').click();
   await page.click('#view [data-libshare="model:m1"]');
   await expect(page.locator('#libDlg [data-lsf=author]')).toHaveValue('Martin');
+  await page.locator('#libDlg [data-libx]').click();
+  // tout partager : un seul fichier « lot » ; ce qui est déjà dans la bibliothèque est décoché
+  await page.evaluate(() => { state.d.lieu.models.push({ id: 'm2', name: 'GS108', maker: 'Netgear', kind: 'switch', eth: 8 }); render(); });
+  await page.click('#view [data-libshareall]');
+  const ad = page.locator('#libDlg');
+  await expect(ad.locator('.lball label')).toHaveCount(5);
+  await expect(ad.locator('.lball input:checked')).toHaveCount(1);   // les définitions venues de la bibliothèque sont décochées
+  await expect(ad.locator('.lball')).toContainText('déjà dans la bibliothèque');
+  await expect(ad.locator('[data-lsgo]')).toHaveText('Proposer 1 définition(s) sur GitHub…');
+  await ad.locator('.lball label', { hasText: 'Flight 12U' }).locator('input').check();
+  await expect(ad.locator('[data-lsgo]')).toHaveText('Proposer 2 définition(s) sur GitHub…');
+  await ad.locator('[data-lsgo]').click();
+  const u2 = new URL(await page.evaluate(() => window.__open[1]));
+  expect(u2.pathname).toBe('/mart1ver/OPlanFeu/new/main/library/packs');
+  expect(u2.searchParams.get('filename')).toMatch(/^martin-\d{4}-\d\d-\d\d\.json$/);
+  const pk = JSON.parse(u2.searchParams.get('value'));
+  expect([pk.cat, pk.author, pk.items.map(e => e.cat + ':' + e.name)]).toEqual(['pack', 'Martin', ['model:Mon switch', 'rack:Flight 12U']]);
 });
 
 test('perches : déplacer une seule perche d’une position (sa structure du MVR et ses projecteurs), en 3D et sur le plan', async ({ page }) => {

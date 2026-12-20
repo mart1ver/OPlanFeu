@@ -4,7 +4,10 @@ Définitions partagées par les utilisateurs d'OPlanFeu, à ajouter à un dossie
 
 - `models/` : modèles d'appareils réseau et DMX (switch, node, merger, splitter, gradateur…) — ports Ethernet, PoE, SFP, sorties et entrées DMX, univers, U, puissance, administrable ;
 - `racks/` : baies — hauteur en U, largeur et profondeur ;
-- `consoles/` : consoles — modèle, paramètres, extensions, univers, ports Ethernet et DMX, protocoles.
+- `consoles/` : consoles — modèle, paramètres, extensions, univers, ports Ethernet et DMX, protocoles ;
+- `packs/` : lots envoyés par « Tout partager… » — `{ "oplanfeu": 1, "cat": "pack", "author": "…", "items": [ définitions ] }`.
+
+Une définition déjà présente (même catégorie, même fabricant, même nom) est ignorée à la construction de l'index, avec un avertissement.
 
 Un fichier JSON par définition, par exemple `models/netgear-gs108.json` :
 
