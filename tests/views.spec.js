@@ -1541,7 +1541,7 @@ test('3D : Alt + clic sur une perche, hauteur (les projecteurs suivent) et place
   s0 = await at();
   await page.mouse.move(s0[0] + 20, s0[1]);
   await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
-  await page.locator('#rkMenu [data-bmz]').click();
+  await page.locator('#rkMenu [data-bmax=z]').click();
   const R = await page.evaluate(() => { const r = V3.renderer.domElement.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(r.bottom, innerHeight) - 60]; });
   await page.mouse.move(R[0], R[1]); await page.mouse.move(R[0], R[1] - 60, { steps: 4 }); await page.mouse.down(); await page.mouse.up();
   const z = await page.evaluate(() => state.d.fixtures[0].z);
@@ -1599,6 +1599,66 @@ test('perches : la hauteur déplace les projecteurs et le pont ou la perche du M
   await expect(page.locator('#rkMenu')).toContainText('P1');
   await page.locator('#rkMenu input[data-bmh]').fill('6'); await page.locator('#rkMenu input[data-bmh]').press('Enter');
   expect(await page.evaluate(() => [state.d.structures[0].z, state.d.fixtures[0].z])).toEqual([6.1, 6]);
+});
+
+test('perches : scinder une position (mur) en plusieurs perches, puis déplacer une perche en X, Y et Z', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page, d => {
+    // un mur : trois tubes à 2, 4 et 6 m ; six projecteurs par tube
+    d.fixtures.slice(0, 18).forEach((f, i) => { f.position = 'Mur'; f.x = -2.5 + (i % 6); f.y = 9; f.z = 2 + 2 * Math.floor(i / 6); f.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, f.x * 1000, f.y * 1000, f.z * 1000]; });
+    d.fixtures.slice(18).forEach(f => { f.position = 'Sol'; });
+    const tr = (z, i) => ({ uid: 'mur' + i, kind: 'Truss', name: 'Perche: Mur', layer: 'Murs', x: 0, y: 9.05, z: z + .05, m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9050, (z + .05) * 1000], geo: [] });
+    d.structures = [tr(2, 0), tr(4, 1), tr(6, 2)];
+    d.lieu = null;
+  });
+  await openCfg(page);
+  await page.evaluate(() => { state.d.lieu.lines.push({ id: 'l1', name: 'L1', board: '', dest: 'Mur' }); });
+  await page.click('#tabs button[data-v=rigging]');
+  await page.click('#view [data-splitpt="Mur"]');
+  const dlg = page.locator('#splitDlg');
+  await expect(dlg).toBeVisible();
+  await expect(dlg.locator('tbody tr')).toHaveCount(3);
+  await expect(dlg.locator('[data-spok]')).toHaveText('Scinder en 3');
+  // par proximité : à 1,5 m, trois perches (tubes à 2 m l'un de l'autre) ; à 2,5 m, le mur reste d'un seul tenant
+  await dlg.locator('input[value=near]').check();
+  await expect(dlg.locator('tbody tr')).toHaveCount(3);
+  await dlg.locator('input[data-spd]').fill('2.5'); await dlg.locator('input[data-spd]').press('Tab');
+  await expect(dlg.locator('tbody tr')).toHaveCount(1);
+  await dlg.locator('input[value=z]').check();
+  await dlg.locator('input[data-spn="0"]').fill('Mur haut');
+  await dlg.locator('[data-spok]').click();
+  await expect(dlg).toHaveCount(0);
+  const r = await page.evaluate(() => {
+    const d = state.d, by = {}; d.fixtures.filter(f => f.position.startsWith('Mur')).forEach(f => { by[f.position] = by[f.position] || new Set(); by[f.position].add(f.z); });
+    return { pos: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, [...v]])), st: d.structures.map(o => o.bar), pts: d.lieu.points.map(p => p.name).filter(n => n.startsWith('Mur')).sort(), line: d.lieu.lines.find(l => l.id === 'l1').dest };
+  });
+  expect(r.pos).toEqual({ 'Mur haut': [6], 'Mur 2': [4], 'Mur 3': [2] });
+  expect(r.st).toEqual(['Mur 3', 'Mur 2', 'Mur haut']);
+  expect(r.pts).toEqual(['Mur 2', 'Mur 3', 'Mur haut']);
+  expect(r.line).toBe('Mur haut');
+  // déplacer « Mur 2 » en X, Y, Z : projecteurs et sa perche du MVR, pas les autres
+  await page.evaluate(() => { barSetPos('Mur 2', { x: 1, y: 7, z: 4.5 }); });
+  const m = await page.evaluate(() => { const d = state.d, f = d.fixtures.filter(q => q.position === 'Mur 2'); return { c: barXY('Mur 2'), z: barZ('Mur 2'), s: d.structures.map(o => [o.x, o.y, o.z, o.m[9], o.m[10], o.m[11]]) }; });
+  expect(m.c).toEqual([1, 7]); expect(m.z).toBe(4.5);
+  expect(m.s).toEqual([[0, 9.05, 2.05, 0, 9050, 2050], [1, 7.05, 4.55, 1000, 7050, 4550], [0, 9.05, 6.05, 0, 9050, 6050]]);
+  // plan : Alt + clic sur un projecteur de « Mur haut » (au-dessus de « Mur 3 » vu de dessus) → son menu ; X tapé
+  await page.click('#tabs button[data-v=plan]');
+  await page.waitForTimeout(600);
+  const uid3 = await page.evaluate(() => state.d.fixtures.find(f => f.position === 'Mur haut').uid);
+  const fx = page.locator(`#planPages .pfx[data-k="f:${uid3}"]`); await fx.scrollIntoViewIfNeeded();
+  const b = await fx.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await expect(page.locator('#rkMenu')).toContainText('Mur haut');
+  await page.locator('#rkMenu input[data-bmp=x]').fill('-2'); await page.locator('#rkMenu input[data-bmp=x]').press('Enter');
+  expect(await page.evaluate(() => [barXY('Mur haut')[0], state.d.structures[2].x])).toEqual([-2, -2]);
+  // plan : déplacer sur Y au pointeur, clic pour poser
+  await page.locator('#rkMenu [data-bmax=y]').click();
+  const y0 = await page.evaluate(() => barXY('Mur haut')[1]);
+  await page.mouse.move(700, 500); await page.mouse.move(700, 440, { steps: 4 }); await page.mouse.down(); await page.mouse.up();
+  const y1 = await page.evaluate(() => [barXY('Mur haut')[1], state.d.structures[2].y]);
+  expect(y1[0]).not.toBe(y0);
+  expect(Math.abs(y1[1] - (y1[0] + .05))).toBeLessThan(.011);
 });
 
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
