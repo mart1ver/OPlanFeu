@@ -1709,6 +1709,52 @@ test('bibliothèque de la communauté : ajouter des définitions partagées, par
   await expect(page.locator('#libDlg [data-lsf=author]')).toHaveValue('Martin');
 });
 
+test('perches : déplacer une seule perche d’une position (sa structure du MVR et ses projecteurs), en 3D et sur le plan', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await loadSynthetic(page, d => {
+    // « Mur » : trois tubes (structures « Perche: Mur ») à 2, 4 et 6 m, six projecteurs chacun
+    d.fixtures.slice(0, 18).forEach((f, i) => { f.position = 'Mur'; f.x = -2.5 + (i % 6); f.y = 9; f.z = 2 + 2 * Math.floor(i / 6); f.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, f.x * 1000, f.y * 1000, f.z * 1000]; });
+    d.fixtures.slice(18).forEach(f => { f.position = 'Sol'; f.y = 2; f.z = .5; });
+    const tr = (z, i) => ({ uid: 'mur' + i, kind: 'Truss', name: 'Perche: Mur', layer: 'Murs', x: 0, y: 9.05, z: z + .05, m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9050, (z + .05) * 1000], geo: [] });
+    d.structures = [tr(2, 0), tr(4, 1), tr(6, 2)];
+    d.lieu = null;
+  });
+  await openCfg(page);
+  expect(await page.evaluate(() => barPipes('Mur').map(p => [p.sts.map(o => o.uid).join(), p.fx.length]))).toEqual([['mur2', 6], ['mur1', 6], ['mur0', 6]]);
+  // 3D : Alt + clic sur un projecteur du tube du haut → le menu de cette perche seulement
+  await page.click('#tabs button[data-v=v3d]');
+  await page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene);
+  const s0 = await page.evaluate(() => { const f = state.d.fixtures.find(q => q.position === 'Mur' && q.z === 6); let m = null; V3.scene.traverse(o => { if (o.isMesh && o.userData.f === f) m = m || o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
+  await page.mouse.move(s0[0], s0[1]);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  const menu = page.locator('#rkMenu');
+  await expect(menu).toContainText('Perche 1 / 3 — Mur');
+  await expect(menu.locator('input[data-ppp=z]')).toHaveValue('6');
+  await menu.locator('input[data-ppp=z]').fill('6.5'); await menu.locator('input[data-ppp=z]').press('Enter');
+  const z = await page.evaluate(() => ({ f: [...new Set(state.d.fixtures.filter(q => q.position === 'Mur').map(q => q.z))].sort(), s: state.d.structures.map(o => o.z) }));
+  expect(z.f).toEqual([2, 4, 6.5]);
+  expect(z.s).toEqual([2.05, 4.05, 6.55]);
+  // « Toute la position » : le menu de la position entière
+  await page.locator('#rkMenu [data-ppbar]').click();
+  await expect(page.locator('#rkMenu')).not.toContainText('Perche 1 / 3');
+  await expect(page.locator('#rkMenu [data-bmsplit]')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  // plan (vu de face) : Alt + clic sur la structure du tube du bas → déplacer en X
+  await page.click('#tabs button[data-v=plan]');
+  await page.click('[data-pvbase=front]');
+  await page.waitForTimeout(600);
+  const st = page.locator('#planPages .pst[data-k="s:mur0"]'); await st.scrollIntoViewIfNeeded();
+  const b = await st.boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await expect(page.locator('#rkMenu')).toContainText('Perche 3 / 3 — Mur');
+  await page.locator('#rkMenu input[data-ppp=x]').fill('1.5'); await page.locator('#rkMenu input[data-ppp=x]').press('Enter');
+  const x = await page.evaluate(() => ({ low: state.d.fixtures.filter(q => q.position === 'Mur' && q.z === 2).map(q => q.x), mid: state.d.fixtures.filter(q => q.position === 'Mur' && q.z === 4).map(q => q.x), s: state.d.structures.map(o => o.x) }));
+  expect(x.low).toEqual([-1, 0, 1, 2, 3, 4]);
+  expect(x.mid).toEqual([-2.5, -1.5, -.5, .5, 1.5, 2.5]);
+  expect(x.s).toEqual([1.5, 0, 0]);
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);

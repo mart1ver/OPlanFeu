@@ -893,7 +893,7 @@ const I18N = {
     hs_shows: 'Shows et console', hs_shows_i: 'La vue Shows est l’accueil : les dossiers gardés dans ce navigateur, l’ouverture d’un fichier, et la préparation d’un show de base pour la console (grandMA2) à partir du dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'Le tableau du patch : une ligne par projecteur (Fix ID, type, mode, adresse, position, calque, ligne électrique, gélatine…). Cocher des lignes ouvre la barre de modification groupée (valeur, numérotation, lignes à la suite, suppression). L’onglet Feuille de patch met le patch en pages A4/A3 à imprimer, avec ses vues (par position, calque, univers…).',
     hs_plan: 'Plan', hs_plan_i: 'Le plan feu coté à l’échelle, vu de dessus, de dessous, de face ou de côté. Les réglages (vue, échelle, format A3/A4, orientation, symboles, étiquettes) sont dans les boîtes au-dessus du plan ; « Enregistrer comme vue » garde un réglage pour le dossier complet. Les étiquettes et les noms de perches se déplacent à la souris.',
-    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier. Alt + clic sur une perche, son étiquette, son pont ou un de ses projecteurs (aussi sur le plan) : sa position X, Y et sa hauteur (projecteurs et pont suivent), déplacement sur un axe, place de son étiquette, scinder la position en plusieurs perches.', bmH: 'Hauteur (m)', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — hauteur (m)', bmAxis: 'Déplacer sur un axe', bmSplit: 'Scinder en plusieurs perches…', spTitle: n => `Scinder « ${n} »`, spHint: 'Les projecteurs de cette position sont répartis en perches. Le pont ou la perche du MVR qui les porte suit la perche la plus proche ; le point d’accroche d’origine (et les lignes qui y arrivent) prend le premier nom.', spByZ: 'par hauteur', spByNear: 'par proximité', spGapZ: 'écart de hauteur au-delà de', spGapNear: 'projecteurs à moins de', spName: 'Nouvelle position', spCancel: 'Annuler', spOk: n => `Scinder en ${n}`, spBad: 'Noms vides, en double ou déjà pris.', rgSplit: 'Scinder cette position en plusieurs perches', bmMove: 'Monter / descendre', bmLbl: 'Étiquette', bl_l: 'à gauche', bl_r: 'à droite', bl_t: 'au-dessus', bl_b: 'au-dessous', bl_off: 'masquée', bmHint: 'Les projecteurs de la perche suivent.', bmTip: (n, h) => `${n} · ${h} m`,
+    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier. Alt + clic sur une perche, son étiquette, son pont ou un de ses projecteurs (aussi sur le plan) : sa position X, Y et sa hauteur (projecteurs et pont suivent), déplacement sur un axe, place de son étiquette, scinder la position en plusieurs perches.', bmH: 'Hauteur (m)', ppTitle: (i, n, p) => `Perche ${i} / ${n} — ${p}`, ppFx: n => `${n} proj. :`, ppWhole: p => `Toute la position « ${p} »…`, ppHint: 'Seule cette perche bouge, avec ses projecteurs.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — hauteur (m)', bmAxis: 'Déplacer sur un axe', bmSplit: 'Scinder en plusieurs perches…', spTitle: n => `Scinder « ${n} »`, spHint: 'Les projecteurs de cette position sont répartis en perches. Le pont ou la perche du MVR qui les porte suit la perche la plus proche ; le point d’accroche d’origine (et les lignes qui y arrivent) prend le premier nom.', spByZ: 'par hauteur', spByNear: 'par proximité', spGapZ: 'écart de hauteur au-delà de', spGapNear: 'projecteurs à moins de', spName: 'Nouvelle position', spCancel: 'Annuler', spOk: n => `Scinder en ${n}`, spBad: 'Noms vides, en double ou déjà pris.', rgSplit: 'Scinder cette position en plusieurs perches', bmMove: 'Monter / descendre', bmLbl: 'Étiquette', bl_l: 'à gauche', bl_r: 'à droite', bl_t: 'au-dessus', bl_b: 'au-dessous', bl_off: 'masquée', bmHint: 'Les projecteurs de la perche suivent.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Synoptiques', hs_syno_i: 'Deux schémas tirés du dossier : électrique (tableaux, gradateurs, lignes et arrivées) et réseau et DMX (consoles, switches, nodes, splitters et lignes DMX). On les modifie directement : clic pour éditer, glisser pour déplacer, « Nouvelle ligne » ou « Relier » pour tracer. Format A3/A4 et orientation dans la boîte Mise en page. Au-delà de 12 lignes sur un même départ, les lignes qui vont au même endroit sont groupées en un câble.',
     hs_rigging: 'Accroches et charges', hs_rigging_i: 'Les points d’accroche (perches, ponts, sol…) avec leur hauteur, longueur et CMU, la charge calculée et l’alerte en cas de dépassement ; les étiquettes de tête de perche, avec la règle graduée qui donne la place de chaque projecteur depuis l’axe.',
     hs_elec: 'Électricité', hs_elec_i: 'Tableaux, gradateurs et lignes électriques : phase, calibre, type (graduée ou directe), point d’arrivée. La charge de chaque ligne et de chaque phase se calcule d’après les projecteurs branchés (puissance du type).',
@@ -1059,7 +1059,7 @@ const I18N = {
     hs_shows: 'Shows and console', hs_shows_i: 'The Shows view is the home page: dossiers kept in this browser, opening a file, and preparing a base show for the console (grandMA2) from the dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'The patch table: one row per fixture (Fix ID, type, mode, address, position, layer, power line, gel…). Ticking rows opens the bulk edit bar (value, numbering, consecutive lines, delete). The Patch sheet tab lays the patch out on printable A4/A3 pages, with its views (by position, layer, universe…).',
     hs_plan: 'Plot', hs_plan_i: 'The scaled lighting plot, seen from above, below, the front or a side. Settings (view, scale, A3/A4 size, orientation, symbols, labels) are in the boxes above the plot; “Save as view” keeps a setting for the complete dossier. Labels and bar names can be dragged.',
-    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier. Alt + click a bar, its label, its truss or one of its fixtures (on the plot too): its X, Y position and height (fixtures and truss follow), moving along an axis, where its label goes, splitting the position into several bars.', bmH: 'Height (m)', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — height (m)', bmAxis: 'Move along an axis', bmSplit: 'Split into several bars…', spTitle: n => `Split “${n}”`, spHint: 'The fixtures of this position are shared out into bars. The MVR truss or pipe carrying them follows the nearest bar; the original rigging point (and the lines landing there) takes the first name.', spByZ: 'by height', spByNear: 'by proximity', spGapZ: 'height gap above', spGapNear: 'fixtures closer than', spName: 'New position', spCancel: 'Cancel', spOk: n => `Split into ${n}`, spBad: 'Names empty, duplicated or already taken.', rgSplit: 'Split this position into several bars', bmMove: 'Raise / lower', bmLbl: 'Label', bl_l: 'left', bl_r: 'right', bl_t: 'above', bl_b: 'below', bl_off: 'hidden', bmHint: 'The bar fixtures follow.', bmTip: (n, h) => `${n} · ${h} m`,
+    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier. Alt + click a bar, its label, its truss or one of its fixtures (on the plot too): its X, Y position and height (fixtures and truss follow), moving along an axis, where its label goes, splitting the position into several bars.', bmH: 'Height (m)', ppTitle: (i, n, p) => `Bar ${i} / ${n} — ${p}`, ppFx: n => `${n} fixt.:`, ppWhole: p => `The whole position “${p}”…`, ppHint: 'Only this bar moves, with its fixtures.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — height (m)', bmAxis: 'Move along an axis', bmSplit: 'Split into several bars…', spTitle: n => `Split “${n}”`, spHint: 'The fixtures of this position are shared out into bars. The MVR truss or pipe carrying them follows the nearest bar; the original rigging point (and the lines landing there) takes the first name.', spByZ: 'by height', spByNear: 'by proximity', spGapZ: 'height gap above', spGapNear: 'fixtures closer than', spName: 'New position', spCancel: 'Cancel', spOk: n => `Split into ${n}`, spBad: 'Names empty, duplicated or already taken.', rgSplit: 'Split this position into several bars', bmMove: 'Raise / lower', bmLbl: 'Label', bl_l: 'left', bl_r: 'right', bl_t: 'above', bl_b: 'below', bl_off: 'hidden', bmHint: 'The bar fixtures follow.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Diagrams', hs_syno_i: 'Two diagrams built from the dossier: power (boards, dimmers, lines and arrivals) and network and DMX (consoles, switches, nodes, splitters and DMX lines). Edit them directly: click to edit, drag to move, “New line” or “Connect” to draw. A3/A4 size and orientation in the Page box. Beyond 12 lines on one source, lines going to the same place are grouped into one cable.',
     hs_rigging: 'Rigging and loads', hs_rigging_i: 'Rigging points (bars, trusses, floor…) with height, length and WLL, the computed load and an alert when exceeded; bar head labels, with the ruler giving each fixture’s place from the centre line.',
     hs_elec: 'Power', hs_elec_i: 'Boards, dimmers and power lines: phase, rating, type (dimmed or direct), arrival point. The load of each line and phase is computed from the fixtures plugged in (type power).',
@@ -5438,6 +5438,7 @@ function barShiftBy(name, dx, dy, dz, sts) {
     o.x = r3(o.x + dx); o.y = r3(o.y + dy); o.z = r3(o.z + dz);
     if (Array.isArray(o.m) && o.m.length === 12) [dx, dy, dz].forEach((v, i) => { o.m[9 + i] = Math.round((o.m[9 + i] + v * 1000) * 10) / 10; });
   };
+  if (name === null) { sts.forEach(mv); return; }   // liste donnée : structures et projecteurs d'une seule perche
   (sts || barStructs(name)).forEach(mv); barFx(name).forEach(mv);
 }
 const barXY = name => { const g = barFx(name).filter(f => Number.isFinite(f.x) && Number.isFinite(f.y)); return g.length ? [g.reduce((a, f) => a + f.x, 0) / g.length, g.reduce((a, f) => a + f.y, 0) / g.length].map(v => Math.round(v * 100) / 100) : null; };
@@ -5630,6 +5631,52 @@ ${list.length ? `<table class="grid" style="width:100%"><tbody>${list.map(e => {
     });
   }, () => { dlg.querySelector('[data-lbody]').innerHTML = `<p class="missing">${esc(t('libFail'))}</p>`; });
 }
+// perches d'une position : chaque structure du MVR qui la porte (un pont fait de plusieurs éléments groupés compte pour un),
+// avec les projecteurs qui y sont accrochés (structure la plus proche) ; sans structure, les projecteurs regroupés par hauteur
+function barPipes(name) {
+  const fx = barFx(name).filter(f => [f.x, f.y, f.z].every(Number.isFinite)), sts = barStructs(name);
+  if (!sts.length) return barClusters(name, 'z', .5).map((g, i) => ({ key: 'z' + i, sts: [], fx: g }));
+  const units = new Map(); sts.forEach(o => { const k = o.grp || o.uid || o.name; if (!units.has(k)) units.set(k, []); units.get(k).push(o); });
+  const P = [...units].map(([key, list]) => ({ key, sts: list, fx: [], pts: list.flatMap(stPts) }));
+  for (const f of fx) { let best = null, bd = Infinity; for (const p of P) for (const q of p.pts) { const d = Math.hypot(f.x - q[0], f.y - q[1], f.z - q[2]); if (d < bd) { bd = d; best = p; } } if (best) best.fx.push(f); }
+  const zc = p => p.pts.reduce((a, q) => a + q[2], 0) / p.pts.length, xc = p => p.pts.reduce((a, q) => a + q[0] + q[1], 0) / p.pts.length;
+  return P.sort((a, b) => zc(b) - zc(a) || xc(a) - xc(b));
+}
+// centre d'une perche : celui de sa structure (ses points), sinon de ses projecteurs ; Z = hauteur de ses projecteurs s'il y en a
+function pipeC(p) {
+  const pts = p.sts.length ? p.sts.flatMap(stPts) : p.fx.map(f => [f.x, f.y, f.z]); if (!pts.length) return null;
+  const m = i => pts.reduce((a, q) => a + q[i], 0) / pts.length, r2 = v => Math.round(v * 100) / 100;
+  return [r2(m(0)), r2(m(1)), r2(p.fx.length ? p.fx.reduce((a, f) => a + f.z, 0) / p.fx.length : m(2))];
+}
+function pipeShift(p, dx, dy, dz) { barShiftBy(null, dx, dy, dz, [...p.sts, ...p.fx]); }
+function pipeSetPos(p, P) { const c = pipeC(p); if (!c) return; pipeShift(p, ...['x', 'y', 'z'].map((k, i) => Number.isFinite(P[k]) ? P[k] - c[i] : 0)); touch(); }
+// la perche d'un projecteur ou d'une structure (quand sa position en a plusieurs)
+function pipeOf(name, what) { const L = barPipes(name); if (L.length < 2) return null; const i = L.findIndex(p => p.fx.includes(what) || p.sts.includes(what)); return i < 0 ? null : { list: L, i, p: L[i] }; }
+// menu d'une perche d'une position (Alt + clic sur sa structure ou un de ses projecteurs)
+function pipeMenu(name, Q, cx, cy, onAxis, onBar) {
+  closeRackMenu();
+  const m = document.createElement('div'); m.id = 'rkMenu'; m.className = 'rkmenu noprint'; m.setAttribute('role', 'menu');
+  const c = pipeC(Q.p) || ['', '', ''], ids = Q.p.fx.map(f => f.fid || '?');
+  m.innerHTML = `<div class="rkmh"><b>${esc(t('ppTitle', Q.i + 1, Q.list.length, name))}</b><br><small>${esc(Q.p.sts[0] ? Q.p.sts[0].name : '')}${Q.p.sts.length > 1 ? ' ×' + Q.p.sts.length : ''}${ids.length ? (Q.p.sts.length ? ' · ' : '') + t('ppFx', ids.length) + ' ' + ids.slice(0, 8).join(', ') + (ids.length > 8 ? '…' : '') : ''}</small></div>
+<div class="rkmrow"><label>${esc(t('bmX'))}<input data-ppp="x" inputmode="decimal" value="${esc(c[0])}"></label><label>${esc(t('bmY'))}<input data-ppp="y" inputmode="decimal" value="${esc(c[1])}"></label><label>${esc(t('bmH'))}<input data-ppp="z" inputmode="decimal" value="${esc(c[2])}"></label></div>
+${onAxis ? `<div class="bmsec">${esc(t('bmAxis'))}</div>${['x', 'y', 'z'].map(a => `<button type="button" data-ppax="${a}" class="ax-${a}"><span>${{ x: '↔', y: '⤢', z: '↕' }[a]}</span>${esc(t('rkmMove', a.toUpperCase()))}</button>`).join('')}` : ''}
+<button type="button" data-ppbar><span>⋯</span>${esc(t('ppWhole', name))}</button>
+<div class="bmsec" style="padding-bottom:4px">${esc(t('ppHint'))}</div>`;
+  (document.querySelector('dialog[open]') || document.body).appendChild(m);
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, cx + 6)) + 'px'; m.style.top = Math.max(6, Math.min(window.innerHeight - h - 6, cy + 6)) + 'px';
+  m.addEventListener('change', e => {
+    const k = e.target.dataset.ppp; if (!k) return; const v = parseFloat(String(e.target.value).replace(',', '.'));
+    if (Number.isFinite(v)) { pipeSetPos(Q.p, { [k]: v }); rackRefresh(); }
+    pipeMenu(name, Q, cx, cy, onAxis, onBar); const back = document.querySelector(`#rkMenu [data-ppp="${k}"]`); if (back) { back.focus(); back.select(); }
+  });
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.ppax) { closeRackMenu(); onAxis(b.dataset.ppax); return; }
+    if (b.hasAttribute('data-ppbar')) onBar();
+  });
+  const first = m.querySelector('[data-ppp=z]'); if (first) { first.focus(); first.select(); }
+}
 // menu d'une perche (Alt + clic, 3D ou plan) : position X, Y, hauteur Z, déplacer sur un axe, étiquette (3D), scinder
 function barMenu(name, cx, cy, onAxis) {
   closeRackMenu();
@@ -5685,8 +5732,8 @@ document.addEventListener('pointerdown', e => { const m = $('#rkMenu'); if (m &&
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#rkMenu')) { closeRackMenu(); e.stopPropagation(); } }, true);
 // déplacement sur un axe, sur le plan : la baie suit le pointeur le long de l'axe ; clic pour poser, Échap pour annuler
 let PLANAX = null;
-function planAxisMove(r, axis, sx, sy, bar) {
-  PLANAX = { r, axis, sx: null, sy: null, o: { x: +r.x || 0, y: +r.y || 0, z: +r.z || 0 }, raf: 0, bar, done: 0 };
+function planAxisMove(r, axis, sx, sy, bar, pipe) {
+  PLANAX = { r, axis, sx: null, sy: null, o: { x: +r.x || 0, y: +r.y || 0, z: +r.z || 0 }, raf: 0, bar, pipe, done: 0 };
   document.body.classList.add('axmove');
 }
 window.addEventListener('pointermove', e => {
@@ -5701,30 +5748,34 @@ window.addEventListener('pointermove', e => {
   // axe que la vue ne montre pas (Z vu de dessus…) : le mouvement vertical du pointeur
   const dv = VW.ax[2] === i ? q1 : dW[i], r2 = v => Math.round(v * 100) / 100;
   A.r[A.axis] = r2(Math.max(A.axis === 'z' ? 0 : -1e9, A.o[A.axis] + dv));
-  if (A.bar) { const dd = A.r[A.axis] - A.o[A.axis] - A.done; if (dd) { const v = [0, 0, 0]; v[i] = dd; barShiftBy(A.bar, ...v); A.done += dd; } }   // perche : projecteurs et pont suivent
+  if (A.bar) { const dd = A.r[A.axis] - A.o[A.axis] - A.done; if (dd) { const v = [0, 0, 0]; v[i] = dd; if (A.pipe) pipeShift(A.pipe, ...v); else barShiftBy(A.bar, ...v); A.done += dd; } }   // perche : projecteurs et pont suivent
   if (!A.raf) A.raf = requestAnimationFrame(() => { A.raf = 0; replan(); });
 });
 window.addEventListener('pointerdown', e => {
   if (!PLANAX) return;
   e.preventDefault(); e.stopPropagation(); const A = PLANAX; PLANAX = null; document.body.classList.remove('axmove');
-  if (A.bar && A.axis === 'z') barPoint(A.bar).height = barZ(A.bar);
+  if (A.bar && A.axis === 'z' && !A.pipe) barPoint(A.bar).height = barZ(A.bar);
   touch(); replan();
 }, true);
 window.addEventListener('keydown', e => {
   if (e.key === 'Escape' && V3.axisCancel) V3.axisCancel();
   if (e.key !== 'Escape' || !PLANAX) return;
-  if (PLANAX.bar && PLANAX.done) { const v = [0, 0, 0]; v[{ x: 0, y: 1, z: 2 }[PLANAX.axis]] = -PLANAX.done; barShiftBy(PLANAX.bar, ...v); }
+  if (PLANAX.bar && PLANAX.done) { const v = [0, 0, 0]; v[{ x: 0, y: 1, z: 2 }[PLANAX.axis]] = -PLANAX.done; if (PLANAX.pipe) pipeShift(PLANAX.pipe, ...v); else barShiftBy(PLANAX.bar, ...v); }
   Object.assign(PLANAX.r, PLANAX.o); PLANAX = null; document.body.classList.remove('axmove'); replan(); e.stopPropagation();
 }, true);
 // projecteur sur le plan : Alt + clic pour le menu de sa perche (position X Y Z, déplacer sur un axe, scinder)
 document.getElementById('view').addEventListener('pointerdown', e => {
   if (!e.altKey || e.button !== 0 || !state.d || state.planZoneDraw || PLANAX || !(e.target.closest && e.target.closest('#planPages'))) return;
-  // le projecteur sous le pointeur, même sous un trait de rappel d'étiquette
-  const g = (e.target.closest('#planPages .pfx')) || document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest && x.closest('#planPages .pfx')).find(Boolean); if (!g) return;
-  const f = state.d.fixtures.find(q => 'f:' + q.uid === g.dataset.k); if (!f || !f.position || barZ(f.position) === null) return;
+  // le projecteur (ou la structure d'une perche) sous le pointeur, même sous un trait de rappel d'étiquette
+  const under = document.elementsFromPoint(e.clientX, e.clientY), pick = sel => (e.target.closest(sel)) || under.map(x => x.closest && x.closest(sel)).find(Boolean);
+  const g = pick('#planPages .pfx'), gs = !g && pick('#planPages .pst');
+  let what = null, nm = null;
+  if (g) { what = state.d.fixtures.find(q => 'f:' + q.uid === g.dataset.k); nm = what && what.position; }
+  else if (gs) { what = (state.d.structures || []).find(o => 's:' + (o.uid || o.name) === gs.dataset.k); nm = what && barStructMap().get(what); }
+  if (!what || !nm || barZ(nm) === null) return;
   e.preventDefault(); e.stopPropagation();
-  const nm = f.position, c = barXY(nm), virt = { x: c[0], y: c[1], z: barZ(nm) };
-  barMenu(nm, e.clientX, e.clientY, ax => planAxisMove(virt, ax, 0, 0, nm));
+  const cx = e.clientX, cy = e.clientY, whole = () => { const c = barXY(nm), virt = { x: c[0], y: c[1], z: barZ(nm) }; barMenu(nm, cx, cy, ax => planAxisMove(virt, ax, 0, 0, nm)); };
+  ensurePlanGeo().then(() => { const Q = pipeOf(nm, what); if (!Q) { whole(); return; } const c = pipeC(Q.p), virt = { x: c[0], y: c[1], z: c[2] }; pipeMenu(nm, Q, cx, cy, ax => planAxisMove(virt, ax, 0, 0, nm, Q.p), whole); });
 }, true);
 // baie sur le plan : Alt + clic pour son menu (déplacer sur un axe, position, verrou) ; clic droit pour la tourner de 90° (Maj : -90°)
 document.getElementById('view').addEventListener('pointerdown', e => {
@@ -6512,15 +6563,16 @@ function buildV3Scene(fx) {
   // perche : déplacer sur un axe (menu Alt + clic) ; tube, étiquette, projecteurs et pont suivent le pointeur, clic pour poser
   let BAX = null;
   const barParts = name => { const sm = barStructMap(); return V3.items.filter(it => (it.f && it.f.position === name) || it.bar === name || (it.st && sm.get(it.st) === name)); };
-  V3.barMove = (name, ax = 'z') => {
-    const parts = barParts(name), c = barXY(name), z0 = barZ(name); if (!parts.length || !c) return;
+  V3.barMove = (name, ax = 'z', pipe) => {
+    const parts = pipe ? V3.items.filter(it => (it.f && pipe.fx.includes(it.f)) || (it.st && pipe.sts.includes(it.st))) : barParts(name);
+    const pc = pipe && pipeC(pipe), c = pipe ? pc && [pc[0], pc[1]] : barXY(name), z0 = pipe ? pc && pc[2] : barZ(name); if (!parts.length || !c) return;
     const i = { x: 0, y: 1, z: 2 }[ax], P = it => it.o.matrixAutoUpdate ? it.o.position.toArray() : [12, 13, 14].map(k => it.o.matrix.elements[k]);
     // déplacement à l'écran d'un mètre sur l'axe (le monde est tourné : on passe par world)
     world.updateMatrixWorld(true);
     const r = el.getBoundingClientRect(), scr = v => { const q = v.clone().applyMatrix4(world.matrixWorld).project(cam); return [(q.x + 1) / 2 * r.width, (1 - q.y) / 2 * r.height]; };
     const p0 = new T.Vector3(c[0], c[1], z0), p1 = p0.clone(); p1.setComponent(i, p1.getComponent(i) + 1);
     const a = scr(p0), b = scr(p1), u = [b[0] - a[0], b[1] - a[1]];
-    BAX = { name, ax, i, u, sx: null, sy: null, d: 0, v0: [c[0], c[1], z0][i], o: parts.map(it => [it, P(it), it.label ? it.label.position.toArray() : null]) };
+    BAX = { name, pipe, ax, i, u, sx: null, sy: null, d: 0, v0: [c[0], c[1], z0][i], o: parts.map(it => [it, P(it), it.label ? it.label.position.toArray() : null]) };
     el.style.cursor = ax === 'z' ? 'ns-resize' : 'move';
   };
   const barShift = dd => { BAX.d = dd; const i = BAX.i;
@@ -6528,18 +6580,24 @@ function buildV3Scene(fx) {
       if (it.o.matrixAutoUpdate) it.o.position.setComponent(i, p[i] + dd); else { it.o.matrix.elements[12 + i] = p[i] + dd; it.o.matrixWorldNeedsUpdate = true; }
       if (it.label && lp) it.label.position.setComponent(i, lp[i] + dd);
     } };
-  const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; barSetPos(B.name, { [B.ax]: Math.round((B.v0 + B.d) * 100) / 100 }); rackRefresh(); };
+  const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; const v = Math.round((B.v0 + B.d) * 100) / 100; if (B.pipe) pipeSetPos(B.pipe, { [B.ax]: v }); else barSetPos(B.name, { [B.ax]: v }); rackRefresh(); };
   const barHit = e => { const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam);
     const sm = barStructMap(), b = ray.intersectObjects(barPick, false)[0], f = ray.intersectObjects(pick, false).find(h => isShown(h.object) && ((h.object.userData.f && h.object.userData.f.position) || (h.object.userData.st && sm.get(h.object.userData.st))));
     const fn = f && (f.object.userData.f ? f.object.userData.f.position : sm.get(f.object.userData.st));
-    return b && (!f || b.distance <= f.distance + .05) ? b.object.userData.bar : fn || null; };
+    if (b && (!f || b.distance <= f.distance + .05)) return { name: b.object.userData.bar };
+    return fn ? { name: fn, what: f.object.userData.f || f.object.userData.st } : null; };
   el.addEventListener('pointerdown', e => {
     if (AX) { e.preventDefault(); axEnd(e.button === 0); return; }
     if (BAX) { e.preventDefault(); barEnd(e.button === 0); return; }
     const h = e.button === 0 && !e.shiftKey && rackHit(e);
     if (h && e.altKey) { const r0 = h.object.userData.rack; rackMenu(r0, e.clientX, e.clientY, (ax, x, y) => V3.axisMove(r0, ax, x, y)); return; }
     const bn = e.button === 0 && e.altKey && !e.shiftKey && barHit(e);
-    if (bn) { e.preventDefault(); barMenu(bn, e.clientX, e.clientY, ax => V3.barMove(bn, ax)); return; }
+    if (bn) {
+      e.preventDefault(); const nm = bn.name, cx = e.clientX, cy = e.clientY, whole = () => barMenu(nm, cx, cy, ax => V3.barMove(nm, ax));
+      // la structure ou le projecteur visé : sa perche seulement, quand la position en a plusieurs
+      const open = () => { const Q = bn.what && pipeOf(nm, bn.what); if (Q) pipeMenu(nm, Q, cx, cy, ax => V3.barMove(nm, ax, Q.p), whole); else whole(); };
+      if (bn.what) ensurePlanGeo().then(open); else whole(); return;
+    }
     drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointerup', e => {
