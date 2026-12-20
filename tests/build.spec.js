@@ -1,0 +1,133 @@
+// Construire un show à partir de zéro : structures et objets générés, accroche, focus, import d'un autre show, export MVR
+const { test, expect, loadSynthetic, openCfg } = require('./helpers');
+const fs = require('fs');
+
+// position à l'écran d'un objet de la scène 3D (premier objet qui répond au test)
+const scr = (page, fn) => page.evaluate(src => { const f = new Function('o', 'return ' + src); let m = null; V3.scene.traverse(o => { if (!m && f(o)) m = o; }); if (!m) return null;
+  const T = window.THREE, b = new T.Box3().setFromObject(m), p = new T.Vector3(); b.getCenter(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; }, fn);
+const altClick = async (page, p) => { await page.mouse.move(p[0], p[1]); await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt'); };
+const v3ready = page => page.waitForFunction(() => typeof V3 !== 'undefined' && V3.running && V3.scene && state.tab === 'v3d');
+
+test('nouveau show : ajouter un pont, l’allonger, y accrocher des projecteurs, poser un objet en cliquant', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.click('#tabs button[data-v=shows]').catch(() => {});
+  await page.click('[data-sh=new]');
+  await page.locator('#bdDlg [data-ns=titre]').fill('Concert');
+  await page.click('#bdDlg [data-nsok]');
+  await page.waitForFunction(() => state.d && state.d.meta.titre === 'Concert' && state.tab === 'v3d');
+  await v3ready(page);
+  // un pont carré de 6 m à 6 m de haut, en Y = 2
+  await page.click('[data-bdadd]');
+  await page.locator('#bdDlg [data-ad=l]').fill('6');
+  await page.locator('#bdDlg [data-ad=y]').fill('2');
+  await page.click('#bdDlg [data-adok]');
+  await expect.poll(() => page.evaluate(() => state.d.structures.map(o => [o.kind, o.name, o.geo[0].f, o.z]))).toEqual([['Truss', 'Pont carré 30 1', 'gen:box30:6000:290:290', 6]]);
+  await v3ready(page); await page.waitForTimeout(400);
+  // Alt + clic sur le pont : son menu ; longueur 8 m, rotation 90°
+  await altClick(page, await scr(page, "o.isMesh && o.userData.st && o.userData.st.kind === 'Truss'"));
+  const menu = page.locator('#rkMenu');
+  await expect(menu.locator('[data-obn]')).toHaveValue('Pont carré 30 1');
+  await menu.locator('[data-obg=l]').fill('8'); await menu.locator('[data-obg=l]').press('Enter');
+  await expect.poll(() => page.evaluate(() => state.d.structures[0].geo[0].f)).toBe('gen:box30:8000:290:290');
+  await page.locator('#rkMenu [data-obrz]').fill('90'); await page.locator('#rkMenu [data-obrz]').press('Enter');
+  expect(await page.evaluate(() => state.d.structures[0].m.slice(0, 2).map(v => Math.round(v)))).toEqual([0, 1]);
+  await page.locator('#rkMenu [data-obrz]').fill('0'); await page.locator('#rkMenu [data-obrz]').press('Enter');
+  // accrocher 4 PAR génériques
+  await page.locator('#rkMenu [data-obhang]').click();
+  const hd = page.locator('#bdDlg');
+  await hd.locator('[data-hg=type]').selectOption('fam:par');
+  await hd.locator('[data-hg=n]').fill('4');
+  await hd.locator('[data-hg=position]').fill('Pont face');
+  await hd.locator('[data-hgok]').click();
+  await expect(hd).toHaveCount(0);
+  const fx = await page.evaluate(() => state.d.fixtures.map(f => [f.fid, f.position, f.x, f.y, f.z, state.d.types[f.type].name]));
+  expect(fx).toEqual([['1', 'Pont face', -3.7, 2, 5.855, 'PAR (générique)'], ['2', 'Pont face', -1.233, 2, 5.855, 'PAR (générique)'], ['3', 'Pont face', 1.233, 2, 5.855, 'PAR (générique)'], ['4', 'Pont face', 3.7, 2, 5.855, 'PAR (générique)']]);
+  expect(await page.evaluate(() => [state.d.structures[0].bar, barStructs('Pont face').length, state.d.lieu.points.some(p => p.name === 'Pont face')])).toEqual(['Pont face', 1, true]);
+  // poser un praticable en cliquant dans la 3D
+  await v3ready(page); await page.waitForTimeout(400);
+  await page.click('[data-bdadd]');
+  await page.locator('#bdDlg [data-addt=riser]').click();
+  await page.locator('#bdDlg [data-adclick]').click();
+  await expect(page.locator('#v3build')).toContainText('Poser : Praticable');
+  const R = await page.evaluate(() => { const r = V3.renderer.domElement.getBoundingClientRect(); return [r.left + r.width / 2, Math.min(r.bottom, innerHeight) - 80]; });
+  await page.mouse.click(R[0], R[1]);
+  await expect.poll(() => page.evaluate(() => state.d.structures.filter(o => o.gen && o.gen.type === 'riser').length)).toBe(1);
+  const rs = await page.evaluate(() => { const o = state.d.structures.find(q => q.gen.type === 'riser'); return [o.z, Number.isFinite(o.x), Number.isFinite(o.y), o.kind]; });
+  expect(rs).toEqual([0, true, true, 'SceneObject']);
+  await expect(page.locator('#v3build')).toBeHidden();
+});
+
+test('focus : points de focus, choisir des projecteurs puis cliquer leur cible ; la cible bouge, ils suivent', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Focus' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const o = stAdd('pipe', { l: 6000, y: 3 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:decoupe'); hangFixtures(o, { type: k, n: 3, position: 'Perche 1' });
+    const k2 = await hangTypeKey('fam:lyre'); hangFixtures(o, { type: k2, n: 2, position: 'Perche 1', step: 1, top: true });
+    focusAdd({ name: 'Centre', x: 0, y: 0, z: 0 });
+    state.tab = 'v3d'; render();
+  });
+  await v3ready(page); await page.waitForTimeout(600);
+  // mode focus : Ctrl + clic sur un projecteur = toute la perche ; puis clic sur le point de focus
+  await page.click('[data-bdfocus]');
+  await expect(page.locator('#v3build')).toContainText('Cliquez des projecteurs');
+  await page.evaluate(() => V3.setView('top')); await page.waitForTimeout(300);
+  const p1 = await scr(page, "o.isMesh && o.userData.f && o.userData.f.fid === '2'");
+  await page.keyboard.down('Control'); await page.mouse.click(p1[0], p1[1]); await page.keyboard.up('Control');
+  await expect(page.locator('#v3build')).toContainText('5 projecteur(s) choisi(s)');
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  await page.mouse.click(...(await scr(page, "o.isMesh && o.userData.st && o.userData.st.kind === 'FocusPoint'")));
+  await expect.poll(() => page.evaluate(() => state.d.fixtures.filter(f => f.focus).length)).toBe(5);
+  const a = await page.evaluate(() => state.d.fixtures.map(f => { const m = f.m, d = [0 - f.x, 0 - f.y, 0 - f.z], n = Math.hypot(...d); return [f.purpose, isMover(f) ? 'lyre' : 'fixe', Math.round((-m[6] * d[0] - m[7] * d[1] - m[8] * d[2]) / n * 1000) / 1000, m.slice(0, 9).join() === '1,0,0,0,1,0,0,0,1' || m.slice(0, 9).join() === '1,0,0,0,-1,0,0,0,-1']; }));
+  // les découpes sont tournées vers le centre (axe -Z sur la cible) ; les lyres gardent leur corps
+  expect(a).toEqual([['Centre', 'fixe', 1, false], ['Centre', 'fixe', 1, false], ['Centre', 'fixe', 1, false], ['Centre', 'lyre', expect.any(Number), true], ['Centre', 'lyre', expect.any(Number), true]]);
+  // la cible bouge (plan, Alt + clic sur le point de focus) : les découpes suivent
+  await page.click('[data-bdend]');
+  await page.click('#tabs button[data-v=plan]'); await page.waitForTimeout(800);
+  const fp = page.locator('#planPages .pfp circle').first(); await fp.scrollIntoViewIfNeeded(); const b = await fp.boundingBox();
+  await altClick(page, [b.x + b.width / 2, b.y + b.height / 2]);
+  await expect(page.locator('#rkMenu')).toContainText('5 projecteur(s) visent ici');
+  await page.locator('#rkMenu [data-obp=x]').fill('2'); await page.locator('#rkMenu [data-obp=x]').press('Enter');
+  const a2 = await page.evaluate(() => state.d.fixtures.filter(f => !isMover(f)).map(f => { const m = f.m, d = [2 - f.x, 0 - f.y, 0 - f.z], n = Math.hypot(...d); return Math.round((-m[6] * d[0] - m[7] * d[1] - m[8] * d[2]) / n * 1000) / 1000; }));
+  expect(a2).toEqual([1, 1, 1]);
+  // effacer le focus d'un projecteur
+  await page.evaluate(() => { setFocus([state.d.fixtures[0]], null); });
+  expect(await page.evaluate(() => [state.d.fixtures[0].focus, state.d.fixtures[0].purpose])).toEqual([undefined, '']);
+});
+
+test('nouveau show depuis la salle d’un autre, importer une position (projecteurs, types, pont, point d’accroche) ; export MVR et retour', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  // un show enregistré : trois perches du dossier de test, un pont du MVR qui porte « P1 Lointain », un décor
+  await loadSynthetic(page, d => {
+    d.structures = [{ uid: 'st1', kind: 'Truss', name: 'Perche: P1 Lointain', layer: 'Ponts', x: 0, y: 6, z: 7, m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6000, 7000], geo: [] },
+      { uid: 'st2', kind: 'SceneObject', name: 'Mur du fond', layer: 'Décor', x: 0, y: 9, z: 0, m: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9000, 0], geo: [] }];
+  });
+  await openCfg(page);
+  const src = await page.evaluate(async () => { await saveDossier(state.d); return { id: state.d.meta.id, titre: state.d.meta.titre, n: state.d.fixtures.filter(f => f.position === 'P1 Lointain').length }; });
+  await page.click('#tabs button[data-v=shows]');
+  await page.click('[data-sh=new]');
+  await page.locator('#bdDlg [data-ns=from]').selectOption(src.id);
+  await page.click('#bdDlg [data-nsok]');
+  await page.waitForFunction(() => state.d && state.d.meta.titre === 'Nouveau show');
+  expect(await page.evaluate(() => [state.d.fixtures.length, state.d.structures.map(o => o.name)])).toEqual([0, ['Perche: P1 Lointain', 'Mur du fond']]);
+  await v3ready(page);
+  // importer la position « P1 Lointain » de l'autre show
+  await page.click('[data-bdimport]');
+  const im = page.locator('#bdDlg');
+  await im.locator('[data-imfrom]').selectOption(src.id);
+  await im.locator('[data-imk="p:P1 Lointain"]').check();
+  await im.locator('[data-imok]').click();
+  await expect(im).toHaveCount(0);
+  const r = await page.evaluate(() => ({ n: state.d.fixtures.length, pos: [...new Set(state.d.fixtures.map(f => f.position))], types: Object.keys(state.d.types).length > 0, st: state.d.structures.map(o => [o.name, o.bar || '']), pt: state.d.lieu.points.some(p => p.name === 'P1 Lointain') }));
+  expect(r).toEqual({ n: src.n, pos: ['P1 Lointain'], types: true, st: [['Perche: P1 Lointain', ''], ['Mur du fond', ''], ['Perche: P1 Lointain', 'P1 Lointain']], pt: true });
+  // export MVR puis retour : structures générées (en .3ds) et points de focus
+  await page.evaluate(async () => { const o = stAdd('tri30', { l: 4000, y: 1 }); await ensurePlanGeo(); const fp = focusAdd({ name: 'DS', x: 0, y: -1, z: 0 }); hangFixtures(o, { type: state.d.fixtures[0].type, n: 2, position: 'Pont' }); setFocus(state.d.fixtures.filter(f => f.position === 'Pont'), { focus: fp.uid }); });
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => exportMVR())]);
+  const file = test.info().outputPath('show.mvr'); await dl.saveAs(file);
+  await page.setInputFiles('#file', file);
+  await page.waitForFunction(() => state.d && state.d.meta.source === 'show.mvr');
+  const back = await page.evaluate(() => ({ tri: state.d.structures.filter(o => /oplanfeu_tri30_4000/.test((o.geo[0] || {}).f || '')).length, fp: focusPts().map(o => o.name), pont: state.d.fixtures.filter(f => f.position === 'Pont').map(f => [f.purpose, !!f.focus]), meshes: Object.keys(state.d.meshes).filter(k => /^oplanfeu_/.test(k)).length }));
+  expect(back).toEqual({ tri: 1, fp: ['DS'], pont: [['DS', true], ['DS', true]], meshes: 1 });
+  await page.click('#tabs button[data-v=v3d]'); await v3ready(page);
+  expect(await page.evaluate(() => V3.meshes.has(state.d.structures.find(o => /oplanfeu_tri30/.test((o.geo[0] || {}).f || '')).geo[0].f))).toBe(true);
+});

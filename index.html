@@ -435,8 +435,9 @@ details.docopts summary { cursor: pointer; font-size: 12px; font-weight: 600; te
 .pvlab { width: 110px; flex: none; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); font-weight: 600; }
 .pvchip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .pvchip.on { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; } .pvchip.mine { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); } .pvchip.mine.on { border-color: var(--accent); }
-#libDlg input.c, #splitDlg input.c, #libDlg input[type=text], #libDlg select { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; } #libDlg input::placeholder, #splitDlg input::placeholder { color: var(--muted); opacity: .8; }
-#libDlg .lball { max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; } #libDlg .lball label { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 13px; cursor: pointer; } #libDlg .lball small { color: var(--muted); }
+#bdDlg input.c, #bdDlg select.c, #bdDlg .cgrid { } #bdDlg .cgrid { display: flex; gap: 12px; flex-wrap: wrap; } #bdDlg .cf { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); } #bdDlg .cf input, #bdDlg .cf select { text-transform: none; letter-spacing: 0; }
+#bdDlg input.c, #bdDlg select.c, #bdDlg .lball input.c, #libDlg input.c, #splitDlg input.c, #libDlg input[type=text], #libDlg select { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; } #libDlg input::placeholder, #splitDlg input::placeholder { color: var(--muted); opacity: .8; }
+#bdDlg .lball, #libDlg .lball { max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; } #bdDlg .lball label, #libDlg .lball label { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border-bottom: 1px solid var(--line); font-size: 13px; cursor: pointer; } #bdDlg .lball small, #libDlg .lball small { color: var(--muted); }
 #libDlg .cgrid { display: flex; gap: 12px; flex-wrap: wrap; } #libDlg .cf { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); } #libDlg .cf input { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
 pre.libjson { background: var(--bg2, rgba(127,127,127,.08)); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-height: 240px; overflow: auto; margin: 6px 0 0; }
 .pvchip.add { border-style: dashed; color: var(--muted); } .pvoff { opacity: .6; }
@@ -578,6 +579,10 @@ dialog.syncfg .bkhead h2 { margin: 0; font-size: 17px; flex: 1; } dialog.syncfg 
 .rkmenu { position: fixed; z-index: 2147483001; min-width: 230px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 6px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .rkmenu .rkmh { display: flex; align-items: center; gap: 7px; padding: 4px 8px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; } .rkmenu .rkmh i { width: 11px; height: 11px; border-radius: 3px; }
 .rkmenu .rkmrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 0 6px 6px; } .rkmenu .rkmrow label { display: flex; flex-direction: column; font-size: 10.5px; color: var(--muted); gap: 2px; }
+.v3build { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 8px; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); font-size: 13px; } .v3build[hidden] { display: none; } .v3build span { color: var(--muted); margin-inline-end: auto; }
+.addgrid { display: grid; gap: 10px; margin-top: 8px; } .addgrid .pvchip { margin: 3px 2px 0 0; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 100; } .toast.on { opacity: 1; transform: translateX(-50%); }
+.rkmenu button.danger { color: var(--err); } .minibtn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .rkmenu .bmfx { display: flex; gap: 6px; align-items: center; padding: 6px 8px 2px; font-size: 12.5px; cursor: pointer; }
 .rkmenu .bmlbl { display: flex; flex-wrap: wrap; gap: 3px; padding: 2px 6px 6px; } .rkmenu .bmlbl button { padding: 3px 8px; border: 1px solid var(--line); font-size: 12px; } .rkmenu .bmlbl button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); } .rkmenu .bmsec { font-size: 10.5px; color: var(--muted); padding: 2px 8px 2px; }
 .rkmenu .rkmrow input { font: inherit; font-size: 12.5px; width: 100%; min-width: 0; padding: 3px 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
@@ -896,7 +901,7 @@ const I18N = {
     hs_shows: 'Shows et console', hs_shows_i: 'La vue Shows est l’accueil : les dossiers gardés dans ce navigateur, l’ouverture d’un fichier, et la préparation d’un show de base pour la console (grandMA2) à partir du dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'Le tableau du patch : une ligne par projecteur (Fix ID, type, mode, adresse, position, calque, ligne électrique, gélatine…). Cocher des lignes ouvre la barre de modification groupée (valeur, numérotation, lignes à la suite, suppression). L’onglet Feuille de patch met le patch en pages A4/A3 à imprimer, avec ses vues (par position, calque, univers…).',
     hs_plan: 'Plan', hs_plan_i: 'Le plan feu coté à l’échelle, vu de dessus, de dessous, de face ou de côté. Les réglages (vue, échelle, format A3/A4, orientation, symboles, étiquettes) sont dans les boîtes au-dessus du plan ; « Enregistrer comme vue » garde un réglage pour le dossier complet. Les étiquettes et les noms de perches se déplacent à la souris.',
-    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier. Alt + clic sur une perche, son étiquette, son pont ou un de ses projecteurs (aussi sur le plan) : sa position X, Y et sa hauteur (projecteurs et pont suivent), déplacement sur un axe, place de son étiquette, scinder la position en plusieurs perches.', bmH: 'Hauteur (m)', bmWithFx: 'Avec ses projecteurs', bmWithFxTip: 'Décoché : seule la structure (pont, perche du MVR) bouge, les projecteurs restent en place', bmHint0: 'Seule la structure bouge ; les projecteurs restent en place.', ppHint0: 'Seule la structure de cette perche bouge.', ppTitle: (i, n, p) => `Perche ${i} / ${n} — ${p}`, ppFx: n => `${n} proj. :`, ppWhole: p => `Toute la position « ${p} »…`, ppHint: 'Seule cette perche bouge, avec ses projecteurs.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — hauteur (m)', bmAxis: 'Déplacer sur un axe', bmSplit: 'Scinder en plusieurs perches…', spTitle: n => `Scinder « ${n} »`, spHint: 'Les projecteurs de cette position sont répartis en perches. Le pont ou la perche du MVR qui les porte suit la perche la plus proche ; le point d’accroche d’origine (et les lignes qui y arrivent) prend le premier nom.', spByZ: 'par hauteur', spByNear: 'par proximité', spGapZ: 'écart de hauteur au-delà de', spGapNear: 'projecteurs à moins de', spName: 'Nouvelle position', spCancel: 'Annuler', spOk: n => `Scinder en ${n}`, spBad: 'Noms vides, en double ou déjà pris.', rgSplit: 'Scinder cette position en plusieurs perches', bmMove: 'Monter / descendre', bmLbl: 'Étiquette', bl_l: 'à gauche', bl_r: 'à droite', bl_t: 'au-dessus', bl_b: 'au-dessous', bl_off: 'masquée', bmHint: 'Les projecteurs de la perche suivent.', bmTip: (n, h) => `${n} · ${h} m`,
+    hs_v3d: '3D', hs_v3d_i: 'La salle et le kit en 3D, d’après le MVR : projecteurs (forme GDTF ou famille), ponts, décors. Les boîtes du haut choisissent ce qui s’affiche ; un instantané part dans le dossier. Alt + clic sur une perche, son étiquette, son pont ou un de ses projecteurs (aussi sur le plan) : sa position X, Y et sa hauteur (projecteurs et pont suivent), déplacement sur un axe, place de son étiquette, scinder la position en plusieurs perches. Construire : « Ajouter… » (ponts, tubes, tours, pieds, praticables, décors, écrans, points de focus — tapés ou posés en cliquant), Alt + clic sur un objet (déplacer, tourner, longueur, accrocher des projecteurs, dupliquer, supprimer), « Focus » (choisir des projecteurs puis cliquer leur cible), « Importer… » (positions, structures, focus d’un autre show).', bmH: 'Hauteur (m)', bmWithFx: 'Avec ses projecteurs', bmWithFxTip: 'Décoché : seule la structure (pont, perche du MVR) bouge, les projecteurs restent en place', bmHint0: 'Seule la structure bouge ; les projecteurs restent en place.', ppHint0: 'Seule la structure de cette perche bouge.', gen_box30: 'Pont carré 30', gen_box40: 'Pont carré 40', gen_tri30: 'Pont triangle 30', gen_tri40: 'Pont triangle 40', gen_pipe: 'Tube Ø48', gen_tower: 'Tour (pont vertical)', gen_stand: 'Pied de levage', gen_riser: 'Praticable', gen_block: 'Boîte / décor', gen_screen: 'Écran', gen_cyl: 'Colonne', genFam: f => `${f} (générique)`, fpBase: 'Focus', fpKind: n => `point de focus · ${n} projecteur(s) visent ici`, obRz: 'Rotation Z (°)', obLen: 'Longueur (m)', obLenV: 'Hauteur (m)', obW: 'Largeur (m)', obH: 'Hauteur (m)', obVert: 'Debout (vertical)', obHang: 'Accrocher des projecteurs…', obDup: 'Dupliquer', obDel: 'Supprimer', obDelAsk: n => `Supprimer « ${n} » ?`, addT: 'Ajouter au show', addHint: 'Une structure (pont, tube, tour, pied) ou un objet (praticable, décor, écran), ou un point de focus. Longueurs et positions en mètres ; X, Y au sol, Z la hauteur (centre d’un pont, base d’un objet posé). Ensuite, Alt + clic dessus pour le déplacer, le tourner, le redimensionner ou y accrocher des projecteurs.', addTruss: 'Structures', addObj: 'Objets', addFocus: 'Focus', addZ: 'Hauteur Z (m)', addZBase: 'Base Z (m)', addAuto: 'auto', addClickHint: '« Poser en cliquant » : cliquez ensuite l’endroit dans la 3D (au sol, ou sur un objet).', addTypedHint: 'Posé aux coordonnées tapées.', addClick: 'Poser en cliquant', addOk: 'Ajouter', hangT: n => `Accrocher des projecteurs — ${n}`, hangHint: l => `Répartis le long de la structure (${l} m), sous elle (une structure debout : sur sa face avant). Un pas vide : répartis de bout en bout, moins la marge.`, hangShow: 'Types du show', hangGdtf: 'Bibliothèque GDTF', hangParc: 'Parc du lieu', hangFam: 'Génériques', hangN: 'Nombre', hangStep: 'Pas (m)', hangAuto: 'réparti', hangMargin: 'Marge aux bouts (m)', hangFid: '1er Fix ID', hangSide: 'Côté', hangUnder: 'dessous (accrochés)', hangOver: 'dessus (posés)', hangOk: 'Accrocher', hangNoType: 'Choisissez un type.', hangDone: (n, p) => `${n} projecteur(s) accroché(s) — position « ${p} »`, placeT: n => `Poser : ${n}`, placeHint: 'Cliquez l’endroit dans la 3D (Échap pour annuler).', focusT: 'Focus', focusSel: n => `${n} projecteur(s) choisi(s) : cliquez leur cible — un point de focus, le plateau, un décor. Clic sur un projecteur : l’ajouter ou le retirer ; Ctrl + clic : toute sa position.`, focusPick: 'Cliquez des projecteurs pour les choisir (Ctrl + clic : toute la position), puis leur cible.', focusClear: 'Effacer leur focus', focusNone: 'Tout désélectionner', focusEnd: 'Terminer', ppStruct: 'La structure seule…', bdAdd: 'Ajouter…', bdAddTip: 'Ajouter une structure (pont, tube, tour, pied), un objet (praticable, décor, écran) ou un point de focus', bdFocus: 'Focus', bdFocusTip: 'Régler le focus : choisir des projecteurs, puis cliquer leur cible (point de focus, plateau, décor)', bdImport: 'Importer…', bdImportTip: 'Reprendre des éléments d’un autre show : positions avec leurs projecteurs et leurs ponts, structures, points de focus', shNew: 'Nouveau show…', shNewTip: 'Partir de zéro, ou de la salle d’un show enregistré, et construire en 3D', nsT: 'Nouveau show', nsHint: 'Un show vide, ou avec la salle d’un show enregistré : ses structures et décors, et son lieu (électricité, réseau, baies, consoles), sans ses projecteurs. On construit ensuite en 3D : « Ajouter… », Alt + clic, « Focus », « Importer… ».', nsTitle: 'Titre', nsDefault: 'Nouveau show', nsFrom: 'Partir de', nsEmpty: 'rien (show vide)', nsVenueOf: n => `la salle de « ${n} »`, nsOk: 'Créer', imT: 'Importer d’un autre show', imHint: 'Cochez ce qu’il faut reprendre : une position vient avec ses projecteurs (types, focus), le pont ou la perche qui la porte et son point d’accroche. Les coordonnées sont gardées.', imFrom: 'Show', imNone: 'Aucun autre show enregistré dans ce navigateur.', imPos: 'Positions', imWithSt: n => `${n} structure(s)`, imNoPos: 'Projecteurs sans position', imSt: 'Structures et décors (par calque)', imObjs: n => `${n} objet(s)`, imFp: 'Focus', imFpAll: 'Points de focus', imRenum: 'Renuméroter les Fix ID déjà pris', imPick: 'Cochez au moins un élément.', imOk: 'Importer', imDone: (f, s2, p) => `Importé : ${f} projecteur(s), ${s2} structure(s), ${p} point(s) de focus.`, ppTitle: (i, n, p) => `Perche ${i} / ${n} — ${p}`, ppFx: n => `${n} proj. :`, ppWhole: p => `Toute la position « ${p} »…`, ppHint: 'Seule cette perche bouge, avec ses projecteurs.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — hauteur (m)', bmAxis: 'Déplacer sur un axe', bmSplit: 'Scinder en plusieurs perches…', spTitle: n => `Scinder « ${n} »`, spHint: 'Les projecteurs de cette position sont répartis en perches. Le pont ou la perche du MVR qui les porte suit la perche la plus proche ; le point d’accroche d’origine (et les lignes qui y arrivent) prend le premier nom.', spByZ: 'par hauteur', spByNear: 'par proximité', spGapZ: 'écart de hauteur au-delà de', spGapNear: 'projecteurs à moins de', spName: 'Nouvelle position', spCancel: 'Annuler', spOk: n => `Scinder en ${n}`, spBad: 'Noms vides, en double ou déjà pris.', rgSplit: 'Scinder cette position en plusieurs perches', bmMove: 'Monter / descendre', bmLbl: 'Étiquette', bl_l: 'à gauche', bl_r: 'à droite', bl_t: 'au-dessus', bl_b: 'au-dessous', bl_off: 'masquée', bmHint: 'Les projecteurs de la perche suivent.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Synoptiques', hs_syno_i: 'Deux schémas tirés du dossier : électrique (tableaux, gradateurs, lignes et arrivées) et réseau et DMX (consoles, switches, nodes, splitters et lignes DMX). On les modifie directement : clic pour éditer, glisser pour déplacer, « Nouvelle ligne » ou « Relier » pour tracer. Format A3/A4 et orientation dans la boîte Mise en page. Au-delà de 12 lignes sur un même départ, les lignes qui vont au même endroit sont groupées en un câble.',
     hs_rigging: 'Accroches et charges', hs_rigging_i: 'Les points d’accroche (perches, ponts, sol…) avec leur hauteur, longueur et CMU, la charge calculée et l’alerte en cas de dépassement ; les étiquettes de tête de perche, avec la règle graduée qui donne la place de chaque projecteur depuis l’axe.',
     hs_elec: 'Électricité', hs_elec_i: 'Tableaux, gradateurs et lignes électriques : phase, calibre, type (graduée ou directe), point d’arrivée. La charge de chaque ligne et de chaque phase se calcule d’après les projecteurs branchés (puissance du type).',
@@ -1062,7 +1067,7 @@ const I18N = {
     hs_shows: 'Shows and console', hs_shows_i: 'The Shows view is the home page: dossiers kept in this browser, opening a file, and preparing a base show for the console (grandMA2) from the dossier.',
     hs_fixtures: 'Patch', hs_fixtures_i: 'The patch table: one row per fixture (Fix ID, type, mode, address, position, layer, power line, gel…). Ticking rows opens the bulk edit bar (value, numbering, consecutive lines, delete). The Patch sheet tab lays the patch out on printable A4/A3 pages, with its views (by position, layer, universe…).',
     hs_plan: 'Plot', hs_plan_i: 'The scaled lighting plot, seen from above, below, the front or a side. Settings (view, scale, A3/A4 size, orientation, symbols, labels) are in the boxes above the plot; “Save as view” keeps a setting for the complete dossier. Labels and bar names can be dragged.',
-    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier. Alt + click a bar, its label, its truss or one of its fixtures (on the plot too): its X, Y position and height (fixtures and truss follow), moving along an axis, where its label goes, splitting the position into several bars.', bmH: 'Height (m)', bmWithFx: 'With its fixtures', bmWithFxTip: 'Unticked: only the structure (MVR truss or pipe) moves, the fixtures stay in place', bmHint0: 'Only the structure moves; the fixtures stay in place.', ppHint0: 'Only the structure of this bar moves.', ppTitle: (i, n, p) => `Bar ${i} / ${n} — ${p}`, ppFx: n => `${n} fixt.:`, ppWhole: p => `The whole position “${p}”…`, ppHint: 'Only this bar moves, with its fixtures.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — height (m)', bmAxis: 'Move along an axis', bmSplit: 'Split into several bars…', spTitle: n => `Split “${n}”`, spHint: 'The fixtures of this position are shared out into bars. The MVR truss or pipe carrying them follows the nearest bar; the original rigging point (and the lines landing there) takes the first name.', spByZ: 'by height', spByNear: 'by proximity', spGapZ: 'height gap above', spGapNear: 'fixtures closer than', spName: 'New position', spCancel: 'Cancel', spOk: n => `Split into ${n}`, spBad: 'Names empty, duplicated or already taken.', rgSplit: 'Split this position into several bars', bmMove: 'Raise / lower', bmLbl: 'Label', bl_l: 'left', bl_r: 'right', bl_t: 'above', bl_b: 'below', bl_off: 'hidden', bmHint: 'The bar fixtures follow.', bmTip: (n, h) => `${n} · ${h} m`,
+    hs_v3d: '3D', hs_v3d_i: 'The venue and rig in 3D, from the MVR: fixtures (GDTF or family shape), trusses, sets. The boxes at the top choose what is shown; a snapshot goes into the dossier. Alt + click a bar, its label, its truss or one of its fixtures (on the plot too): its X, Y position and height (fixtures and truss follow), moving along an axis, where its label goes, splitting the position into several bars. Build: “Add…” (trusses, pipes, towers, stands, risers, set pieces, screens, focus points — typed or placed by clicking), Alt + click an object (move, turn, length, hang fixtures, duplicate, delete), “Focus” (pick fixtures then click their target), “Import…” (positions, structures, focus from another show).', bmH: 'Height (m)', bmWithFx: 'With its fixtures', bmWithFxTip: 'Unticked: only the structure (MVR truss or pipe) moves, the fixtures stay in place', bmHint0: 'Only the structure moves; the fixtures stay in place.', ppHint0: 'Only the structure of this bar moves.', gen_box30: 'Box truss 30', gen_box40: 'Box truss 40', gen_tri30: 'Triangle truss 30', gen_tri40: 'Triangle truss 40', gen_pipe: 'Pipe Ø48', gen_tower: 'Tower (vertical truss)', gen_stand: 'Lifting stand', gen_riser: 'Riser', gen_block: 'Box / set piece', gen_screen: 'Screen', gen_cyl: 'Column', genFam: f => `${f} (generic)`, fpBase: 'Focus', fpKind: n => `focus point · ${n} fixture(s) aim here`, obRz: 'Rotation Z (°)', obLen: 'Length (m)', obLenV: 'Height (m)', obW: 'Width (m)', obH: 'Height (m)', obVert: 'Standing (vertical)', obHang: 'Hang fixtures…', obDup: 'Duplicate', obDel: 'Delete', obDelAsk: n => `Delete “${n}”?`, addT: 'Add to the show', addHint: 'A structure (truss, pipe, tower, stand) or an object (riser, set piece, screen), or a focus point. Lengths and positions in metres; X, Y on the floor, Z the height (centre of a truss, base of a standing object). Then Alt + click it to move, turn, resize it or hang fixtures on it.', addTruss: 'Structures', addObj: 'Objects', addFocus: 'Focus', addZ: 'Height Z (m)', addZBase: 'Base Z (m)', addAuto: 'auto', addClickHint: '“Place by clicking”: then click the spot in 3D (on the floor, or on an object).', addTypedHint: 'Placed at the typed coordinates.', addClick: 'Place by clicking', addOk: 'Add', hangT: n => `Hang fixtures — ${n}`, hangHint: l => `Spread along the structure (${l} m), under it (a standing structure: on its front face). Empty step: spread end to end, minus the margin.`, hangShow: 'Types of the show', hangGdtf: 'GDTF library', hangParc: 'Venue stock', hangFam: 'Generic', hangN: 'Count', hangStep: 'Step (m)', hangAuto: 'spread', hangMargin: 'End margin (m)', hangFid: '1st Fix ID', hangSide: 'Side', hangUnder: 'under (hung)', hangOver: 'on top (standing)', hangOk: 'Hang', hangNoType: 'Pick a type.', hangDone: (n, p) => `${n} fixture(s) hung — position “${p}”`, placeT: n => `Place: ${n}`, placeHint: 'Click the spot in 3D (Esc to cancel).', focusT: 'Focus', focusSel: n => `${n} fixture(s) picked: click their target — a focus point, the stage, a set piece. Click a fixture: add or remove it; Ctrl + click: its whole position.`, focusPick: 'Click fixtures to pick them (Ctrl + click: the whole position), then their target.', focusClear: 'Clear their focus', focusNone: 'Deselect all', focusEnd: 'Done', ppStruct: 'The structure alone…', bdAdd: 'Add…', bdAddTip: 'Add a structure (truss, pipe, tower, stand), an object (riser, set piece, screen) or a focus point', bdFocus: 'Focus', bdFocusTip: 'Set the focus: pick fixtures, then click their target (focus point, stage, set piece)', bdImport: 'Import…', bdImportTip: 'Take elements from another show: positions with their fixtures and trusses, structures, focus points', shNew: 'New show…', shNewTip: 'Start from scratch, or from the venue of a saved show, and build in 3D', nsT: 'New show', nsHint: 'An empty show, or one with the venue of a saved show: its structures and set, and its venue data (power, network, racks, consoles), without its fixtures. Then build in 3D: “Add…”, Alt + click, “Focus”, “Import…”.', nsTitle: 'Title', nsDefault: 'New show', nsFrom: 'Start from', nsEmpty: 'nothing (empty show)', nsVenueOf: n => `the venue of “${n}”`, nsOk: 'Create', imT: 'Import from another show', imHint: 'Tick what to take: a position comes with its fixtures (types, focus), the truss or pipe carrying it and its rigging point. Coordinates are kept.', imFrom: 'Show', imNone: 'No other show saved in this browser.', imPos: 'Positions', imWithSt: n => `${n} structure(s)`, imNoPos: 'Fixtures without a position', imSt: 'Structures and set (by layer)', imObjs: n => `${n} object(s)`, imFp: 'Focus', imFpAll: 'Focus points', imRenum: 'Renumber Fix IDs already taken', imPick: 'Tick at least one element.', imOk: 'Import', imDone: (f, s2, p) => `Imported: ${f} fixture(s), ${s2} structure(s), ${p} focus point(s).`, ppTitle: (i, n, p) => `Bar ${i} / ${n} — ${p}`, ppFx: n => `${n} fixt.:`, ppWhole: p => `The whole position “${p}”…`, ppHint: 'Only this bar moves, with its fixtures.', bmX: 'X (m)', bmY: 'Y (m)', bmZ: 'Z — height (m)', bmAxis: 'Move along an axis', bmSplit: 'Split into several bars…', spTitle: n => `Split “${n}”`, spHint: 'The fixtures of this position are shared out into bars. The MVR truss or pipe carrying them follows the nearest bar; the original rigging point (and the lines landing there) takes the first name.', spByZ: 'by height', spByNear: 'by proximity', spGapZ: 'height gap above', spGapNear: 'fixtures closer than', spName: 'New position', spCancel: 'Cancel', spOk: n => `Split into ${n}`, spBad: 'Names empty, duplicated or already taken.', rgSplit: 'Split this position into several bars', bmMove: 'Raise / lower', bmLbl: 'Label', bl_l: 'left', bl_r: 'right', bl_t: 'above', bl_b: 'below', bl_off: 'hidden', bmHint: 'The bar fixtures follow.', bmTip: (n, h) => `${n} · ${h} m`,
     hs_syno: 'Diagrams', hs_syno_i: 'Two diagrams built from the dossier: power (boards, dimmers, lines and arrivals) and network and DMX (consoles, switches, nodes, splitters and DMX lines). Edit them directly: click to edit, drag to move, “New line” or “Connect” to draw. A3/A4 size and orientation in the Page box. Beyond 12 lines on one source, lines going to the same place are grouped into one cable.',
     hs_rigging: 'Rigging and loads', hs_rigging_i: 'Rigging points (bars, trusses, floor…) with height, length and WLL, the computed load and an alert when exceeded; bar head labels, with the ruler giving each fixture’s place from the centre line.',
     hs_elec: 'Power', hs_elec_i: 'Boards, dimmers and power lines: phase, rating, type (dimmed or direct), arrival point. The load of each line and phase is computed from the fixtures plugged in (type power).',
@@ -1325,7 +1330,7 @@ async function parseMVR(buf, fileName) {
           uid: c.getAttribute('uuid') || '', fid: fid && fid !== '0' ? fid : '', unit: unit && unit !== '0' ? unit : '',
           name: c.getAttribute('name') || '', spec, mode: childText(c, 'GDTFMode').replace(/^None$/, ''),
           univ, addr, layer, position: positions.get(childText(c, 'Position')) || '',
-          purpose: focusNames.get(childText(c, 'Focus')) || '', gel: '', acc: '', notes: '',
+          purpose: focusNames.get(childText(c, 'Focus')) || '', ...(focusNames.has(childText(c, 'Focus')) ? { focus: childText(c, 'Focus') } : {}), gel: '', acc: '', notes: '',
           color: cieToHex(childText(c, 'Color')), x: xyz[0], y: xyz[1], z: xyz[2], m: W.map(v => +v.toFixed(4)),
         });
       } else if (c.tagName !== 'GroupObject') {
@@ -2591,7 +2596,7 @@ function renderShows() {
 <div class="shbtns">${btn('save', t('shSave'), 'primary', 'Ctrl+S')}${FS ? btn('saveas', t('shSaveAs'), 'ghost') : ''}${btn('dl', t('shDownload'), 'ghost')}${btn('mvr', t('exportMvr'), 'ghost')}${btn('dup', t('shDup'), 'ghost')}${btn('versions', t('shVersions'), 'ghost')}</div></div>` : '';
   $('#view').innerHTML = `<h1 class="ptitle">${x(t('tabShows'))}</h1>
 <div class="shtop">${cur}${d ? `<div class="shopen"><div class="shk">${x(t('shConsole'))}</div><p class="hint2">${x(t('shConsoleHint'))}</p><div class="shbtns">${btn('ma2', t('shMa2'), 'primary')}<button type="button" class="btn ghost" disabled title="${x(t('shSoon'))}">grandMA3</button></div></div>` : ''}<div class="shopen"><div class="shk">${x(t('shOpenTitle'))}</div>
-<p class="hint2">${x(t('shOpenHint'))}</p><div class="shbtns">${btn('open', t('shOpen'), d ? '' : 'primary')}${btn('restore', t('bkAllIn'), 'ghost')}${btn('all', t('bkAll'), 'ghost')}</div></div></div>
+<p class="hint2">${x(t('shOpenHint'))}</p><div class="shbtns">${btn('new', t('shNew'), d ? '' : 'primary', t('shNewTip'))}${btn('open', t('shOpen'), d ? '' : 'primary')}${btn('restore', t('bkAllIn'), 'ghost')}${btn('all', t('bkAll'), 'ghost')}</div></div></div>
 <div class="shlisthead"><h2 class="sec">${x(t('shList'))}</h2><input type="search" id="shQ" placeholder="${x(t('searchPh'))}" value="${x(state.shQ || '')}"></div>
 <div id="shList"><p class="hint2">…</p></div>`;
   shFill();
@@ -2625,6 +2630,7 @@ document.addEventListener('click', async e => {
     else if (k === 'dl') bkDownload();
     else if (k === 'mvr') { if (state.d) await exportMVR(); }
     else if (k === 'versions') await bkDialog();
+    else if (k === 'new') await newShowDialog();
     else if (k === 'open') { if (typeof window.showOpenFilePicker === 'function') $('#drop').click(); else $('#file').click(); }
     else if (k === 'restore') $('#bkFile').click();
     else if (k === 'all') await bkExportAll();
@@ -4628,7 +4634,7 @@ function symbol(shape, x, y, r, fill, stroke) {
 }
 // géométrie pour le plan : formes des types (GDTF ou familles) et modèles des structures, en nuages de points
 const PLAN_GEO = { key: '', ready: false, types: new Map(), files: new Map(), pending: null, pkey: '' };
-const planGeoKey = () => state.d.meta.imported + '|' + Object.entries(state.d.types).map(([k, ty]) => k + ':' + (ty.shape || '') + ':' + (ty.shapeLen || '') + ':' + (ty.gdtf || '')).join(',') + '|' + Object.keys(state.d.meshes || {}).length;
+const planGeoKey = () => state.d.meta.imported + '|' + Object.entries(state.d.types).map(([k, ty]) => k + ':' + (ty.shape || '') + ':' + (ty.shapeLen || '') + ':' + (ty.gdtf || '')).join(',') + '|' + Object.keys(state.d.meshes || {}).length + '|' + genKeys().join(',');
 // pièces droites d'un maillage, en millimètres : chaque tube d'un pont (membrure, diagonale) devient une pièce dont
 // l'enveloppe se dessine comme celles d'un projecteur. Les triangles longs et fins (flancs d'un tube) qui se touchent
 // et vont dans la même direction forment une pièce ; les autres (bouts, faces d'une boîte) rejoignent leur voisin.
@@ -4800,6 +4806,7 @@ function renderPlan(forPrint) {
   if (geo && hasXY) for (const f of fx) { const parts = PLAN_GEO.types.get(f.type); if (parts && parts.length) fpoly.set(f.uid, rotPolys(projPolys(parts, fxMatrix(f), false, VW))); }
   // structures et décors : leurs modèles projetés (sinon un repère)
   const stVis = o => !hidL.has(o.layer || '—') && !hidN.has((o.layer || '—') + '\u0001' + (o.name || o.kind)) && !hidO.has('s:' + (o.uid || o.name));
+  const fpl = P.struct && hasXY && !P.point ? focusPts().filter(o => [o.x, o.y, o.z].every(Number.isFinite)) : [];
   // plan d'une seule perche : seulement le pont ou la perche du MVR qui la porte
   const st = P.struct && hasXY ? (P.point ? barStructs(P.point) : d.structures || []).filter(o => [o.x, o.y, o.z].every(Number.isFinite) && o.kind !== 'FocusPoint' && stVis(o)) : [];
   const spoly = st.map(o => {
@@ -4862,6 +4869,11 @@ function renderPlan(forPrint) {
       ? `<path d="${path(q.poly)}" fill="#bcbcb6" stroke="#4f4f4b" stroke-width=".09" stroke-linejoin="round"/>`
       : `<path d="${path(q.poly)}" fill="#ededea" fill-opacity=".85" stroke="#8c8c88" stroke-width=".14" stroke-linejoin="round"/>`).join('')}</g>`;
     else { const w = R(projW(VW, [o.x, o.y, o.z])); g += `<rect class="pst" data-k="${esc(key)}" x="${(X(w[0]) - .6).toFixed(2)}" y="${(Y(w[1]) - .6).toFixed(2)}" width="1.2" height="1.2" fill="#d5d5d2" stroke="#9a9a9a" stroke-width=".12"><title>${tip}</title></rect>`; }
+  }
+  // points de focus : une cible et leur nom
+  for (const o of fpl) {
+    const w = R(projW(VW, [o.x, o.y, o.z])), cx = X(w[0]), cy = Y(w[1]);
+    g += `<g class="pst pfp" data-k="${esc('s:' + o.uid)}"><title>${esc(o.name)}</title><circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1.4" fill="#fff" fill-opacity=".01" stroke="#c98a12" stroke-width=".3"/><path d="M${(cx - 2.2).toFixed(2)},${cy.toFixed(2)}H${(cx + 2.2).toFixed(2)}M${cx.toFixed(2)},${(cy - 2.2).toFixed(2)}V${(cy + 2.2).toFixed(2)}" stroke="#c98a12" stroke-width=".2"/><text x="${(cx + 2.4).toFixed(2)}" y="${(cy - 1.4).toFixed(2)}" font-size="2.4" fill="#a06d0a">${esc(o.name)}</text></g>`;
   }
   // baies : forme pleine à la couleur de la baie, façade en trait épais, nom au centre
   for (const q of rkd) {
@@ -5285,7 +5297,7 @@ function renderPlanView() {
     cfgBox('plan:struct', t('v3Struct'), PP.struct, PP.structSum),
     PP.racks ? cfgBox('plan:racks', t('nvRacks'), PP.racks, String((state.d.lieu.racks || []).filter(rackPlaced).length) + '/' + (state.d.lieu.racks || []).length) : '',
     cfgBox('plan:labs', t('plLabs'), PP.labs, (+P.labSize || 100) + ' %'))
-+ zoneEditor() + `<div class="plopts noprint"><span class="spacer"></span><span class="plstate">${geoOk ? '' : esc(t('v3Shaping'))}</span><button type="button" class="minibtn primary" id="dPrint">${esc(t('print'))}</button><label>${esc(t('zoom'))} <input type="range" id="plZoom" min="20" max="160" value="${P.zoom}"></label></div>
++ zoneEditor() + `<div class="plopts noprint"><button type="button" class="minibtn" data-bdadd title="${esc(t('bdAddTip'))}">＋ ${esc(t('bdAdd'))}</button><button type="button" class="minibtn" data-bdimport title="${esc(t('bdImportTip'))}">⇩ ${esc(t('bdImport'))}</button><span class="spacer"></span><span class="plstate">${geoOk ? '' : esc(t('v3Shaping'))}</span><button type="button" class="minibtn primary" id="dPrint">${esc(t('print'))}</button><label>${esc(t('zoom'))} <input type="range" id="plZoom" min="20" max="160" value="${P.zoom}"></label></div>
 ${(() => { const d = state.d, n = (d.structures || []).filter(o => (o.geo || []).length && !o.geo.every(g => d.meshes && d.meshes[g.f])).length;   // modèles des structures perdus : ponts absents du plan
   return n ? `<div class="v3warn plwarn noprint">${esc(t('v3MeshMiss', n))} <button type="button" data-v3mvr="1">${esc(t('v3MeshBtn'))}</button></div>` : ''; })()}
 <div id="planPages" class="fullw${state.planZoneDraw ? ' zdraw' : ''}">${renderPlan()}</div>`;
@@ -5477,7 +5489,7 @@ function barClusters(name, mode, D) {
 }
 // quelques points (m, monde) d'une structure, d'après sa forme (plan) ; sinon son origine
 function stPts(o) {
-  const out = [], geo = PLAN_GEO.ready && PLAN_GEO.key === planGeoKey();
+  const out = [], geo = PLAN_GEO.ready;   // les formes des structures ne dépendent pas des types : un plan un peu ancien suffit
   if (geo) for (const g of o.geo || []) {
     const parts = PLAN_GEO.files.get(g.f); if (!parts) continue; const m = compose(o.m, g.m);
     for (const { p } of parts) { const st = Math.max(3, Math.floor(p.length / 3 / 60) * 3); for (let i = 0; i < p.length; i += st) { const x = p[i] * .001, y = p[i + 1] * .001, z = p[i + 2] * .001; out.push([m[0] * x + m[3] * y + m[6] * z + m[9] / 1000, m[1] * x + m[4] * y + m[7] * z + m[10] / 1000, m[2] * x + m[5] * y + m[8] * z + m[11] / 1000]); } }
@@ -5698,7 +5710,7 @@ function pipeMenu(name, Q, cx, cy, onAxis, onBar) {
   m.innerHTML = `<div class="rkmh"><b>${esc(t('ppTitle', Q.i + 1, Q.list.length, name))}</b><br><small>${esc(Q.p.sts[0] ? Q.p.sts[0].name : '')}${Q.p.sts.length > 1 ? ' ×' + Q.p.sts.length : ''}${ids.length ? (Q.p.sts.length ? ' · ' : '') + t('ppFx', ids.length) + ' ' + ids.slice(0, 8).join(', ') + (ids.length > 8 ? '…' : '') : ''}</small></div>
 <div class="rkmrow"><label>${esc(t('bmX'))}<input data-ppp="x" inputmode="decimal" value="${esc(c[0])}"></label><label>${esc(t('bmY'))}<input data-ppp="y" inputmode="decimal" value="${esc(c[1])}"></label><label>${esc(t('bmH'))}<input data-ppp="z" inputmode="decimal" value="${esc(c[2])}"></label></div>
 ${onAxis ? `<div class="bmsec">${esc(t('bmAxis'))}</div>${['x', 'y', 'z'].map(a => `<button type="button" data-ppax="${a}" class="ax-${a}"><span>${{ x: '↔', y: '⤢', z: '↕' }[a]}</span>${esc(t('rkmMove', a.toUpperCase()))}</button>`).join('')}` : ''}
-<button type="button" data-ppbar><span>⋯</span>${esc(t('ppWhole', name))}</button>
+<button type="button" data-ppbar><span>⋯</span>${esc(t('ppWhole', name))}</button>${Q.p.sts.length === 1 ? `<button type="button" data-ppst><span>▭</span>${esc(t('ppStruct'))}</button>` : ''}
 ${has ? `<label class="bmfx" title="${esc(t('bmWithFxTip'))}"><input type="checkbox" data-bmfx${BAR_WITHFX ? ' checked' : ''}> ${esc(t('bmWithFx'))}</label>` : ''}
 <div class="bmsec" style="padding-bottom:4px">${esc(t(has && !BAR_WITHFX ? 'ppHint0' : 'ppHint'))}</div>`;
   (document.querySelector('dialog[open]') || document.body).appendChild(m);
@@ -5714,6 +5726,7 @@ ${has ? `<label class="bmfx" title="${esc(t('bmWithFxTip'))}"><input type="check
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ppax) { closeRackMenu(); onAxis(b.dataset.ppax); return; }
     if (b.hasAttribute('data-ppbar')) onBar();
+    if (b.hasAttribute('data-ppst')) { const o = Q.p.sts[0]; objMenu(o, cx, cy, state.tab === 'v3d' ? ax => V3.barMove(null, ax, { sts: [o], fx: [] }) : ax => { planAxisMove({ x: o.x, y: o.y, z: o.z }, ax, 0, 0, 'obj', { sts: [o], fx: [] }); }); }
   });
   const first = m.querySelector('[data-ppp=z]'); if (first) { first.focus(); first.select(); }
 }
@@ -5797,6 +5810,7 @@ window.addEventListener('pointerdown', e => {
   if (!PLANAX) return;
   e.preventDefault(); e.stopPropagation(); const A = PLANAX; PLANAX = null; document.body.classList.remove('axmove');
   if (A.bar && A.axis === 'z' && !A.pipe) barPoint(A.bar).height = barZ(A.bar);
+  focusRefresh();
   touch(); replan();
 }, true);
 window.addEventListener('keydown', e => {
@@ -5813,7 +5827,8 @@ document.getElementById('view').addEventListener('pointerdown', e => {
   const g = pick('#planPages .pfx'), gs = !g && pick('#planPages .pst');
   let what = null, nm = null;
   if (g) { what = state.d.fixtures.find(q => 'f:' + q.uid === g.dataset.k); nm = what && what.position; }
-  else if (gs) { what = (state.d.structures || []).find(o => 's:' + (o.uid || o.name) === gs.dataset.k); nm = what && barStructMap().get(what); }
+  else if (gs) { what = (state.d.structures || []).find(o => 's:' + (o.uid || o.name) === gs.dataset.k); nm = what && barStructMap().get(what);
+    if (what && (!nm || what.kind === 'FocusPoint')) { e.preventDefault(); e.stopPropagation(); const o = what; objMenu(o, e.clientX, e.clientY, ax => planAxisMove({ x: o.x, y: o.y, z: o.z }, ax, 0, 0, 'obj', { sts: [o], fx: [] })); return; } }
   if (!what || !nm || barZ(nm) === null) return;
   e.preventDefault(); e.stopPropagation();
   const cx = e.clientX, cy = e.clientY, whole = () => { const c = barXY(nm), virt = { x: c[0], y: c[1], z: barZ(nm) }; barMenu(nm, cx, cy, ax => planAxisMove(virt, ax, 0, 0, nm)); };
@@ -6078,17 +6093,22 @@ async function exportMVR() {
     return `{${r(m[0])},${r(m[1])},${r(m[2])}}{${r(m[3])},${r(m[4])},${r(m[5])}}{${r(m[6])},${r(m[7])},${r(m[8])}}{${r(m[9])},${r(m[10])},${r(m[11])}}`;
   };
   const layers = new Map(); d.fixtures.forEach(f => { const l = f.layer || f.position || 'OPlanFeu'; if (!layers.has(l)) layers.set(l, []); layers.get(l).push(f); });
-  const usedGeo = new Set();
-  (d.structures || []).forEach(o => { if ((o.geo || []).length && o.geo.every(g => d.meshes && d.meshes[g.f])) { const l = o.layer || 'Structures'; if (!layers.has(l)) layers.set(l, []); layers.get(l).push(o); o.geo.forEach(g => usedGeo.add(g.f)); } });
-  for (const fn of usedGeo) files.push([fn, await inflateB64(d.meshes[fn])]);
-  const stXml = o => `<${o.kind === 'Fixture' ? 'SceneObject' : o.kind} name="${xq(o.name)}" uuid="${isUuid(o.uid) ? o.uid : newUuid()}"><Matrix>${mtx(o)}</Matrix><Geometries>${o.geo.map(g => `<Geometry3D fileName="${xq(g.f)}">${g.m.join(',') === IDENT.join(',') ? '' : `<Matrix>${mtx({ m: g.m })}</Matrix>`}</Geometry3D>`).join('')}</Geometries></${o.kind === 'Fixture' ? 'SceneObject' : o.kind}>`;
+  const usedGeo = new Set(), genFile = k => k.replace(/^gen:/, 'oplanfeu_').replace(/:/g, '_') + '.3ds', gks = genKeys();
+  if (gks.length) { await loadThree(); for (const k of gks) files.push([genFile(k), write3ds(window.THREE, genObj(window.THREE, k))]); }
+  const geoOk = g => /^gen:/.test(g.f) || (d.meshes && d.meshes[g.f]);
+  (d.structures || []).forEach(o => { if (o.kind === 'FocusPoint') { if (!layers.has('Focus')) layers.set('Focus', []); layers.get('Focus').push(o); return; }
+    if ((o.geo || []).length && o.geo.every(geoOk)) { const l = o.layer || 'Structures'; if (!layers.has(l)) layers.set(l, []); layers.get(l).push(o); o.geo.forEach(g => usedGeo.add(g.f)); } });
+  for (const fn of usedGeo) if (!/^gen:/.test(fn)) files.push([fn, await inflateB64(d.meshes[fn])]);
+  const stXml = o => `<${o.kind === 'Fixture' ? 'SceneObject' : o.kind} name="${xq(o.name)}" uuid="${isUuid(o.uid) ? o.uid : newUuid()}"><Matrix>${mtx(o)}</Matrix><Geometries>${o.geo.map(g => `<Geometry3D fileName="${xq(/^gen:/.test(g.f) ? genFile(g.f) : g.f)}">${g.m.join(',') === IDENT.join(',') ? '' : `<Matrix>${mtx({ m: g.m })}</Matrix>`}</Geometry3D>`).join('')}</Geometries></${o.kind === 'Fixture' ? 'SceneObject' : o.kind}>`;
+  const fpU = new Map(focusPts().map(o => [o.uid, isUuid(o.uid) ? o.uid : newUuid()]));
+  const fpXml = o => `<FocusPoint name="${xq(o.name)}" uuid="${fpU.get(o.uid)}"><Matrix>{1,0,0}{0,1,0}{0,0,1}{${Math.round(o.x * 1000)},${Math.round(o.y * 1000)},${Math.round(o.z * 1000)}}</Matrix></FocusPoint>`;
   const fxXml = f => {
     const ty0 = d.types[f.type] || {}, ty = useOrig && ty0.orig ? ty0.orig : ty0, modes = Object.keys(ty.modes || {});
     const m0 = useOrig && ty0.orig && f.modeOrig !== undefined ? f.modeOrig : f.mode, mk = m0 !== undefined && m0 in (ty.modes || {}) ? m0 : modes[0];
     const mode = mk === '' ? 'None' : (mk || 'Default');
     const abs = f.univ ? (f.univ - 1) * 512 + f.addr : 0, fidN = parseInt(f.fid, 10);
     return `<Fixture name="${xq(f.name || ty.name || f.fid)}" uuid="${isUuid(f.uid) ? f.uid : newUuid()}"><Matrix>${mtx(f)}</Matrix><GDTFSpec>${xq(gdtfName[f.type] || '')}</GDTFSpec><GDTFMode>${xq(mode)}</GDTFMode>` +
-      (f.position ? `<Position>${posU.get(f.position)}</Position>` : '') + (f.purpose ? `<Function>${xq(f.purpose)}</Function>` : '') +
+      (f.position ? `<Position>${posU.get(f.position)}</Position>` : '') + (f.purpose ? `<Function>${xq(f.purpose)}</Function>` : '') + (f.focus && fpU.has(f.focus) ? `<Focus>${fpU.get(f.focus)}</Focus>` : '') +
       `<FixtureID>${xq(f.fid || '')}</FixtureID>${Number.isFinite(fidN) ? `<FixtureIDNumeric>${fidN}</FixtureIDNumeric>` : ''}<UnitNumber>${parseInt(f.unit, 10) || 0}</UnitNumber>` +
       `<Addresses>${abs ? `<Address break="0">${abs}</Address>` : ''}</Addresses><CustomCommands/></Fixture>`;
   };
@@ -6096,7 +6116,7 @@ async function exportMVR() {
 <GeneralSceneDescription verMajor="1" verMinor="5" provider="OPlanFeu" providerVersion="1">
 <UserData><Data provider="OPlanFeu" ver="1"/></UserData>
 <Scene><AUXData>${[...posU].map(([n, u]) => `<Position name="${xq(n)}" uuid="${u}"/>`).join('')}</AUXData>
-<Layers>${[...layers].map(([n, fx]) => `<Layer name="${xq(n)}" uuid="${newUuid()}"><ChildList>${fx.map(o => o.geo ? stXml(o) : fxXml(o)).join('')}</ChildList></Layer>`).join('\n')}</Layers></Scene>
+<Layers>${[...layers].map(([n, fx]) => `<Layer name="${xq(n)}" uuid="${newUuid()}"><ChildList>${fx.map(o => o.kind === 'FocusPoint' ? fpXml(o) : o.geo ? stXml(o) : fxXml(o)).join('')}</ChildList></Layer>`).join('\n')}</Layers></Scene>
 </GeneralSceneDescription>`;
   files.unshift(['GeneralSceneDescription.xml', new TextEncoder().encode(xml)]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(zipStore(files)); a.download = slug(d.meta.titre) + '.mvr';
@@ -6115,6 +6135,380 @@ const loadThree = () => threeP || (threeP = (window.THREE ? Promise.resolve() : 
   .then(() => Promise.all([window.THREE.TDSLoader ? null : addScript(TDS_URL).catch(() => addScript(UNPKG(TDS_URL))).catch(() => null), window.THREE.GLTFLoader ? null : addScript(GLTF_URL).catch(() => addScript(UNPKG(GLTF_URL))).catch(() => null)]))   // sans chargeurs : formes simples
   .catch(e => { threeP = null; throw e; }));
 function v3Stop() { V3.running = false; cancelAnimationFrame(V3.raf); if (V3.ro) V3.ro.disconnect(); if (V3.renderer) { V3.renderer.dispose(); V3.renderer.forceContextLoss && V3.renderer.forceContextLoss(); } V3.renderer = null; }
+// ───────────── construire un show : structures et objets générés, accroche des projecteurs, focus ─────────────
+// structures générées : une clé « gen:type:longueur:largeur:hauteur » (mm) tient lieu de fichier 3D ; la forme est
+// dessinée par l'appli (3D, plan, export MVR en .3ds). Ponts et tubes : centrés, le long de X ; objets posés : base au sol.
+const GEN = {
+  box30: { kind: 'Truss', layer: 'Structure', l: 3000, w: 290, h: 290, z: 6 },
+  box40: { kind: 'Truss', layer: 'Structure', l: 3000, w: 390, h: 390, z: 6 },
+  tri30: { kind: 'Truss', layer: 'Structure', l: 3000, w: 290, h: 260, z: 6 },
+  tri40: { kind: 'Truss', layer: 'Structure', l: 3000, w: 390, h: 340, z: 6 },
+  pipe: { kind: 'Truss', layer: 'Structure', l: 6000, w: 48, h: 48, z: 6 },
+  tower: { kind: 'Truss', layer: 'Structure', l: 4000, w: 290, h: 290, z: 2, vert: true },
+  stand: { kind: 'Support', layer: 'Structure', l: 3500, w: 1600, h: 1600, z: 0, base: true },
+  riser: { kind: 'SceneObject', layer: 'Décor', l: 2000, w: 1000, h: 400, z: 0, base: true },
+  block: { kind: 'SceneObject', layer: 'Décor', l: 1000, w: 1000, h: 1000, z: 0, base: true },
+  screen: { kind: 'VideoScreen', layer: 'Décor', l: 4000, w: 40, h: 2250, z: 1, base: true },
+  cyl: { kind: 'SceneObject', layer: 'Décor', l: 600, w: 600, h: 2000, z: 0, base: true },
+};
+const GEN_TRUSS = ['box30', 'box40', 'tri30', 'tri40', 'pipe', 'tower', 'stand'];
+const genKey = g => `gen:${g.type}:${Math.round(g.l)}:${Math.round(g.w)}:${Math.round(g.h)}`;
+const genKeys = () => [...new Set((state.d.structures || []).flatMap(o => (o.geo || []).map(g => g.f)).filter(f => /^gen:/.test(f)))].sort();
+function genObj(T, key) {   // la forme, en millimètres
+  const [, type, l, w, h] = key.split(':'), L = +l, W = +w, H = +h, root = new T.Group();
+  const mesh = geo => { const m = new T.Mesh(geo, new T.MeshStandardMaterial()); root.add(m); return m; };
+  const tube = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), len = A.distanceTo(B); if (len < 1) return;
+    const m = mesh(new T.CylinderGeometry(r, r, len, 8)); m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize()); };
+  const box = (sx, sy, sz, x, y, z) => { const m = mesh(new T.BoxGeometry(sx, sy, sz)); m.position.set(x, y, z); };
+  if (type === 'pipe') tube([-L / 2, 0, 0], [L / 2, 0, 0], 24);
+  else if (/^box|^tower/.test(type) || /^tri/.test(type)) {
+    const a = W / 2 - 24, tri = /^tri/.test(type), b = H / 2 - 24;
+    // membrures : carré (4) ou triangle (2 en bas, 1 en haut)
+    const C = tri ? [[-a, -H / 3], [a, -H / 3], [0, 2 * H / 3 - 24]] : [[-a, -b], [a, -b], [a, b], [-a, b]];
+    C.forEach(([y, z]) => tube([-L / 2, y, z], [L / 2, y, z], 24));
+    const faces = C.map((c, i) => [c, C[(i + 1) % C.length]]), s = Math.max(250, W), n = Math.max(1, Math.round(L / s)), st = L / n;
+    for (const [p, q] of faces) for (let i = 0; i < n; i++) { const x0 = -L / 2 + i * st, x1 = x0 + st; tube([x0, ...(i % 2 ? q : p)], [x1, ...(i % 2 ? p : q)], 10); }
+    for (const x of [-L / 2, L / 2]) for (const [p, q] of faces) tube([x, ...p], [x, ...q], 12);   // cadres des bouts
+  } else if (type === 'stand') {
+    tube([0, 0, 0], [0, 0, L], 25);
+    for (let i = 0; i < 3; i++) { const t2 = i * 2 * Math.PI / 3; tube([0, 0, 700], [Math.cos(t2) * W / 2, Math.sin(t2) * W / 2, 0], 14); }
+  } else if (type === 'cyl') { const m = mesh(new T.CylinderGeometry(L / 2, L / 2, H, 24)); m.rotation.x = Math.PI / 2; m.position.z = H / 2; }
+  else box(L, W, H, 0, 0, H / 2);   // praticable, boîte, écran
+  return root;
+}
+// orientation d'une structure générée : tournée de rz autour de Z ; debout (tour, tube vertical) : X vers le haut
+function stMatrixOf(o) {
+  const rz = (+o.rz || 0) * Math.PI / 180, c = Math.cos(rz), s = Math.sin(rz), v = !!o.vert;
+  const col = (x, y, z) => [c * x - s * y, s * x + c * y, z].map(q => +q.toFixed(6));
+  const e1 = v ? [0, 0, 1] : [1, 0, 0], e2 = [0, 1, 0], e3 = v ? [-1, 0, 0] : [0, 0, 1];
+  return [...col(...e1), ...col(...e2), ...col(...e3), o.x * 1000, o.y * 1000, o.z * 1000].map(q => Math.round(q * 10) / 10 === q ? q : +q.toFixed(4));
+}
+const stRz = o => Math.round(Math.atan2(o.m[1], o.m[0]) * 180 / Math.PI * 10) / 10;
+function stSetRz(o, deg) {   // tourner autour de Z (son origine) ; une structure générée garde ses réglages
+  if (o.gen) { o.rz = deg; o.m = stMatrixOf(o); return; }
+  const d = (deg - stRz(o)) * Math.PI / 180, c = Math.cos(d), s = Math.sin(d), m = o.m;
+  for (const k of [0, 3, 6]) { const x = m[k], y = m[k + 1]; m[k] = +(c * x - s * y).toFixed(6); m[k + 1] = +(s * x + c * y).toFixed(6); }
+}
+function stAdd(type, P = {}) {   // nouvelle structure ou nouvel objet
+  const G = GEN[type], d = state.d, n = (P.name || '').trim() || nextName(t('gen_' + type));
+  const o = { uid: newUuid(), kind: G.kind, name: n, layer: P.layer || G.layer, x: +P.x || 0, y: +P.y || 0, z: Number.isFinite(P.z) ? P.z : G.z, rz: +P.rz || 0, vert: !!G.vert,
+    gen: { type, l: +P.l || G.l, w: +P.w || G.w, h: +P.h || G.h } };
+  if (G.vert && !Number.isFinite(P.z)) o.z = o.gen.l / 2000;
+  o.geo = [{ f: genKey({ type, ...o.gen }), m: IDENT.slice() }]; o.m = stMatrixOf(o);
+  d.structures = d.structures || []; d.structures.push(o); touch(); return o;
+}
+function nextName(base) { const S = new Set([...(state.d.structures || []).map(o => o.name), ...state.d.fixtures.map(f => f.position)]); let i = 1; while (S.has(`${base} ${i}`)) i++; return `${base} ${i}`; }
+function stSetGen(o, patch) { Object.assign(o.gen, patch); if ('vert' in patch) { o.vert = !!patch.vert; delete o.gen.vert; } o.geo = [{ f: genKey({ type: o.gen.type, ...o.gen }), m: IDENT.slice() }]; o.m = stMatrixOf(o); touch(); }
+function stDelete(o) {
+  const d = state.d; d.structures = d.structures.filter(x => x !== o);
+  if (o.kind === 'FocusPoint') d.fixtures.forEach(f => { if (f.focus === o.uid) { delete f.focus; if (f.purpose === o.name) f.purpose = ''; } });
+  touch();
+}
+function stDuplicate(o) {
+  const c = JSON.parse(JSON.stringify(o)); c.uid = newUuid(); delete c.bar; delete c.grp; c.name = nextName((o.name || '').replace(/\s+\d+$/, '') || t('gen_block'));
+  const off = o.kind === 'FocusPoint' ? 1 : .5; c.x = +(c.x + off).toFixed(3); c.m[9] += off * 1000; state.d.structures.push(c); touch(); return c;
+}
+// ── 3DS (export MVR) : une forme générée devient un fichier .3ds que WYSIWYG et les autres lisent
+function write3ds(T, root) {
+  root.updateMatrixWorld(true); const objs = [];
+  root.traverse(m => { if (!m.isMesh) return; let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(m.matrixWorld); const p = g.attributes.position.array; if (p.length / 3 <= 65532) objs.push(p); });
+  const enc = new TextEncoder(), chunk = (id, ...parts) => { const len = 6 + parts.reduce((a, b) => a + b.byteLength, 0), h = new DataView(new ArrayBuffer(6)); h.setUint16(0, id, true); h.setUint32(2, len, true); return new Uint8Array(cat([new Uint8Array(h.buffer), ...parts.map(x => new Uint8Array(x.buffer || x))])); };
+  const cat = arrs => { const n = arrs.reduce((a, b) => a + b.length, 0), out = new Uint8Array(n); let o = 0; for (const a of arrs) { out.set(a, o); o += a.length; } return out; };
+  const u32 = v => { const b = new DataView(new ArrayBuffer(4)); b.setUint32(0, v, true); return new Uint8Array(b.buffer); };
+  const objChunks = objs.map((p, i) => {
+    const nv = p.length / 3, vb = new DataView(new ArrayBuffer(2 + nv * 12)); vb.setUint16(0, nv, true); for (let k = 0; k < p.length; k++) vb.setFloat32(2 + k * 4, p[k], true);
+    const nf = nv / 3, fb = new DataView(new ArrayBuffer(2 + nf * 8)); fb.setUint16(0, nf, true); for (let k = 0; k < nf; k++) { fb.setUint16(2 + k * 8, k * 3, true); fb.setUint16(4 + k * 8, k * 3 + 1, true); fb.setUint16(6 + k * 8, k * 3 + 2, true); fb.setUint16(8 + k * 8, 0, true); }
+    return chunk(0x4000, enc.encode('m' + i + '\0'), chunk(0x4100, chunk(0x4110, new Uint8Array(vb.buffer)), chunk(0x4120, new Uint8Array(fb.buffer))));
+  });
+  return chunk(0x4D4D, chunk(0x0002, u32(3)), chunk(0x3D3D, chunk(0x3D3E, u32(3)), ...objChunks));
+}
+// ── accrocher des projecteurs sur une structure : répartis le long de son grand axe, sous elle (debout : sur sa face avant)
+function stFrame(o) {   // grand axe, étendue et point d'accroche d'une structure, d'après sa forme
+  const P = stPts(o); if (!P.length) return null;
+  const mn = [0, 1, 2].map(i => Math.min(...P.map(p => p[i]))), mx = [0, 1, 2].map(i => Math.max(...P.map(p => p[i]))), ext = mx.map((v, i) => v - mn[i]);
+  const ax = ext[2] > ext[0] && ext[2] > ext[1] ? 2 : ext[0] >= ext[1] ? 0 : 1, c = mn.map((v, i) => (v + mx[i]) / 2);
+  // structure générée : sa longueur exacte (sans l'épaisseur des cadres des bouts)
+  if (o.gen && GEN_TRUSS.includes(o.gen.type) && ax !== 2) return { ax, a0: c[ax] - o.gen.l / 2000, a1: c[ax] + o.gen.l / 2000, c, bottom: mn[2], front: mn[1] };
+  return { ax, a0: mn[ax], a1: mx[ax], c, bottom: mn[2], front: mn[1] };
+}
+function hangFixtures(o, Q) {
+  const d = state.d, F = stFrame(o); if (!F || !Q.type || !(Q.n > 0)) return [];
+  const pos = (Q.position || '').trim() || o.name || nextName(t('newPoint')), ty = d.types[Q.type] || {}, modes = Object.keys(ty.modes || {});
+  const mode = ty.modeSel !== undefined && ty.modeSel in (ty.modes || {}) ? ty.modeSel : modes[0] || '';
+  const len = F.a1 - F.a0, mar = Math.min(Number.isFinite(Q.margin) ? Q.margin : .3, len / 2), step = Q.step > 0 ? Q.step : Q.n > 1 ? (len - 2 * mar) / (Q.n - 1) : 0;
+  const start = Q.step > 0 ? F.c[F.ax] - step * (Q.n - 1) / 2 : Q.n > 1 ? F.a0 + mar : F.c[F.ax];
+  const used = new Set(d.fixtures.map(f => String(f.fid))); let fid = Q.fid > 0 ? +Q.fid : Math.max(0, ...d.fixtures.map(f => parseInt(f.fid, 10)).filter(Number.isFinite)) + 1;
+  const out = [];
+  for (let i = 0; i < Q.n; i++) {
+    while (used.has(String(fid))) fid++;
+    const p = F.c.slice(); p[F.ax] = start + i * step;
+    if (F.ax === 2) p[1] = F.front - .1; else p[2] = Q.top ? F.bottom + (F.c[2] - F.bottom) * 2 + .05 : F.bottom;
+    const [x, y, z] = p.map(v => Math.round(v * 1000) / 1000), m = Q.top ? [1, 0, 0, 0, -1, 0, 0, 0, -1] : [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    const f = { uid: newUuid(), fid: String(fid++), unit: '', name: '', type: Q.type, mode, univ: null, addr: null, nch: (ty.modes || {})[mode] || 0, layer: pos, position: pos, purpose: '', gel: '', acc: '', notes: '', color: '', x, y, z, m: [...m, x * 1000, y * 1000, z * 1000] };
+    used.add(f.fid); d.fixtures.push(f); out.push(f);
+  }
+  o.bar = pos; barPoint(pos); touch(); return out;
+}
+// types proposés pour accrocher : ceux du show, la bibliothèque GDTF du navigateur, le parc du lieu, les familles génériques
+async function hangTypeChoices() {
+  const d = state.d, lib = await libAll();
+  return {
+    show: Object.keys(d.types).sort((a, b) => natCmp(typeName(a), typeName(b))).map(k => ['show:' + k, typeName(k)]),
+    gdtf: lib.filter(r => !Object.values(d.types).some(ty => ty.gdtf === r.fileName)).sort((a, b) => natCmp(a.maker + a.name, b.maker + b.name)).map(r => ['gdtf:' + r.key, `${r.maker} ${r.name}`]),
+    parc: parcList().filter(p => p.name).map(p => ['parc:' + (p.id || p.name), [p.maker, p.name].filter(Boolean).join(' ')]),
+    fam: SHAPE_KINDS.filter(k => k !== 'fog').map(k => ['fam:' + k, t('genFam', t('sh_' + k))]),
+  };
+}
+async function hangTypeKey(v) {   // la valeur choisie → un type du show (créé au besoin)
+  const d = state.d, [src, ...rest] = v.split(':'), id = rest.join(':');
+  if (src === 'show') return id;
+  if (src === 'gdtf') {
+    const r = (await libAll()).find(x => x.key === id); if (!r) return null;
+    if (!d.types[r.fileName]) { const g = await parseGdtf(fromB64(r.b64)); d.types[r.fileName] = { name: g.name || r.name, maker: g.maker || r.maker, gdtf: r.fileName, gdtfData: g.b64, gdtfInfo: g.info || null, modes: g.modes || {}, weight: g.weight, power: g.power, stock: null }; }
+    return r.fileName;
+  }
+  if (src === 'parc') {
+    const p = parcList().find(x => (x.id || x.name) === id); if (!p) return null; const k = 'parc:' + [p.maker, p.name].filter(Boolean).join(' ');
+    if (!d.types[k]) d.types[k] = { name: p.name, maker: p.maker || '', gdtf: '', modes: {}, weight: +p.weight || null, power: +p.power || null, stock: null, ...(p.family ? { shape: p.family } : {}) };
+    return k;
+  }
+  const k = 'gen:' + id;
+  if (!d.types[k]) d.types[k] = { name: t('genFam', t('sh_' + id)), maker: '', gdtf: '', modes: ['par', 'decoupe', 'pc', 'blinder'].includes(id) ? { Dimmer: 1 } : {}, weight: null, power: { par: 1000, decoupe: 750, pc: 1000, blinder: 2600, lyre: 600, ledpar: 150, barre: 200, strobe: 1500, video: 400, cube: null }[id] || null, stock: null, shape: id };
+  return k;
+}
+// ── focus : points de focus nommés (FocusPoint du MVR) ou un point visé ; un projecteur traditionnel est tourné vers sa cible,
+// une lyre garde son corps et seul son faisceau vise
+const focusPts = () => (state.d.structures || []).filter(o => o.kind === 'FocusPoint');
+const isMover = f => { const ty = state.d.types[f.type] || {}; return typeFam(ty) === 'lyre' || /spot|wash|beam|moving|lyre|\bmh\b|robe|mac\s|sharpy|b-?eye/i.test(ty.name || ''); };
+function fixTarget(f) {
+  if (f.focus) { const p = focusPts().find(o => o.uid === f.focus); if (p) return [p.x, p.y, p.z]; }
+  return Array.isArray(f.aim) && f.aim.length === 3 ? f.aim : null;
+}
+function aimFixture(f) {   // projecteur fixe : matrice tournée pour que son axe (-Z) passe par la cible
+  const T = fixTarget(f); if (!T || isMover(f) || ![f.x, f.y, f.z].every(Number.isFinite)) return;
+  let dx = T[0] - f.x, dy = T[1] - f.y, dz = T[2] - f.z; const n = Math.hypot(dx, dy, dz); if (n < .01) return; dx /= n; dy /= n; dz /= n;
+  const tilt = Math.acos(Math.max(-1, Math.min(1, -dz))), pan = Math.hypot(dx, dy) < 1e-6 ? 0 : Math.atan2(-dx, dy);
+  const cp = Math.cos(pan), sp = Math.sin(pan), ct = Math.cos(tilt), st = Math.sin(tilt), r = v => +v.toFixed(6);
+  // R = Rz(pan)·Rx(tilt), par colonnes
+  f.m = [r(cp), r(sp), 0, r(-sp * ct), r(cp * ct), r(st), r(sp * st), r(-cp * st), r(ct), f.x * 1000, f.y * 1000, f.z * 1000];
+}
+function focusRefresh() { state.d.fixtures.forEach(f => { if (f.focus || f.aim) aimFixture(f); }); }
+function setFocus(list, P) {   // P : { focus: uid } ou { aim: [x, y, z] } ou null (effacer)
+  const fp = P && P.focus && focusPts().find(o => o.uid === P.focus);
+  for (const f of list) {
+    delete f.focus; delete f.aim;
+    if (fp) { f.focus = fp.uid; f.purpose = fp.name; } else if (P && P.aim) { f.aim = P.aim.map(v => Math.round(v * 1000) / 1000); if (focusPts().some(o => o.name === f.purpose)) f.purpose = ''; }
+    else if (focusPts().some(o => o.name === f.purpose)) f.purpose = '';
+    aimFixture(f);
+  }
+  touch();
+}
+function focusAdd(P = {}) {
+  const o = { uid: newUuid(), kind: 'FocusPoint', name: (P.name || '').trim() || nextName(t('fpBase')), layer: 'Focus', x: +P.x || 0, y: +P.y || 0, z: +P.z || 0, geo: [] };
+  o.m = [1, 0, 0, 0, 1, 0, 0, 0, 1, o.x * 1000, o.y * 1000, o.z * 1000]; state.d.structures = state.d.structures || []; state.d.structures.push(o); touch(); return o;
+}
+// placer une structure ou un point de focus : son origine (centre d'un pont, pied d'un objet posé) ; les projecteurs visés suivent
+function objSetPos(o, P) {
+  const v = ['x', 'y', 'z'].map(k => Number.isFinite(P[k]) ? P[k] - o[k] : 0); if (!v.some(Boolean)) return;
+  barShiftBy(null, ...v, [o]); if (o.kind === 'FocusPoint') focusRefresh(); touch();
+}
+// ── menu d'une structure, d'un objet ou d'un point de focus (Alt + clic, 3D ou plan)
+function objMenu(o, cx, cy, onAxis) {
+  closeRackMenu();
+  const m = document.createElement('div'); m.id = 'rkMenu'; m.className = 'rkmenu noprint'; m.setAttribute('role', 'menu');
+  const fp = o.kind === 'FocusPoint', G = o.gen, c = [o.x, o.y, o.z], r2 = v => Math.round(v * 100) / 100;
+  const nAim = fp ? state.d.fixtures.filter(f => f.focus === o.uid).length : 0, truss = !fp && (o.kind === 'Truss' || o.kind === 'Support' || (G && GEN_TRUSS.includes(G.type)));
+  m.style.width = '290px';
+  m.innerHTML = `<div class="rkmh" style="display:block"><input class="c box" data-obn value="${esc(o.name || '')}" style="width:100%;box-sizing:border-box;font-weight:600;font:inherit;font-weight:600;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"><small style="display:block;margin-top:3px;color:var(--muted)">${esc(fp ? t('fpKind', nAim) : [G ? t('gen_' + G.type) : o.kind, o.layer].filter(Boolean).join(' · '))}</small></div>
+<div class="rkmrow"><label>${esc(t('bmX'))}<input data-obp="x" inputmode="decimal" value="${esc(r2(c[0]))}"></label><label>${esc(t('bmY'))}<input data-obp="y" inputmode="decimal" value="${esc(r2(c[1]))}"></label><label>${esc(t(fp ? 'bmZ' : 'bmH'))}<input data-obp="z" inputmode="decimal" value="${esc(r2(c[2]))}"></label></div>
+${fp ? '' : `<div class="rkmrow"><label>${esc(t('obRz'))}<input data-obrz inputmode="decimal" value="${esc(o.gen ? +o.rz || 0 : stRz(o))}"></label>${G ? `<label>${esc(t(G.type === 'tower' || G.type === 'stand' || o.vert ? 'obLenV' : 'obLen'))}<input data-obg="l" inputmode="decimal" value="${esc(G.l / 1000)}"></label>` : ''}${G && !GEN_TRUSS.includes(G.type) ? `<label>${esc(t('obW'))}<input data-obg="w" inputmode="decimal" value="${esc(G.w / 1000)}"></label><label>${esc(t('obH'))}<input data-obg="h" inputmode="decimal" value="${esc(G.h / 1000)}"></label>` : ''}</div>
+${G && ['box30', 'box40', 'tri30', 'tri40', 'pipe', 'tower'].includes(G.type) ? `<label class="bmfx"><input type="checkbox" data-obvert${o.vert ? ' checked' : ''}> ${esc(t('obVert'))}</label>` : ''}`}
+${onAxis ? `<div class="bmsec">${esc(t('bmAxis'))}</div>${['x', 'y', 'z'].map(a => `<button type="button" data-obax="${a}" class="ax-${a}"><span>${{ x: '↔', y: '⤢', z: '↕' }[a]}</span>${esc(t('rkmMove', a.toUpperCase()))}</button>`).join('')}` : ''}
+${truss ? `<button type="button" data-obhang><span>＋</span>${esc(t('obHang'))}</button>` : ''}
+<button type="button" data-obdup><span>⧉</span>${esc(t('obDup'))}</button><button type="button" data-obdel class="danger"><span>×</span>${esc(t('obDel'))}</button>`;
+  (document.querySelector('dialog[open]') || document.body).appendChild(m);
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, cx + 6)) + 'px'; m.style.top = Math.max(6, Math.min(window.innerHeight - h - 6, cy + 6)) + 'px';
+  const again = k => { objMenu(o, cx, cy, onAxis); const b = k && document.querySelector(`#rkMenu ${k}`); if (b) { b.focus(); b.select && b.select(); } };
+  const num = v => parseFloat(String(v).replace(',', '.'));
+  m.addEventListener('change', e => {
+    const T2 = e.target;
+    if (T2.hasAttribute('data-obn')) { const v = T2.value.trim(); if (v) { if (fp) state.d.fixtures.forEach(f => { if (f.focus === o.uid) f.purpose = v; }); o.name = v; touch(); rackRefresh(); } again('[data-obn]'); return; }
+    if (T2.dataset.obp) { const v = num(T2.value); if (Number.isFinite(v)) { objSetPos(o, { [T2.dataset.obp]: v }); rackRefresh(); } again(`[data-obp="${T2.dataset.obp}"]`); return; }
+    if (T2.hasAttribute('data-obrz')) { const v = num(T2.value); if (Number.isFinite(v)) { stSetRz(o, v); touch(); rackRefresh(); } again('[data-obrz]'); return; }
+    if (T2.dataset.obg) { const v = num(T2.value); if (v > 0) { stSetGen(o, { [T2.dataset.obg]: v * 1000 }); rackRefresh(); } again(`[data-obg="${T2.dataset.obg}"]`); return; }
+    if (T2.hasAttribute('data-obvert')) { stSetGen(o, { vert: T2.checked }); if (T2.checked && o.z < o.gen.l / 2000) { o.z = o.gen.l / 2000; o.m = stMatrixOf(o); } rackRefresh(); again(); }
+  });
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.obax) { closeRackMenu(); onAxis(b.dataset.obax); return; }
+    if (b.hasAttribute('data-obhang')) { closeRackMenu(); hangDialog(o); return; }
+    if (b.hasAttribute('data-obdup')) { const c2 = stDuplicate(o); rackRefresh(); objMenu(c2, cx, cy, onAxis && (ax => onAxis(ax, c2))); return; }
+    if (b.hasAttribute('data-obdel')) { if (!confirm(t('obDelAsk', o.name || o.kind))) return; closeRackMenu(); stDelete(o); rackRefresh(); }
+  });
+}
+// ── fenêtres : ajouter une structure ou un objet, accrocher des projecteurs, importer d'un autre show
+function bdDialog(html) {
+  const old = document.getElementById('bdDlg'); if (old) old.remove();
+  const dlg = document.createElement('dialog'); dlg.id = 'bdDlg'; dlg.className = 'syncfg'; dlg.innerHTML = html; document.body.appendChild(dlg);
+  dlg.addEventListener('close', () => dlg.remove()); dlg.addEventListener('click', e => { if (e.target.closest('[data-bdx]')) dlg.close(); }); dlg.showModal(); return dlg;
+}
+const bdHead = h => `<div class="bkhead"><h2>${esc(h)}</h2><button type="button" class="iconbtn" data-bdx aria-label="${esc(t('close'))}">✕</button></div>`;
+function addDialog(type0) {
+  const st = { type: type0 || 'box30' };
+  const dlg = bdDialog(bdHead(t('addT')) + `<div class="syncfgbody"><p class="hint2">${esc(t('addHint'))}</p><div data-addb></div></div>`);
+  const draw = () => {
+    const G = GEN[st.type], vertical = G.vert || st.type === 'stand';
+    dlg.querySelector('[data-addb]').innerHTML = `<div class="addgrid">${[['addTruss', GEN_TRUSS], ['addObj', ['riser', 'block', 'screen', 'cyl']]].map(([h, ks]) => `<div><div class="bmsec">${esc(t(h))}</div>${ks.map(k => `<button type="button" class="pvchip${k === st.type ? ' on' : ''}" data-addt="${k}">${esc(t('gen_' + k))}</button>`).join(' ')}</div>`).join('')}
+<div><div class="bmsec">${esc(t('addFocus'))}</div><button type="button" class="pvchip${st.type === 'focus' ? ' on' : ''}" data-addt="focus">${esc(t('fpBase'))}</button></div></div>
+<div class="cgrid" style="margin:12px 0">${st.type === 'focus' ? `<label class="cf"><span>${esc(t('libName'))}</span><input class="c box" data-ad="name" placeholder="${esc(nextName(t('fpBase')))}" style="width:12em"></label>`
+  : `<label class="cf"><span>${esc(t('libName'))}</span><input class="c box" data-ad="name" placeholder="${esc(nextName(t('gen_' + st.type)))}" style="width:12em"></label>
+<label class="cf"><span>${esc(t(vertical ? 'obLenV' : 'obLen'))}</span><input class="c box" data-ad="l" inputmode="decimal" value="${G.l / 1000}" style="width:5em"></label>
+${GEN_TRUSS.includes(st.type) ? '' : `<label class="cf"><span>${esc(t('obW'))}</span><input class="c box" data-ad="w" inputmode="decimal" value="${G.w / 1000}" style="width:5em"></label><label class="cf"><span>${esc(t('obH'))}</span><input class="c box" data-ad="h" inputmode="decimal" value="${G.h / 1000}" style="width:5em"></label>`}`}
+<label class="cf"><span>X (m)</span><input class="c box" data-ad="x" inputmode="decimal" value="0" style="width:5em"></label><label class="cf"><span>Y (m)</span><input class="c box" data-ad="y" inputmode="decimal" value="0" style="width:5em"></label>
+<label class="cf"><span>${esc(t(st.type === 'focus' ? 'bmZ' : G.base ? 'addZBase' : 'addZ'))}</span><input class="c box" data-ad="z" inputmode="decimal" value="${st.type === 'focus' ? 0 : G.vert ? '' : G.z}" placeholder="${G && G.vert ? esc(t('addAuto')) : ''}" style="width:5em"></label>
+${st.type === 'focus' ? '' : `<label class="cf"><span>${esc(t('obRz'))}</span><input class="c box" data-ad="rz" inputmode="decimal" value="0" style="width:5em"></label>`}</div>
+<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;flex-wrap:wrap"><span class="hint2" style="margin-inline-end:auto">${esc(t(state.tab === 'v3d' ? 'addClickHint' : 'addTypedHint'))}</span>
+${state.tab === 'v3d' ? `<button type="button" class="minibtn" data-adclick>${esc(t('addClick'))}</button>` : ''}<button type="button" class="minibtn primary" data-adok>${esc(t('addOk'))}</button></div>`;
+  };
+  draw();
+  const vals = () => { const v = {}; dlg.querySelectorAll('[data-ad]').forEach(i => { const k = i.dataset.ad, s = i.value.trim(); v[k] = k === 'name' ? s : s === '' ? NaN : parseFloat(s.replace(',', '.')); }); return v; };
+  const make = (V, at) => {
+    const P = { ...V, ...(at || {}) }; if (st.type === 'focus') return focusAdd(P);
+    return stAdd(st.type, { name: P.name, x: P.x, y: P.y, z: Number.isFinite(P.z) ? P.z : undefined, rz: P.rz, l: P.l * 1000, w: P.w * 1000, h: P.h * 1000 });
+  };
+  dlg.addEventListener('click', e => {
+    const b = e.target.closest('[data-addt]'); if (b) { st.type = b.dataset.addt; draw(); return; }
+    if (e.target.closest('[data-adok]')) { const o = make(vals()); dlg.close(); rackRefresh(); return o; }
+    if (e.target.closest('[data-adclick]')) { const V = vals(); dlg.close(); BUILD.place = { label: st.type === 'focus' ? t('fpBase') : t('gen_' + st.type), make: at => make(V, { ...at, ...(st.type !== 'focus' && Number.isFinite(V.z) ? { z: V.z } : {}), ...(st.type === 'focus' ? { z: at.z } : {}) }) }; buildBar(); }
+  });
+}
+async function hangDialog(o) {
+  await ensurePlanGeo();   // la forme de la structure : son grand axe et sa longueur
+  const C = await hangTypeChoices(), F = stFrame(o), len = F ? Math.round((F.a1 - F.a0) * 100) / 100 : 0;
+  const og = (lab, L) => L.length ? `<optgroup label="${esc(lab)}">${L.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('')}</optgroup>` : '';
+  const nextFid = Math.max(0, ...state.d.fixtures.map(f => parseInt(f.fid, 10)).filter(Number.isFinite)) + 1;
+  const dlg = bdDialog(bdHead(t('hangT', o.name || '')) + `<div class="syncfgbody"><p class="hint2">${esc(t('hangHint', fmtNum(len)))}</p>
+<div class="cgrid" style="margin:10px 0"><label class="cf"><span>${esc(t('cType'))}</span><select class="c box" data-hg="type" style="max-width:22em">${og(t('hangShow'), C.show)}${og(t('hangGdtf'), C.gdtf)}${og(t('hangParc'), C.parc)}${og(t('hangFam'), C.fam)}</select></label>
+<label class="cf"><span>${esc(t('hangN'))}</span><input class="c box" data-hg="n" inputmode="numeric" value="4" style="width:4em"></label>
+<label class="cf"><span>${esc(t('hangStep'))}</span><input class="c box" data-hg="step" inputmode="decimal" placeholder="${esc(t('hangAuto'))}" style="width:6em"></label>
+<label class="cf"><span>${esc(t('hangMargin'))}</span><input class="c box" data-hg="margin" inputmode="decimal" value="0.3" style="width:5em"></label>
+<label class="cf"><span>${esc(t('cPosition'))}</span><input class="c box" data-hg="position" value="${esc(o.bar || o.name || '')}" style="width:12em"></label>
+<label class="cf"><span>${esc(t('hangFid'))}</span><input class="c box" data-hg="fid" inputmode="numeric" value="${nextFid}" style="width:5em"></label>
+<label class="cf"><span>${esc(t('hangSide'))}</span><select class="c box" data-hg="top"><option value="">${esc(t('hangUnder'))}</option><option value="1">${esc(t('hangOver'))}</option></select></label></div>
+<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center"><span class="missing" data-hgerr style="margin-inline-end:auto"></span><button type="button" class="minibtn" data-bdx>${esc(t('spCancel'))}</button><button type="button" class="minibtn primary" data-hgok>${esc(t('hangOk'))}</button></div></div>`);
+  dlg.addEventListener('click', async e => {
+    if (!e.target.closest('[data-hgok]')) return;
+    const v = k => dlg.querySelector(`[data-hg="${k}"]`).value.trim(), nb = k => parseFloat(v(k).replace(',', '.'));
+    const key = await hangTypeKey(v('type')); if (!key) { dlg.querySelector('[data-hgerr]').textContent = t('hangNoType'); return; }
+    const out = hangFixtures(o, { type: key, n: Math.max(1, Math.min(200, Math.round(nb('n')) || 1)), step: nb('step'), margin: nb('margin'), position: v('position'), fid: nb('fid'), top: !!v('top') });
+    dlg.close(); applyModes(key); render(); if (out.length) toast(t('hangDone', out.length, out[0].position));
+  });
+}
+function toast(msg) { let el = $('#toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast noprint'; document.body.appendChild(el); } el.textContent = msg; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+// ── barre « Construire » de la 3D : ajouter, poser en cliquant, régler le focus
+const BUILD = { place: null, focus: false, sel: new Set() };
+function buildBar() {
+  const el = $('#v3build'); if (!el) return;
+  const n = BUILD.sel.size;
+  el.innerHTML = BUILD.place ? `<b>${esc(t('placeT', BUILD.place.label))}</b> <span>${esc(t('placeHint'))}</span><button type="button" class="minibtn" data-bdcancel>${esc(t('spCancel'))}</button>`
+    : BUILD.focus ? `<b>${esc(t('focusT'))}</b> <span>${esc(n ? t('focusSel', n) : t('focusPick'))}</span>${n ? `<button type="button" class="minibtn" data-bdclearf>${esc(t('focusClear'))}</button><button type="button" class="minibtn" data-bdnone>${esc(t('focusNone'))}</button>` : ''}<button type="button" class="minibtn primary" data-bdend>${esc(t('focusEnd'))}</button>`
+    : '';
+  el.hidden = !BUILD.place && !BUILD.focus;
+  if (V3.markSel) V3.markSel();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-bdcancel],[data-bdclearf],[data-bdnone],[data-bdend],[data-bdadd],[data-bdfocus],[data-bdimport]'); if (!b || !state.d) return;
+  if (b.hasAttribute('data-bdcancel')) { BUILD.place = null; buildBar(); }
+  else if (b.hasAttribute('data-bdend')) { BUILD.focus = false; BUILD.sel.clear(); buildBar(); }
+  else if (b.hasAttribute('data-bdnone')) { BUILD.sel.clear(); buildBar(); }
+  else if (b.hasAttribute('data-bdclearf')) { setFocus(state.d.fixtures.filter(f => BUILD.sel.has(f.uid)), null); rackRefresh(); }
+  else if (b.hasAttribute('data-bdadd')) addDialog();
+  else if (b.hasAttribute('data-bdfocus')) { BUILD.focus = !BUILD.focus; BUILD.place = null; if (!BUILD.focus) BUILD.sel.clear(); buildBar(); }
+  else if (b.hasAttribute('data-bdimport')) importDialog();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && (BUILD.place || BUILD.focus) && state.tab === 'v3d' && !document.querySelector('dialog[open]')) { BUILD.place = null; BUILD.focus = false; BUILD.sel.clear(); buildBar(); } });
+// ── nouveau show : vide, ou avec la salle d'un show enregistré (ses structures, son lieu : points d'accroche, électricité, réseau)
+async function newShowDialog() {
+  const ds = (await DOSDB.listDos().catch(() => [])).sort((a, b) => b.updated - a.updated);
+  const dlg = bdDialog(bdHead(t('nsT')) + `<div class="syncfgbody"><p class="hint2">${esc(t('nsHint'))}</p>
+<div class="cgrid" style="margin:10px 0"><label class="cf"><span>${esc(t('nsTitle'))}</span><input class="c box" data-ns="titre" value="${esc(t('nsDefault'))}" style="width:16em"></label>
+<label class="cf"><span>${esc(t('nsFrom'))}</span><select class="c box" data-ns="from"><option value="">${esc(t('nsEmpty'))}</option>${ds.map(r => `<option value="${esc(r.id)}">${esc(t('nsVenueOf', r.titre || t('untitled')))}</option>`).join('')}</select></label></div>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="minibtn" data-bdx>${esc(t('spCancel'))}</button><button type="button" class="minibtn primary" data-nsok>${esc(t('nsOk'))}</button></div></div>`);
+  dlg.addEventListener('click', async e => {
+    if (!e.target.closest('[data-nsok]')) return;
+    const titre = dlg.querySelector('[data-ns="titre"]').value.trim() || t('nsDefault'), from = dlg.querySelector('[data-ns="from"]').value;
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre, source: '' })); d.meta.id = newUuid(); d.meta.imported = new Date().toISOString(); d.meshes = {};
+    if (from) {
+      const r = await DOSDB.getDos(from), S = r && r.d;
+      if (S) {
+        const keep = (S.structures || []).filter(o => o.kind !== 'FocusPoint'); d.structures = JSON.parse(JSON.stringify(keep)).map(o => { delete o.bar; return o; });
+        keep.forEach(o => (o.geo || []).forEach(g => { if (S.meshes && S.meshes[g.f]) d.meshes[g.f] = S.meshes[g.f]; }));
+        if (S.lieu) { const L = JSON.parse(JSON.stringify(S.lieu)); d.lieu = { ...d.lieu, ...L, points: [], lines: [], dmxLines: [] }; ensureLieu(d); }
+        d.meta.lieu = S.meta.lieu || ''; d.meta.source = t('nsVenueOf', S.meta.titre || '');
+      }
+    }
+    dlg.close();
+    if (state.d) await saveDossier(state.d);
+    state.tab = 'v3d'; store.set('tab', 'v3d'); load(checkDossier(d));
+  });
+}
+// ── importer d'un autre show : positions (projecteurs, types, structures qui les portent, points d'accroche), structures, points de focus
+async function importDialog() {
+  const cur = state.d, ds = (await DOSDB.listDos().catch(() => [])).filter(r => r.id !== cur.meta.id).sort((a, b) => b.updated - a.updated);
+  const dlg = bdDialog(bdHead(t('imT')) + `<div class="syncfgbody"><p class="hint2">${esc(t('imHint'))}</p>
+${ds.length ? `<label class="cf" style="margin:8px 0"><span>${esc(t('imFrom'))}</span><select class="c box" data-imfrom><option value=""></option>${ds.map(r => `<option value="${esc(r.id)}">${esc((r.titre || t('untitled')) + ' · ' + t('shFx', r.nfx))}</option>`).join('')}</select></label>` : `<p class="hint2">${esc(t('imNone'))}</p>`}
+<div data-imb></div></div>`);
+  let S = null, parts = null;
+  dlg.addEventListener('change', async e => {
+    if (!e.target.hasAttribute('data-imfrom')) return;
+    const r = e.target.value && await DOSDB.getDos(e.target.value); S = r && r.d; if (!S) { dlg.querySelector('[data-imb]').innerHTML = ''; return; }
+    // perches de l'autre show : on calcule chez lui quelles structures portent quelles positions
+    const keep = state.d; state.d = S; let map; try { map = new Map(barStructMap()); } finally { state.d = keep; }
+    const pos = [...new Set(S.fixtures.map(f => f.position).filter(Boolean))].sort(natCmp), byPos = new Map(pos.map(p => [p, [...map].filter(([, n]) => n === p).map(([o]) => o)]));
+    const used = new Set([...map.keys()]), layers = new Map(); (S.structures || []).filter(o => o.kind !== 'FocusPoint' && !used.has(o)).forEach(o => { const l = o.layer || '—'; if (!layers.has(l)) layers.set(l, []); layers.get(l).push(o); });
+    const fps = (S.structures || []).filter(o => o.kind === 'FocusPoint'), noPos = S.fixtures.filter(f => !f.position);
+    parts = { pos, byPos, layers, fps, noPos };
+    const row = (k, lab, sub) => `<label><input type="checkbox" data-imk="${esc(k)}"> <b>${esc(lab)}</b> <small>${esc(sub)}</small></label>`;
+    dlg.querySelector('[data-imb]').innerHTML = `<div class="lball" style="max-height:52vh">
+${pos.length ? `<div class="bmsec" style="padding:6px 10px">${esc(t('imPos'))}</div>${pos.map(p => row('p:' + p, p, [t('shFx', S.fixtures.filter(f => f.position === p).length), byPos.get(p).length ? t('imWithSt', byPos.get(p).length) : ''].filter(Boolean).join(' · '))).join('')}` : ''}
+${noPos.length ? row('nopos', t('imNoPos'), t('shFx', noPos.length)) : ''}
+${layers.size ? `<div class="bmsec" style="padding:6px 10px">${esc(t('imSt'))}</div>${[...layers].map(([l, L]) => row('l:' + l, l, t('imObjs', L.length))).join('')}` : ''}
+${fps.length ? `<div class="bmsec" style="padding:6px 10px">${esc(t('imFp'))}</div>${row('fps', t('imFpAll'), fps.map(o => o.name).join(', '))}` : ''}</div>
+<label class="bmfx" style="padding:8px 0"><input type="checkbox" data-imfid checked> ${esc(t('imRenum'))}</label>
+<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center"><span class="hint2" data-immsg style="margin-inline-end:auto"></span><button type="button" class="minibtn" data-bdx>${esc(t('spCancel'))}</button><button type="button" class="minibtn primary" data-imok>${esc(t('imOk'))}</button></div>`;
+  });
+  dlg.addEventListener('click', e => {
+    if (!e.target.closest('[data-imok]') || !S) return;
+    const on = new Set([...dlg.querySelectorAll('[data-imk]:checked')].map(i => i.dataset.imk)); if (!on.size) { dlg.querySelector('[data-immsg]').textContent = t('imPick'); return; }
+    const n = importFrom(S, parts, on, dlg.querySelector('[data-imfid]').checked);
+    dlg.close(); render(); toast(t('imDone', n.fx, n.st, n.fp));
+  });
+}
+function importFrom(S, P, on, renum) {
+  const d = state.d, cl = x => JSON.parse(JSON.stringify(x)), grpMap = new Map(), uidMap = new Map(), n = { fx: 0, st: 0, fp: 0 };
+  const takeSt = o => { const c = cl(o); c.uid = newUuid(); uidMap.set(o.uid, c.uid); if (c.grp) { if (!grpMap.has(c.grp)) grpMap.set(c.grp, uid()); c.grp = grpMap.get(c.grp); }
+    (c.geo || []).forEach(g => { if (S.meshes && S.meshes[g.f] && !(d.meshes || {})[g.f]) { d.meshes = d.meshes || {}; d.meshes[g.f] = S.meshes[g.f]; } }); d.structures.push(c); n[o.kind === 'FocusPoint' ? 'fp' : 'st']++; return c; };
+  d.structures = d.structures || [];
+  if (on.has('fps')) P.fps.forEach(takeSt);
+  for (const [l, L] of P.layers) if (on.has('l:' + l)) L.forEach(takeSt);
+  const fxIn = S.fixtures.filter(f => (f.position && on.has('p:' + f.position)) || (!f.position && on.has('nopos')));
+  for (const p of P.pos) if (on.has('p:' + p)) {
+    P.byPos.get(p).forEach(o => { const c = takeSt(o); c.bar = p; });
+    const pt = (S.lieu && S.lieu.points || []).find(q => q.name === p); if (pt && !d.lieu.points.some(q => q.name === p)) d.lieu.points.push({ ...cl(pt), id: uid() });
+  }
+  const used = new Set(d.fixtures.map(f => String(f.fid))); let next = Math.max(0, ...d.fixtures.map(f => parseInt(f.fid, 10)).filter(Number.isFinite)) + 1;
+  for (const f of fxIn) {
+    const c = cl(f); c.uid = newUuid(); delete c.dmxLine; delete c.circuit;
+    if (c.focus) { if (uidMap.has(c.focus)) c.focus = uidMap.get(c.focus); else delete c.focus; }
+    if (renum && c.fid && used.has(String(c.fid))) { while (used.has(String(next))) next++; c.fid = String(next++); }
+    used.add(String(c.fid));
+    if (!d.types[c.type] && S.types[c.type]) d.types[c.type] = cl(S.types[c.type]);
+    d.fixtures.push(c); n.fx++;
+    if (c.position) barPoint(c.position);
+  }
+  touch(); return n;
+}
 function renderV3() {
   const S = state.v3, o = (vals, cur, lab) => vals.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(lab(v))}</option>`).join('');
   const ck = k => `<label><input type="checkbox" data-v3="${k}"${S[k] ? ' checked' : ''}> ${esc(t('v3' + k[0].toUpperCase() + k.slice(1)))}</label>`;
@@ -6131,10 +6525,11 @@ ${ck('shapes')}${ck('labels')}${ck('points')}${ck('struct')}${ck('grid')}</div>
     cfgBox('3d:views', t('sbViews'), views3, cur ? cur.name : t('vwFree').replace(/^— | —$/g, ''), true),
     cfgBox('3d:draw', t('plDraw'), draw, t({ type: 'cType', layer: 'cLayer', position: 'cPos', univ: 'cUniv', circuit: 'cCirc', dmx: 'cDmx' }[S.color] || 'cType'), true),
     cfgBox('3d:elems', t('v3Elems'), P3.html, P3.sum))
-+ `<div class="plopts noprint">${['persp', 'top', 'front', 'side'].map(k => `<button type="button" class="minibtn" data-cam="${k}">${esc(t('v3' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('')}<span class="spacer"></span><button type="button" class="minibtn" id="v3png">${esc(t('v3Png'))}</button></div>
++ `<div class="plopts noprint">${['persp', 'top', 'front', 'side'].map(k => `<button type="button" class="minibtn" data-cam="${k}">${esc(t('v3' + k[0].toUpperCase() + k.slice(1)))}</button>`).join('')}<span class="spacer"></span><button type="button" class="minibtn primary" data-bdadd title="${esc(t('bdAddTip'))}">＋ ${esc(t('bdAdd'))}</button><button type="button" class="minibtn${BUILD.focus ? ' on' : ''}" data-bdfocus title="${esc(t('bdFocusTip'))}">◎ ${esc(t('bdFocus'))}</button><button type="button" class="minibtn" data-bdimport title="${esc(t('bdImportTip'))}">⇩ ${esc(t('bdImport'))}</button><button type="button" class="minibtn" id="v3png">${esc(t('v3Png'))}</button></div>
+<div id="v3build" class="v3build noprint" hidden></div>
 <div class="v3wrap${S.orient === 'portrait' ? ' port' : ''}" id="v3"><div class="v3msg">${esc(t('v3Load'))}</div></div>`;
   const fx = state.d.fixtures.filter(f => [f.x, f.y, f.z].every(Number.isFinite));
-  if (!fx.length) { $('#v3').innerHTML = `<div class="v3msg">${esc(t('v3NoXYZ'))}</div>`; return; }
+  V3.markSel = null; buildBar();   // la barre « Construire » (poser, focus) reste après un redessin
   loadThree().then(() => { if (state.tab === 'v3d' && $('#v3')) return buildV3(fx); }).catch(() => { const el = $('#v3'); if (el) el.innerHTML = `<div class="v3msg">${esc(t('v3Fail'))}</div>`; });
 }
 // formes par famille, dessinées en primitives : origine = point d'accroche, corps vers -z, faisceau vers -z
@@ -6313,10 +6708,12 @@ async function gdtfShape(T, key, ty, allowGeneric) {
   return pr;
 }
 async function meshFiles(T) {   // modèles 3ds des structures du MVR (millimètres)
-  const key = state.d.meta.imported + '|' + Object.keys(state.d.meshes || {}).length;
+  const gk = genKeys(), key = state.d.meta.imported + '|' + Object.keys(state.d.meshes || {}).length + '|' + gk.join(',');
   if (SHAPE_CACHE.has(key)) return SHAPE_CACHE.get(key);
   const pr = (async () => {
-    const out = new Map(); if (!T.TDSLoader) return out;
+    const out = new Map();
+    for (const k of gk) out.set(k, genObj(T, k));   // structures générées par l'appli
+    if (!T.TDSLoader) return out;
     for (const [fn, b64] of Object.entries(state.d.meshes || {})) {
       try { const o = new T.TDSLoader().parse(ab(await inflateB64(b64)), ''); if (!new T.Box3().setFromObject(o).isEmpty()) out.set(fn, o); } catch {}
     }
@@ -6480,16 +6877,20 @@ function buildV3Scene(fx) {
       const i0 = bs.k / Math.sqrt(nodes.length) * .13 * (bs.ba >= 45 ? .45 : 1), inv = new T.Matrix4();
       world.updateMatrixWorld(true); inv.copy(world.matrixWorld).invert();
       for (const nd of nodes.slice(0, 32)) {
-        const M = new T.Matrix4().multiplyMatrices(inv, nd.matrixWorld), apex = new T.Vector3().setFromMatrixPosition(M), dir = new T.Vector3(0, 0, -1).transformDirection(M);
-        const L = Math.min(30, Math.max(.6, dir.z < -.05 ? apex.z / -dir.z : 12));
+        const M = new T.Matrix4().multiplyMatrices(inv, nd.matrixWorld), apex = new T.Vector3().setFromMatrixPosition(M); let dir = new T.Vector3(0, 0, -1).transformDirection(M);
+        const tg = fixTarget(f), tgv = tg && new T.Vector3(...tg);   // projecteur focalisé : le faisceau va jusqu'à sa cible (une lyre garde son corps)
+        if (tgv && isMover(f)) dir = tgv.clone().sub(apex).normalize();
+        const L = tgv ? Math.min(40, Math.max(.6, tgv.distanceTo(apex))) : Math.min(30, Math.max(.6, dir.z < -.05 ? apex.z / -dir.z : 12));
         const sc = new T.Vector3().setFromMatrixScale(M).x || 1;
+        // lyre focalisée : le faisceau tourne (dans le repère du projecteur) vers sa cible
+        const qAim = tgv && isMover(f) ? new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, -1), dir.clone().transformDirection(M.clone().invert())) : null;
         for (const [ang, ii] of [[bs.fa, i0 * .4], [bs.ba, i0]]) {
           const r0 = Math.max(.01, bs.r), r1 = r0 + L * Math.tan(ang * Math.PI / 360);
           const geo = new T.CylinderGeometry(r0, r1, L, bs.rect ? 4 : 36, 1, true, bs.rect ? Math.PI / 4 : 0);
           geo.translate(0, -L / 2, 0); geo.rotateX(Math.PI / 2);
-          const m = beamMatOf(col, ii); const mesh = new T.Mesh(geo, m); mesh.scale.setScalar(1 / sc); mesh.renderOrder = 5; nd.add(mesh);
+          const m = beamMatOf(col, ii); const mesh = new T.Mesh(geo, m); mesh.scale.setScalar(1 / sc); mesh.renderOrder = 5; if (qAim) mesh.quaternion.copy(qAim); nd.add(mesh);
         }
-        if (S.pools && dir.z < -.05 && L < 30) {   // tache au sol : ellipse à l'intersection du faisceau et du plateau
+        if (S.pools && dir.z < -.05 && L < 30 && (!tgv || tgv.z < .1)) {   // tache au sol : ellipse à l'intersection du faisceau et du plateau
           const r = Math.max(.01, bs.r) + L * Math.tan(bs.fa * Math.PI / 360), hit = apex.clone().addScaledVector(dir, L);
           const pm = new T.Mesh(POOL_GEO, poolMatOf(col, i0 * .55));
           pm.position.set(hit.x, hit.y, .006); pm.rotation.z = Math.atan2(dir.y, dir.x); pm.scale.set(r / Math.max(.25, -dir.z) * 2, r * 2, 1); pm.renderOrder = 4;
@@ -6528,14 +6929,15 @@ function buildV3Scene(fx) {
   if (S.struct) {
     const smat = new T.MeshStandardMaterial({ color: 0x5a5d66, roughness: .8, transparent: true, opacity: .8 }), sg = new T.BoxGeometry(.18, .18, .18);
     const gmat = new T.MeshStandardMaterial({ color: 0x8d9099, roughness: .5, metalness: .5, side: T.DoubleSide });
-    d.structures.filter(o2 => [o2.x, o2.y, o2.z].every(Number.isFinite)).forEach(o2 => {
-      const parts = (o2.geo || []).filter(gg => V3.meshes && V3.meshes.has(gg.f));
+    const decoMat = new T.MeshStandardMaterial({ color: 0x3b3c42, roughness: .85 }), scrMat = new T.MeshStandardMaterial({ color: 0xe8e8ea, roughness: .4, emissive: 0x222226 });
+    d.structures.filter(o2 => o2.kind !== 'FocusPoint' && [o2.x, o2.y, o2.z].every(Number.isFinite)).forEach(o2 => {
+      const parts = (o2.geo || []).filter(gg => V3.meshes && V3.meshes.has(gg.f)), om = !o2.gen || GEN_TRUSS.includes(o2.gen.type) ? gmat : o2.gen.type === 'screen' ? scrMat : decoMat;
       if (parts.length) {
         const sg2 = new T.Group(); sg2.matrixAutoUpdate = false; sg2.matrix.copy(toM4(o2.m, o2.x, o2.y, o2.z));
         for (const gg of parts) {
           const lg = new T.Group(); lg.matrixAutoUpdate = false; lg.matrix.copy(toM4(gg.m, 0, 0, 0));
           const mm = V3.meshes.get(gg.f).clone(true); mm.scale.setScalar(.001);   // 3ds du MVR en millimètres
-          mm.traverse(q => { if (q.isMesh) { q.material = gmat; q.userData.st = o2; pick.push(q); } });
+          mm.traverse(q => { if (q.isMesh) { q.material = om; q.userData.st = o2; pick.push(q); } });
           lg.add(mm); sg2.add(lg);
         }
         world.add(sg2); V3.items.push({ o: sg2, st: o2 });
@@ -6543,6 +6945,16 @@ function buildV3Scene(fx) {
       nst++;
     });
   }
+  // points de focus : sphère, croix au sol, nom ; on les attrape (Alt + clic) comme une structure
+  { const fmat = new T.MeshBasicMaterial({ color: 0xf2b134 }), fgeo = new T.SphereGeometry(.09, 16, 10);
+    for (const o2 of (d.structures || []).filter(q => q.kind === 'FocusPoint' && [q.x, q.y, q.z].every(Number.isFinite))) {
+      const g2 = new T.Group(); g2.position.set(o2.x, o2.y, o2.z);
+      const sm = new T.Mesh(fgeo, fmat); sm.userData.st = o2; g2.add(sm); pick.push(sm);
+      const cr = new T.LineSegments(new T.BufferGeometry().setFromPoints([[-.35, 0], [.35, 0], [0, -.35], [0, .35]].map(([a, b]) => new T.Vector3(a, b, 0))), new T.LineBasicMaterial({ color: 0xf2b134 })); g2.add(cr);
+      const it = { o: g2, st: o2 }; V3.items.push(it);
+      if (S.labels) { const sp = sprite(o2.name || '◎', .26, 320); sp.center.set(.5, 0); sp.position.set(0, 0, .16); g2.add(sp); }
+      world.add(g2);
+    } }
   // étiquette d'une perche portée par une structure du MVR : aux extrémités de l'objet 3D (le long de son grand axe), au-dessus ou au-dessous
   if (S.points && S.labels && S.struct) {
     const sm = barStructMap(), objs = new Map();
@@ -6563,7 +6975,10 @@ function buildV3Scene(fx) {
     }
   }
   // sol, grille de 1 m et 0 plateau
-  const all = [...fx.map(f => [f.x, f.y, f.z])], xs = all.map(a => a[0]), ys = all.map(a => a[1]), zs = all.map(a => a[2]);
+  // cadrage : projecteurs, points de focus, structures construites dans l'appli (sans projecteurs : toutes les structures)
+  const all = [...fx.map(f => [f.x, f.y, f.z]), ...(d.structures || []).filter(o2 => [o2.x, o2.y, o2.z].every(Number.isFinite) && (!fx.length || o2.gen || o2.kind === 'FocusPoint')).map(o2 => [o2.x, o2.y, o2.z])];
+  if (!all.length) all.push([-5, -5, 0], [5, 5, 4]);
+  const xs = all.map(a => a[0]), ys = all.map(a => a[1]), zs = all.map(a => a[2]);
   const cx0 = (Math.min(...xs) + Math.max(...xs)) / 2, cy0 = (Math.min(...ys) + Math.max(...ys)) / 2, span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 6), zMax = Math.max(...zs);
   if (S.grid) {
     const n = Math.ceil(span + 6), grid = new T.GridHelper(n, n, 0x6a6a72, 0x34353c); grid.rotation.x = Math.PI / 2; grid.position.set(Math.round(cx0), Math.round(cy0), 0); world.add(grid);
@@ -6623,7 +7038,7 @@ function buildV3Scene(fx) {
       if (it.o.matrixAutoUpdate) it.o.position.setComponent(i, p[i] + dd); else { it.o.matrix.elements[12 + i] = p[i] + dd; it.o.matrixWorldNeedsUpdate = true; }
       if (it.label && lp) it.label.position.setComponent(i, lp[i] + dd);
     } };
-  const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; const v = Math.round((B.v0 + B.d) * 100) / 100; if (B.pipe) pipeSetPos(B.pipe, { [B.ax]: v }); else barSetPos(B.name, { [B.ax]: v }); rackRefresh(); };
+  const barEnd = ok => { const B = BAX; el.style.cursor = ''; tip.hidden = true; if (!ok) { barShift(0); BAX = null; return; } BAX = null; const v = Math.round((B.v0 + B.d) * 100) / 100; if (B.pipe) pipeSetPos(B.pipe, { [B.ax]: v }); else barSetPos(B.name, { [B.ax]: v }); focusRefresh(); rackRefresh(); };
   const barHit = e => { const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam);
     const sm = barStructMap(), b = ray.intersectObjects(barPick, false)[0], f = ray.intersectObjects(pick, false).find(h => isShown(h.object) && ((h.object.userData.f && h.object.userData.f.position) || (h.object.userData.st && sm.get(h.object.userData.st))));
     const fn = f && (f.object.userData.f ? f.object.userData.f.position : sm.get(f.object.userData.st));
@@ -6634,6 +7049,11 @@ function buildV3Scene(fx) {
     if (BAX) { e.preventDefault(); barEnd(e.button === 0); return; }
     const h = e.button === 0 && !e.shiftKey && rackHit(e);
     if (h && e.altKey) { const r0 = h.object.userData.rack; rackMenu(r0, e.clientX, e.clientY, (ax, x, y) => V3.axisMove(r0, ax, x, y)); return; }
+    if (e.button === 0 && e.altKey && !e.shiftKey) {   // structure qui ne porte pas de perche, objet, point de focus : son menu
+      const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam);
+      const hh = ray.intersectObjects(pick, false).find(q => isShown(q.object)), o0 = hh && hh.object.userData.st;
+      if (o0 && (o0.kind === 'FocusPoint' || !barStructMap().get(o0))) { e.preventDefault(); objMenu(o0, e.clientX, e.clientY, ax => V3.barMove(null, ax, { sts: [o0], fx: [] })); return; }
+    }
     const bn = e.button === 0 && e.altKey && !e.shiftKey && barHit(e);
     if (bn) {
       e.preventDefault(); const nm = bn.name, cx = e.clientX, cy = e.clientY, whole = () => barMenu(nm, cx, cy, ax => V3.barMove(nm, ax));
@@ -6641,11 +7061,38 @@ function buildV3Scene(fx) {
       const open = () => { const Q = bn.what && pipeOf(nm, bn.what); if (Q) pipeMenu(nm, Q, cx, cy, ax => V3.barMove(nm, ax, Q.p), whole); else whole(); };
       if (bn.what) ensurePlanGeo().then(open); else whole(); return;
     }
-    drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; el.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey, x0: e.clientX, y0: e.clientY, b: e.button }; el.setPointerCapture(e.pointerId);
   });
   el.addEventListener('pointerup', e => {
-    drag = null; el.releasePointerCapture(e.pointerId);
+    const d0 = drag; drag = null; el.releasePointerCapture(e.pointerId);
+    if (d0 && d0.b === 0 && Math.hypot(e.clientX - d0.x0, e.clientY - d0.y0) < 5 && (BUILD.place || BUILD.focus)) buildClick(e);
   });
+  // construire : poser l'objet choisi, ou (focus) choisir des projecteurs puis cliquer leur cible
+  const hitAt = e => { const r = el.getBoundingClientRect(); mv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mv, cam); return ray.intersectObjects(pick, false).filter(q => isShown(q.object)); };
+  const r3 = v => Math.round(v * 1000) / 1000;
+  const buildClick = e => {
+    const H = hitAt(e), fl = floorAt(e, world.position.y);
+    if (BUILD.place) {
+      const sH = H.find(q => q.object.userData.st && q.object.userData.st.kind !== 'FocusPoint'), p = sH ? world.worldToLocal(sH.point.clone()) : fl; if (!p) return;
+      const o = BUILD.place.make({ x: r3(p.x), y: r3(p.y), z: r3(Math.max(0, p.z)) }); BUILD.place = null; buildBar(); rackRefresh(); return o;
+    }
+    const fh = H.find(q => q.object.userData.f && q.distance <= H[0].distance + .3) || null;   // un projecteur touché tout près du premier objet (sous un pont)
+    if (fh) {   // choisir : clic = ajouter / retirer ; Ctrl ou ⌘ + clic : toute sa position
+      const f = fh.object.userData.f, grp = (e.ctrlKey || e.metaKey) && f.position ? state.d.fixtures.filter(q => q.position === f.position) : [f];
+      const on = !BUILD.sel.has(f.uid); grp.forEach(q => on ? BUILD.sel.add(q.uid) : BUILD.sel.delete(q.uid)); buildBar(); return;
+    }
+    if (!BUILD.sel.size) return;
+    const list = state.d.fixtures.filter(f => BUILD.sel.has(f.uid)), fpH = H[0] && H[0].object.userData.st && H[0].object.userData.st.kind === 'FocusPoint' ? H[0] : null;
+    if (fpH) setFocus(list, { focus: fpH.object.userData.st.uid });
+    else { const sH = H[0] && H[0].object.userData.st ? H[0] : null, p = sH ? world.worldToLocal(sH.point.clone()) : fl; if (!p) return; setFocus(list, { aim: [p.x, p.y, Math.max(0, p.z)] }); }
+    rackRefresh();
+  };
+  // projecteurs choisis pour le focus : un cadre jaune
+  V3.markSel = () => {
+    (V3.selBoxes || []).forEach(b => scene.remove(b)); V3.selBoxes = [];
+    for (const it of V3.items) if (it.f && BUILD.sel.has(it.f.uid)) { const b = new T.BoxHelper(it.o, 0xffcc00); scene.add(b); V3.selBoxes.push(b); }
+  };
+  V3.selBoxes = []; V3.markSel();
   const ray = new T.Raycaster(), mv = new T.Vector2();
   el.addEventListener('pointermove', e => {
     if (AX) {
