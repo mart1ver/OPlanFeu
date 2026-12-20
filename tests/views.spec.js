@@ -1661,6 +1661,54 @@ test('perches : scinder une position (mur) en plusieurs perches, puis déplacer 
   expect(Math.abs(y1[1] - (y1[0] + .05))).toBeLessThan(.011);
 });
 
+test('bibliothèque de la communauté : ajouter des définitions partagées, partager les siennes (proposition GitHub)', async ({ page }) => {
+  await page.route('**/library/index.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: 1, items: [
+    { cat: 'model', file: 'library/models/netgear-gs108.json', name: 'GS108', maker: 'Netgear', kind: 'switch', eth: 8, power: 5, author: 'Zoé' },
+    { cat: 'model', file: 'library/models/x.json', name: 'Node 8', maker: 'Acme', kind: 'node', eth: 1, dmxOut: 8, ru: 1 },
+    { cat: 'rack', file: 'library/racks/r.json', name: 'Flight 12U', units: 12, w: .6, dp: .8 },
+    { cat: 'console', file: 'library/consoles/c.json', name: 'MA3 light + PU XL', model: 'ma3light', params: 16384, ext: 'puxl', extCount: 1, extParams: 16384, ethPorts: 3, protocols: ['artnet', 'manet3'] },
+  ] }) }));
+  await loadSynthetic(page, d => { d.lieu = { points: [], boards: [], lines: [], netLinks: [], dmxLines: [], consoles: [], racks: [], devices: [], models: [{ id: 'm1', name: 'Mon switch', maker: 'TP-Link', kind: 'switch', eth: 16, poe: 8, managed: true, ru: 1, notes: 'régie' }] }; });
+  await openCfg(page);
+  await page.click('#tabs button[data-v=net]'); await page.click('#view [data-nv=models]');
+  // recevoir
+  await page.click('#view [data-libopen=model]');
+  const dlg = page.locator('#libDlg');
+  await expect(dlg.locator('tbody tr')).toHaveCount(2);
+  await expect(dlg).toContainText('Zoé');
+  await dlg.locator('[data-lq]').fill('acme');
+  await expect(dlg.locator('tbody tr')).toHaveCount(1);
+  await dlg.locator('[data-ladd]').click();
+  await expect(dlg).toContainText('« Node 8 » ajouté au dossier.');
+  await expect(dlg.locator('[data-ladd]')).toHaveText('Mettre à jour');
+  await dlg.locator('[data-lcat=rack]').click(); await dlg.locator('[data-lq]').fill('');
+  await dlg.locator('[data-ladd]').click();
+  await dlg.locator('[data-lcat=console]').click();
+  await dlg.locator('[data-ladd]').click();
+  const L = await page.evaluate(() => { const L = state.d.lieu; return { m: L.models.find(m => m.name === 'Node 8'), r: L.racks[0], c: L.consoles[0] }; });
+  expect([L.m.kind, L.m.dmxOut, L.m.ru, L.m.maker]).toEqual(['node', 8, 1, 'Acme']);
+  expect([L.r.name, L.r.units, L.r.w, L.r.dp]).toEqual(['Flight 12U', 12, .6, .8]);
+  expect([L.c.name, L.c.model, L.c.params, L.c.ext, L.c.ethPorts, L.c.protocols]).toEqual(['MA3 light + PU XL', 'ma3light', 16384, 'puxl', 3, ['artnet', 'manet3']]);
+  await dlg.locator('[data-libx]').click();
+  // partager : GitHub s'ouvre sur un nouveau fichier du dépôt, prérempli
+  await page.evaluate(() => { window.__open = []; window.open = u => { window.__open.push(u); return null; }; });
+  await page.click('#view [data-libshare="model:m1"]');
+  const sd = page.locator('#libDlg');
+  await expect(sd).toContainText('library/models/tp-link-mon-switch.json');
+  await sd.locator('[data-lsf=name]').fill('TL-SG2218');
+  await sd.locator('[data-lsf=author]').fill('Martin');
+  await expect(sd).toContainText('library/models/tp-link-tl-sg2218.json');
+  await sd.locator('[data-lsgo]').click();
+  const u = new URL(await page.evaluate(() => window.__open[0]));
+  expect(u.origin + u.pathname).toBe('https://github.com/mart1ver/OPlanFeu/new/main/library/models');
+  expect(u.searchParams.get('filename')).toBe('tp-link-tl-sg2218.json');
+  expect(JSON.parse(u.searchParams.get('value'))).toEqual({ oplanfeu: 1, cat: 'model', name: 'TL-SG2218', maker: 'TP-Link', kind: 'switch', managed: true, ru: 1, eth: 16, poe: 8, notes: 'régie', author: 'Martin' });
+  // l'auteur est retenu pour la prochaine fois
+  await sd.locator('[data-libx]').click();
+  await page.click('#view [data-libshare="model:m1"]');
+  await expect(page.locator('#libDlg [data-lsf=author]')).toHaveValue('Martin');
+});
+
 test('baies sur le plan feu : position X Y Z, rotation, dessin à la couleur de la baie, masquable', async ({ page }) => {
   await loadSynthetic(page);
   await openCfg(page);

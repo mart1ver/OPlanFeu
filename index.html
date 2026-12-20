@@ -435,6 +435,8 @@ details.docopts summary { cursor: pointer; font-size: 12px; font-weight: 600; te
 .pvlab { width: 110px; flex: none; font-size: 11px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); font-weight: 600; }
 .pvchip { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .pvchip.on { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; } .pvchip.mine { border-style: solid; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); } .pvchip.mine.on { border-color: var(--accent); }
+#libDlg .cgrid { display: flex; gap: 12px; flex-wrap: wrap; } #libDlg .cf { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); } #libDlg .cf input { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink); }
+pre.libjson { background: var(--bg2, rgba(127,127,127,.08)); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-height: 240px; overflow: auto; margin: 6px 0 0; }
 .pvchip.add { border-style: dashed; color: var(--muted); } .pvoff { opacity: .6; }
 .bkstate button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 4px 11px; cursor: pointer; white-space: nowrap; max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
 .bkstate.ok button { color: var(--ok); } .bkstate.warn button { color: #fff; background: #c77700; border-color: #c77700; } .bkstate.bad button { color: #fff; background: var(--err); border-color: var(--err); }
@@ -956,7 +958,7 @@ const I18N = {
     dvConn: 'Raccordements', dvNoConn: 'non raccordé', dvSheet: 'Fiche et ports', dvOpenAll: 'Tout déplier', dvCloseAll: 'Tout replier', dvMerge: 'Fusion', dvPoeNeed: 'alimenté par le switch', dvPorts: 'Ports', dvPortsModel: n => `nombres du modèle ${n}, à changer pour cet appareil`, dvPortsDef: 'nombres par défaut : à régler, ou choisir un modèle', dvNoPorts: 'Aucun port.', dNetLinks: 'Liaisons Ethernet et fibre',
     nvModels: 'Modèles', mdHint: "Les modèles de switches, nodes, mergers… du lieu, avec leurs ports (les consoles se décrivent dans l’onglet Console). Chaque appareil de l’onglet Appareils se rattache à un modèle : les ports de switch et de node au-delà du nombre prévu, les univers en trop et les ports PoE manquants sont signalés, et l’occupation des ports s’affiche sous la liste des appareils.",
     mdName: 'Modèle', mdMaker: 'Fabricant', mdKind: 'Type', mdEth: 'Ports Ethernet', mdPoe: 'dont PoE', mdSfp: 'SFP / fibre', mdDmxOut: 'Sorties DMX', mdDmxIn: 'Entrées DMX', mdUniv: 'Univers max', mdRu: 'Hauteur en baie (U)', mdRuS: 'U', mdEthS: 'Ethernet', mdPoeS: 'PoE', mdSfpS: 'SFP', mdDmxOutS: 'DMX sort.', mdDmxInS: 'DMX entr.', mdUnivS: 'Univ. max', mdPowerS: 'W', mdPower: 'Puissance (W)', mdUsed: 'Appareils', mdNotes: 'Notes',
-    addModel: 'Ajouter un modèle', newModel: 'Modèle', delModelAsk: (n, k) => `Supprimer le modèle « ${n} » ?` + (k ? ` ${k} appareil(s) n’auront plus de modèle.` : ''), mdDup: 'Dupliquer', mdFromDev: 'Créer les modèles depuis les noms des appareils', mdNone: 'Aucun modèle. Ajoutez vos switches et nodes, avec leurs nombres de ports.',
+    libBtn: 'Bibliothèque de la communauté…', libBtnTip: 'Définitions partagées par les autres utilisateurs (modèles d’appareils, baies, consoles) : les ajouter au dossier', libShareTip: 'Partager cette définition avec la communauté (proposée sur GitHub)', libTitle: 'Bibliothèque de la communauté', libHint: 'Définitions partagées par les utilisateurs d’OPlanFeu, relues avant d’être publiées. « Ajouter » les copie dans ton dossier ; un modèle du même nom est mis à jour.', libCats_model: 'Modèles d’appareils', libCats_rack: 'Baies', libCats_console: 'Consoles', libCat_model: 'un modèle d’appareil', libCat_rack: 'une baie', libCat_console: 'une console', libSearch: 'Chercher…', libLoading: 'Chargement de la bibliothèque…', libFail: 'Impossible de lire la bibliothèque (hors ligne ?).', libEmpty: 'Rien encore dans cette catégorie : partage tes définitions avec le bouton ⇪.', libNoMatch: 'Aucune définition ne correspond.', libAdd: 'Ajouter', libUpdate: 'Mettre à jour', libAdded: n => `« ${n} » ajouté au dossier.`, libShareT: c => `Partager ${c} avec la communauté`, libShareHint: 'La définition est proposée sur le dépôt GitHub d’OPlanFeu : GitHub s’ouvre avec le fichier prêt, il suffit de valider (« Propose new file » puis « Create pull request »). Il faut un compte GitHub ; GitHub crée ta copie du dépôt et une demande d’ajout, que le mainteneur relit avant de la publier pour tous. Rien d’autre de ton dossier n’est envoyé.', libName: 'Nom', libMaker: 'Fabricant', libAuthor: 'Partagé par', libAuthorPh: 'ton pseudo (facultatif)', libFile: 'Fichier proposé :', libCopy: 'Copier le JSON', libCopied: 'JSON copié.', libGo: 'Proposer sur GitHub…', libSent: 'GitHub ouvert dans un nouvel onglet : valide la proposition là-bas.', libNoName: 'Donne-lui un nom.', addModel: 'Ajouter un modèle', newModel: 'Modèle', delModelAsk: (n, k) => `Supprimer le modèle « ${n} » ?` + (k ? ` ${k} appareil(s) n’auront plus de modèle.` : ''), mdDup: 'Dupliquer', mdFromDev: 'Créer les modèles depuis les noms des appareils', mdNone: 'Aucun modèle. Ajoutez vos switches et nodes, avec leurs nombres de ports.',
     dvModel: 'Modèle', dvConModel: 'modèle dans l’onglet Console', dvConLinked: 'Appareil d’une console : il se supprime avec elle, dans l’onglet Console.', portOver: 'port inexistant sur cet appareil', univOver: n => `plus de ${n} univers`, poeNo: 'pas de PoE sur ce port', dlPortOver: n => `le node n’a que ${n} sortie(s) DMX`,
     pmTitle: 'Occupation des ports', pmFree: 'libre', pmSfp: 'SFP', pmPoe: 'PoE', pmNoModel: 'sans modèle : nombre de ports inconnu', pmEth: n => `${n} port(s) Ethernet utilisé(s)`, pmDmx: n => `${n} sortie(s) DMX utilisée(s)`, dvPoe: 'PoE',
     addDev: 'Ajouter un appareil', newDev: 'Appareil', delDevAsk: n => `Supprimer l’appareil « ${n} » ?`, ipNoNet: 'Pas de port réseau (Ethernet ou SFP) : pas d’adresse IP', ipNoSw: 'Switch non administrable : ni adresse IP ni VLAN', ipDup: 'adresse en double', ipOut: 'hors du réseau', portDup: 'port déjà pris',
@@ -1122,7 +1124,7 @@ const I18N = {
     dvConn: 'Connections', dvNoConn: 'not connected', dvSheet: 'Sheet and ports', dvOpenAll: 'Expand all', dvCloseAll: 'Collapse all', dvMerge: 'Merge', dvPoeNeed: 'powered by the switch', dvPorts: 'Ports', dvPortsModel: n => `counts from model ${n}, can be changed for this device`, dvPortsDef: 'default counts: set them, or pick a model', dvNoPorts: 'No port.', dNetLinks: 'Ethernet and fibre links',
     nvModels: 'Models', mdHint: 'The venue’s switch, node, merger… models, with their ports (consoles are described in the Console tab). Each device of the Devices tab is linked to a model: switch and node ports beyond the model’s count, too many universes and missing PoE ports are flagged, and port usage is shown under the device list.',
     mdName: 'Model', mdMaker: 'Maker', mdKind: 'Type', mdEth: 'Ethernet ports', mdPoe: 'of which PoE', mdSfp: 'SFP / fibre', mdDmxOut: 'DMX outputs', mdDmxIn: 'DMX inputs', mdUniv: 'Max universes', mdRu: 'Rack height (U)', mdRuS: 'U', mdEthS: 'Ethernet', mdPoeS: 'PoE', mdSfpS: 'SFP', mdDmxOutS: 'DMX out', mdDmxInS: 'DMX in', mdUnivS: 'Max univ.', mdPowerS: 'W', mdPower: 'Power (W)', mdUsed: 'Devices', mdNotes: 'Notes',
-    addModel: 'Add a model', newModel: 'Model', delModelAsk: (n, k) => `Delete the model “${n}”?` + (k ? ` ${k} device(s) will have no model.` : ''), mdDup: 'Duplicate', mdFromDev: 'Create models from device names', mdNone: 'No model yet. Add your switches and nodes with their port counts.',
+    libBtn: 'Community library…', libBtnTip: 'Definitions shared by other users (device models, racks, consoles): add them to the dossier', libShareTip: 'Share this definition with the community (proposed on GitHub)', libTitle: 'Community library', libHint: 'Definitions shared by OPlanFeu users, reviewed before being published. “Add” copies them into your dossier; a model with the same name is updated.', libCats_model: 'Device models', libCats_rack: 'Racks', libCats_console: 'Consoles', libCat_model: 'a device model', libCat_rack: 'a rack', libCat_console: 'a console', libSearch: 'Search…', libLoading: 'Loading the library…', libFail: 'Cannot read the library (offline?).', libEmpty: 'Nothing in this category yet: share your definitions with the ⇪ button.', libNoMatch: 'No definition matches.', libAdd: 'Add', libUpdate: 'Update', libAdded: n => `“${n}” added to the dossier.`, libShareT: c => `Share ${c} with the community`, libShareHint: 'The definition is proposed on the OPlanFeu GitHub repository: GitHub opens with the file ready, you just confirm (“Propose new file” then “Create pull request”). A GitHub account is needed; GitHub makes your copy of the repository and a pull request, which the maintainer reviews before publishing it for everyone. Nothing else from your dossier is sent.', libName: 'Name', libMaker: 'Maker', libAuthor: 'Shared by', libAuthorPh: 'your nickname (optional)', libFile: 'Proposed file:', libCopy: 'Copy the JSON', libCopied: 'JSON copied.', libGo: 'Propose on GitHub…', libSent: 'GitHub opened in a new tab: confirm the proposal there.', libNoName: 'Give it a name.', addModel: 'Add a model', newModel: 'Model', delModelAsk: (n, k) => `Delete the model “${n}”?` + (k ? ` ${k} device(s) will have no model.` : ''), mdDup: 'Duplicate', mdFromDev: 'Create models from device names', mdNone: 'No model yet. Add your switches and nodes with their port counts.',
     dvModel: 'Model', dvConModel: 'model in the Console tab', dvConLinked: 'A console’s device: it is deleted with the console, in the Console tab.', portOver: 'no such port on this device', univOver: n => `more than ${n} universes`, poeNo: 'no PoE on this port', dlPortOver: n => `the node only has ${n} DMX output(s)`,
     pmTitle: 'Port usage', pmFree: 'free', pmSfp: 'SFP', pmPoe: 'PoE', pmNoModel: 'no model: port count unknown', pmEth: n => `${n} Ethernet port(s) used`, pmDmx: n => `${n} DMX output(s) used`, dvPoe: 'PoE',
     addDev: 'Add a device', newDev: 'Device', delDevAsk: n => `Delete the device “${n}”?`, ipNoNet: 'No network port (Ethernet or SFP): no IP address', ipNoSw: 'Unmanaged switch: no IP address nor VLAN', ipDup: 'duplicate address', ipOut: 'outside the network', portDup: 'port already used',
@@ -4385,7 +4387,7 @@ function renderNet() {
       const C = consoleCheck(c), dev = L.devices.find(d => d.name === c.device), m = conModel(c);
       const f = (k, lab, inner) => `<label class="cf"><span>${esc(t(lab))}</span>${inner}</label>`;
       const pct = C.max ? Math.min(100, C.U.ch / C.max * 100) : 0;
-      return `<div class="ccard"><h3>${esc(c.name)}<span class="st ${C.overP || C.overU || !C.protoOk ? 'over' : 'ok'}">${esc(C.overP || C.overU || !C.protoOk ? '⚠' : '✓')}</span><span class="spacer"></span><button type="button" class="minibtn x noprint" data-delcon="${esc(c.id)}">×</button></h3>
+      return `<div class="ccard"><h3>${esc(c.name)}<span class="st ${C.overP || C.overU || !C.protoOk ? 'over' : 'ok'}">${esc(C.overP || C.overU || !C.protoOk ? '⚠' : '✓')}</span><span class="spacer"></span><span class="noprint"><button type="button" class="minibtn" data-libshare="console:${esc(c.id)}" title="${esc(t('libShareTip'))}">⇪</button></span><button type="button" class="minibtn x noprint" data-delcon="${esc(c.id)}">×</button></h3>
 <div class="cgrid">${f('name', 'cnName', inp('consoles', c, 'name', c.name, 10))}
 ${f('role', 'cnRole', sel('consoles', c, 'role', opt(['main', 'backup', 'onpc', 'viz', 'other'], c.role, v => t('r' + v[0].toUpperCase() + v.slice(1)))))}
 ${f('model', 'cnModel', sel('consoles', c, 'model', '<option value=""></option>' + opt(CONSOLE_MODELS.map(x => x[0]), c.model, v => (CONSOLE_MODELS.find(x => x[0] === v)[1] || t('mOther')))))}
@@ -4409,7 +4411,7 @@ ${(() => {   // interfaces réseau : une par port Ethernet
 <div><b>${esc(t('csDev'))}</b><small>${esc(t('csDevSub', dev ? dev.name : '', dev ? devIps(dev).join(' / ') : ''))}</small></div></div></div>`;
     }).join('');
     body = title('nvConsole') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('conHint'))}</p>` + setRow +
-      `<button type="button" class="minibtn noprint" id="addConsole">${esc(t('addConsole'))}</button>${cards}`;
+      `<div class="settings noprint" style="margin-top:0"><button type="button" class="minibtn primary" id="addConsole">${esc(t('addConsole'))}</button><button type="button" class="minibtn" data-libopen="console" title="${esc(t('libBtnTip'))}">${esc(t('libBtn'))}</button></div>${cards}`;
   } else if (nv === 'univ') {
     const rows = universes().map(r => {
       const pct = r.used / 512 * 100, srcs = [...new Set(r.lines.map(x => x.src).filter(Boolean))];
@@ -4478,11 +4480,11 @@ ${(() => {   // interfaces réseau : une par port Ethernet
       return `<tr><td style="white-space:nowrap"><input type="color" class="rkcol" data-o="racks" data-id="${esc(r.id)}" data-f="color" value="${esc(rackColor(r))}" title="${esc(t('rkColor'))}">${inp('racks', r, 'name', r.name, 9)}</td><td><input class="c box" data-o="racks" data-id="${esc(r.id)}" data-f="location" list="rkPlaces" style="width:10em" value="${esc(r.location || '')}"></td><td>${inp('racks', r, 'units', r.units, 3, 1)}</td>
 <td style="white-space:nowrap">${inp('racks', r, 'x', r.x, 3.4, 1)}${inp('racks', r, 'y', r.y, 3.4, 1)}${inp('racks', r, 'z', r.z, 3, 1)}</td><td>${inp('racks', r, 'rz', r.rz, 3, 1)}</td><td style="text-align:center"><input type="checkbox" data-o="racks" data-id="${esc(r.id)}" data-f="locked"${r.locked ? ' checked' : ''} title="${esc(t('rkmLockTip'))}"></td><td style="white-space:nowrap">${inp('racks', r, 'w', r.w, 3, 1)}×${inp('racks', r, 'dp', r.dp, 3, 1)}</td>
 <td class="ro ids2">${esc(R.devs.map(d => d.name).join(', '))}</td><td class="ro num${R.occ > R.H || R.bad.size ? ' missing' : ''}">${R.occ} / ${R.H}</td><td class="ro num">${R.w ? fmtNum(R.w) + ' W' : ''}</td><td class="ro">${esc(lines.join(', '))}</td>
-<td>${inp('racks', r, 'notes', r.notes, 12)}</td><td class="noprint"><button type="button" class="minibtn x" data-delrack="${esc(r.id)}">×</button></td></tr>`;
+<td>${inp('racks', r, 'notes', r.notes, 12)}</td><td class="noprint" style="white-space:nowrap"><button type="button" class="minibtn" data-libshare="rack:${esc(r.id)}" title="${esc(t('libShareTip'))}">⇪</button><button type="button" class="minibtn x" data-delrack="${esc(r.id)}">×</button></td></tr>`;
     }).join('');
     const loose = L.devices.filter(d => !d.rack && d.kind !== 'pc');
     body = title('nvRacks') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('rkHint'))}</p>` +
-      `<div class="settings noprint"><button type="button" class="minibtn primary" id="addRack">${esc(t('addRack'))}</button></div><datalist id="rkPlaces">${places.map(q => `<option value="${esc(q)}">`).join('')}</datalist>` +
+      `<div class="settings noprint"><button type="button" class="minibtn primary" id="addRack">${esc(t('addRack'))}</button><button type="button" class="minibtn" data-libopen="rack" title="${esc(t('libBtnTip'))}">${esc(t('libBtn'))}</button></div><datalist id="rkPlaces">${places.map(q => `<option value="${esc(q)}">`).join('')}</datalist>` +
       (rk.length ? `<div class="gridwrap"><table class="grid"><thead><tr>${['rkName', 'rkLoc', 'rkUnits', 'rkXyz', 'rkRot', 'rkLock', 'rkSize', 'rkDevs', 'rkOccT', 'bdPower', 'rkLines', 'bdNotes'].map(k => `<th class="nosort">${esc(t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${rows}</tbody></table></div>
 <div class="rackgrid">${rk.map(rackSvg).join('')}</div>` : `<p class="hint" style="margin-top:16px">${esc(t('rkNone'))}</p>`) +
       (rk.length && loose.length ? `<p class="hint2" style="margin-top:12px">${esc(t('rkLoose', loose.length))} ${esc(loose.map(d => d.name).join(', '))}</p>` : '');
@@ -4492,10 +4494,10 @@ ${(() => {   // interfaces réseau : une par port Ethernet
       const used = L.devices.filter(d => d.model === m.name).length;
       return `<tr><td>${inp('models', m, 'name', m.name, 11)}</td><td>${inp('models', m, 'maker', m.maker, 8)}</td><td>${sel('models', m, 'kind', '<option value=""></option>' + opt(DEV_KINDS.filter(k => k !== 'console' || m.kind === 'console'), m.kind, v => t('k' + v)))}</td>
 <td>${!m.kind || m.kind === 'switch' ? `<input type="checkbox" data-o="models" data-id="${esc(m.id)}" data-f="managed"${m.managed ? ' checked' : ''} title="${esc(t('mdManagedTip'))}">` : ''}</td><td><span class="ucell">${inp('models', m, 'ru', m.ru, 2.6, 1)}<span>U</span></span></td><td>${num(m, 'eth')}</td><td>${num(m, 'poe')}</td><td>${num(m, 'sfp')}</td><td>${num(m, 'dmxOut')}</td><td>${num(m, 'dmxIn')}</td><td>${num(m, 'univ')}</td><td>${num(m, 'power')}</td>
-<td class="ro num" style="color:var(--ink)">${used || ''}</td><td>${inp('models', m, 'notes', m.notes, 10)}</td><td class="noprint" style="white-space:nowrap"><button type="button" class="minibtn" data-dupmodel="${esc(m.id)}" title="${esc(t('mdDup'))}">⧉</button><button type="button" class="minibtn x" data-delmodel="${esc(m.id)}">×</button></td></tr>`;
+<td class="ro num" style="color:var(--ink)">${used || ''}</td><td>${inp('models', m, 'notes', m.notes, 10)}</td><td class="noprint" style="white-space:nowrap"><button type="button" class="minibtn" data-libshare="model:${esc(m.id)}" title="${esc(t('libShareTip'))}">⇪</button><button type="button" class="minibtn" data-dupmodel="${esc(m.id)}" title="${esc(t('mdDup'))}">⧉</button><button type="button" class="minibtn x" data-delmodel="${esc(m.id)}">×</button></td></tr>`;
     }).join('');
     body = title('nvModels') + `<p class="hint noprint" style="margin:12px 0 0">${esc(t('mdHint'))}</p>` +
-      `<div class="settings noprint"><button type="button" class="minibtn primary" id="addModel">${esc(t('addModel'))}</button>${L.devices.some(d => !d.model && d.kind !== 'console') ? `<button type="button" class="minibtn" id="modelsFromDev">${esc(t('mdFromDev'))}</button>` : ''}
+      `<div class="settings noprint"><button type="button" class="minibtn primary" id="addModel">${esc(t('addModel'))}</button><button type="button" class="minibtn" data-libopen="model" title="${esc(t('libBtnTip'))}">${esc(t('libBtn'))}</button>${L.devices.some(d => !d.model && d.kind !== 'console') ? `<button type="button" class="minibtn" id="modelsFromDev">${esc(t('mdFromDev'))}</button>` : ''}
 <span style="display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto"><button type="button" class="minibtn" id="saveLieu">${esc(t('lieuSave'))}</button><button type="button" class="minibtn" id="loadLieu">${esc(t('lieuLoad'))}</button></span></div>` +
       (L.models.length ? `<div class="gridwrap"><table class="grid"><thead><tr>${['mdName', 'mdMaker', 'mdKind', 'mdManaged', 'mdRu', 'mdEth', 'mdPoe', 'mdSfp', 'mdDmxOut', 'mdDmxIn', 'mdUniv', 'mdPower', 'mdUsed', 'mdNotes'].map(k => `<th class="nosort" title="${esc(t(k))}">${esc(t(k + 'S') || t(k))}</th>`).join('')}<th class="nosort noprint"></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="hint2">${esc(t('mdNone'))}</p>`);
   }
@@ -5528,6 +5530,106 @@ ${G.map((g, i) => `<tr><td><input class="c box" data-spn="${i}" value="${esc(st.
   dlg.showModal();
 }
 
+// ───────────── bibliothèque de la communauté ─────────────
+// définitions partagées (modèles d'appareils, baies, consoles) : un fichier JSON par définition dans library/<catégorie>/ du dépôt,
+// réunis dans library/index.json par une action GitHub. Partager = proposer le fichier sur GitHub (GitHub crée une copie du dépôt
+// et une demande d'ajout — pull request — que le mainteneur accepte) ; recevoir = lire l'index et ajouter au dossier.
+const LIB_REPO = (() => { const m = /^([\w-]+)\.github\.io$/i.exec(location.hostname), p = location.pathname.split('/').filter(Boolean)[0]; return m && p ? `${m[1]}/${p}` : 'mart1ver/OPlanFeu'; })();
+const LIB_CATS = {
+  model: { dir: 'models', fields: ['name', 'maker', 'kind', 'managed', 'ru', 'eth', 'poe', 'sfp', 'dmxOut', 'dmxIn', 'univ', 'power', 'notes'] },
+  rack: { dir: 'racks', fields: ['name', 'maker', 'units', 'w', 'dp', 'notes'] },
+  console: { dir: 'consoles', fields: ['name', 'maker', 'model', 'params', 'ext', 'extCount', 'extParams', 'universes', 'ethPorts', 'dmxIn', 'dmxPorts', 'protocols', 'version', 'notes'] },
+};
+const libSlug = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+function libEntry(cat, src) {   // la définition à partager : seulement les champs utiles, renseignés
+  const e = { oplanfeu: 1, cat };
+  for (const k of LIB_CATS[cat].fields) { const v = src[k]; if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) continue; e[k] = v; }
+  return e;
+}
+const libSrc = (cat, id) => { const L = state.d.lieu; return (cat === 'model' ? L.models : cat === 'rack' ? L.racks || [] : L.consoles).find(x => x.id === id); };
+const libSummary = e => e.cat === 'model' ? [t('k' + (e.kind || 'other')), e.ru ? e.ru + ' U' : '', e.eth ? e.eth + ' × Ethernet' : '', e.sfp ? e.sfp + ' SFP' : '', e.poe ? e.poe + ' PoE' : '', e.dmxOut ? e.dmxOut + ' DMX out' : '', e.dmxIn ? e.dmxIn + ' DMX in' : '', e.managed ? t('mdManaged') : '', e.power ? e.power + ' W' : ''].filter(Boolean).join(' · ')
+  : e.cat === 'rack' ? [e.units ? e.units + ' U' : '', e.w && e.dp ? `${e.w} × ${e.dp} m` : ''].filter(Boolean).join(' · ')
+  : [(CONSOLE_MODELS.find(x => x[0] === e.model) || [])[1] || '', e.params ? fmtNum(e.params) + ' param.' : '', e.universes ? e.universes + ' univ.' : '', e.ethPorts ? e.ethPorts + ' × Ethernet' : '', e.dmxPorts ? e.dmxPorts + ' DMX out' : '', (e.protocols || []).map(p => (CON_PROTOS.find(q => q[0] === p) || [, p])[1]).join(', ')].filter(Boolean).join(' · ');
+function libDialog(html) {
+  const old = document.getElementById('libDlg'); if (old) old.remove();
+  const dlg = document.createElement('dialog'); dlg.id = 'libDlg'; dlg.className = 'syncfg'; dlg.innerHTML = html; document.body.appendChild(dlg);
+  dlg.addEventListener('close', () => dlg.remove()); dlg.showModal(); return dlg;
+}
+const libHead = h => `<div class="bkhead"><h2>${esc(h)}</h2><button type="button" class="iconbtn" data-libx aria-label="${esc(t('close'))}">✕</button></div>`;
+// partager une définition
+function libShare(cat, id) {
+  const src = libSrc(cat, id); if (!src) return;
+  const st = { name: src.name || '', maker: src.maker || '', author: store.get('libAuthor', '') };
+  const build = () => { const e = libEntry(cat, { ...src, name: st.name, maker: st.maker }); if (st.author) e.author = st.author; return e; };
+  const file = () => `${libSlug([st.maker, st.name].filter(Boolean).join(' ')) || 'definition'}.json`;
+  const dlg = libDialog(libHead(t('libShareT', t('libCat_' + cat))) + `<div class="syncfgbody">
+<p class="hint2">${esc(t('libShareHint'))}</p>
+<div class="cgrid" style="margin:10px 0"><label class="cf"><span>${esc(t('libName'))}</span><input class="c box" data-lsf="name" value="${esc(st.name)}" style="width:16em"></label>
+<label class="cf"><span>${esc(t('libMaker'))}</span><input class="c box" data-lsf="maker" value="${esc(st.maker)}" style="width:12em"></label>
+<label class="cf"><span>${esc(t('libAuthor'))}</span><input class="c box" data-lsf="author" value="${esc(st.author)}" style="width:12em" placeholder="${esc(t('libAuthorPh'))}"></label></div>
+<p class="hint2" style="margin:4px 0">${esc(t('libFile'))} <code data-lsfile>library/${LIB_CATS[cat].dir}/${esc(file())}</code></p>
+<pre class="libjson" data-lsjson>${esc(JSON.stringify(build(), null, 2))}</pre>
+<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap"><span class="hint2" data-lsmsg style="margin-inline-end:auto"></span>
+<button type="button" class="minibtn" data-lscopy>${esc(t('libCopy'))}</button><button type="button" class="minibtn primary" data-lsgo>${esc(t('libGo'))}</button></div></div>`);
+  const sync = () => { dlg.querySelector('[data-lsjson]').textContent = JSON.stringify(build(), null, 2); dlg.querySelector('[data-lsfile]').textContent = `library/${LIB_CATS[cat].dir}/${file()}`; };
+  dlg.addEventListener('input', e => { const k = e.target.dataset.lsf; if (k) { st[k] = e.target.value.trim(); sync(); } });
+  dlg.addEventListener('click', e => {
+    if (e.target.closest('[data-libx]')) { dlg.close(); return; }
+    if (e.target.closest('[data-lscopy]')) { navigator.clipboard && navigator.clipboard.writeText(JSON.stringify(build(), null, 2)).then(() => { dlg.querySelector('[data-lsmsg]').textContent = t('libCopied'); }, () => {}); return; }
+    if (e.target.closest('[data-lsgo]')) {
+      if (!st.name) { dlg.querySelector('[data-lsmsg]').textContent = t('libNoName'); return; }
+      try { store.set('libAuthor', st.author); } catch (_) {}
+      const u = `https://github.com/${LIB_REPO}/new/main/library/${LIB_CATS[cat].dir}?filename=${encodeURIComponent(file())}&value=${encodeURIComponent(JSON.stringify(build(), null, 2) + '\n')}`;
+      window.open(u, '_blank', 'noopener'); dlg.querySelector('[data-lsmsg]').textContent = t('libSent');
+    }
+  });
+}
+// lire la bibliothèque : l'index publié avec l'appli (même origine), sinon celui du dépôt
+let LIB_INDEX = null;
+async function libLoad(force) {
+  if (LIB_INDEX && !force) return LIB_INDEX;
+  const urls = ['library/index.json', `https://raw.githubusercontent.com/${LIB_REPO}/main/library/index.json`];
+  for (const u of urls) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.items)) return (LIB_INDEX = j.items.filter(e => e && LIB_CATS[e.cat] && e.name)); } } catch (_) {} }
+  throw new Error('lib');
+}
+const libHas = e => { const L = state.d.lieu; return e.cat === 'model' ? L.models.find(m => m.name === e.name) : null; };
+function libAdd(e) {   // ajouter une définition au dossier
+  const L = state.d.lieu, take = (o, keys) => { for (const k of keys) if (e[k] !== undefined && k !== 'name') o[k] = Array.isArray(e[k]) ? [...e[k]] : e[k]; return o; };
+  const uniq = (list, n) => { let v = n, i = 2; while (list.some(x => x.name === v)) v = `${n} ${i++}`; return v; };
+  if (e.cat === 'model') {
+    const cur = libHas(e); if (cur) { take(cur, LIB_CATS.model.fields); return cur.name; }
+    const m = take({ id: uid(), name: e.name, maker: '', kind: 'switch', eth: null, poe: null, sfp: null, dmxOut: null, dmxIn: null, univ: null, ru: null, power: null, notes: '' }, LIB_CATS.model.fields); L.models.push(m); return m.name;
+  }
+  if (e.cat === 'rack') { L.racks = L.racks || []; const r = take({ id: uid(), name: uniq(L.racks, e.name), units: 12, notes: '' }, LIB_CATS.rack.fields); L.racks.push(r); return r.name; }
+  const c = take({ id: uid(), name: uniq(L.consoles, e.name), role: L.consoles.length ? 'backup' : 'main', model: '', params: null, ext: '', extCount: null, extParams: null, universes: null, dmxPorts: null, protocols: [], version: '', device: '', showfile: '', notes: '' }, LIB_CATS.console.fields);
+  L.consoles.push(c); return c.name;
+}
+function libBrowse(cat0) {
+  const st = { cat: cat0 || 'model', q: '' };
+  const dlg = libDialog(libHead(t('libTitle')) + `<div class="syncfgbody"><p class="hint2">${esc(t('libHint'))}</p><div data-lbody><p class="hint2">${esc(t('libLoading'))}</p></div></div>`);
+  dlg.addEventListener('click', e => { if (e.target.closest('[data-libx]')) dlg.close(); });
+  libLoad().then(items => {
+    const draw = () => {
+      const q = st.q.toLowerCase(), list = items.filter(e => e.cat === st.cat && (!q || [e.name, e.maker, e.author, libSummary(e)].join(' ').toLowerCase().includes(q))).sort((a, b) => natCmp(a.maker || '', b.maker || '') || natCmp(a.name, b.name));
+      const n = c => items.filter(e => e.cat === c).length;
+      dlg.querySelector('[data-lbody]').innerHTML = `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0">${Object.keys(LIB_CATS).map(c => `<button type="button" class="pvchip${c === st.cat ? ' on' : ''}" data-lcat="${c}">${esc(t('libCats_' + c))} <small>${n(c)}</small></button>`).join('')}
+<input class="c box" data-lq placeholder="${esc(t('libSearch'))}" value="${esc(st.q)}" style="margin-inline-start:auto;width:14em"></div>
+${list.length ? `<table class="grid" style="width:100%"><tbody>${list.map(e => { const i = items.indexOf(e), has = libHas(e);
+  return `<tr><td style="min-width:14em"><b>${esc(e.name)}</b>${e.maker ? `<br><small>${esc(e.maker)}</small>` : ''}</td><td class="ro">${esc(libSummary(e))}${e.notes ? `<br><small>${esc(e.notes)}</small>` : ''}</td><td class="ro"><small>${esc(e.author || '')}</small></td>
+<td style="text-align:right;white-space:nowrap"><button type="button" class="minibtn${has ? '' : ' primary'}" data-ladd="${i}">${esc(t(has ? 'libUpdate' : 'libAdd'))}</button></td></tr>`; }).join('')}</tbody></table>`
+  : `<p class="hint2">${esc(t(items.some(e => e.cat === st.cat) ? 'libNoMatch' : 'libEmpty'))}</p>`}
+<p class="hint2" data-lmsg style="margin-top:10px"></p>`;
+      const qi = dlg.querySelector('[data-lq]'); if (st.q) { qi.focus(); qi.setSelectionRange(st.q.length, st.q.length); }
+    };
+    draw();
+    dlg.addEventListener('input', e => { if (e.target.hasAttribute('data-lq')) { st.q = e.target.value; draw(); } });
+    dlg.addEventListener('click', e => {
+      const c = e.target.closest('[data-lcat]'); if (c) { st.cat = c.dataset.lcat; draw(); return; }
+      const a = e.target.closest('[data-ladd]'); if (!a) return;
+      const nm = libAdd(items[+a.dataset.ladd]); touch(); render(); draw(); dlg.querySelector('[data-lmsg]').textContent = t('libAdded', nm);
+    });
+  }, () => { dlg.querySelector('[data-lbody]').innerHTML = `<p class="missing">${esc(t('libFail'))}</p>`; });
+}
 // menu d'une perche (Alt + clic, 3D ou plan) : position X, Y, hauteur Z, déplacer sur un axe, étiquette (3D), scinder
 function barMenu(name, cx, cy, onAxis) {
   closeRackMenu();
@@ -7413,6 +7515,8 @@ view.addEventListener('click', async e => {
     }
     return;
   }
+  if (b.dataset.libopen) { libBrowse(b.dataset.libopen); return; }
+  if (b.dataset.libshare) { const [c, id] = b.dataset.libshare.split(':'); libShare(c, id); return; }
   if (b.id === 'addModel' || b.dataset.dupmodel) {
     const M = state.d.lieu.models, src = b.dataset.dupmodel && M.find(y => y.id === b.dataset.dupmodel);
     const base = src ? src.name : t('newModel'); let i = src ? 2 : M.length + 1, n; do n = base + ' ' + i++; while (M.some(x => x.name === n));
