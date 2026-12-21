@@ -264,3 +264,20 @@ test('Ajouter… : des projecteurs, tapés (en ligne au pas donné) ou posés en
   expect(h[0][2]).toBeLessThan(6);
   expect(await page.evaluate(() => barStructs('Pont carré 30 1').length)).toBe(1);
 });
+
+test('nouveau projecteur sans X ni Y : au sol, sur une place libre (ni projecteur ni objet), faisceau vers le haut ; puis Alt + clic pour le placer', async ({ page }) => {
+  const r = await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Sol' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    stAdd('riser', { x: 0, y: 0 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'), a = addFixtures({ type: k, n: 1 }), b = addFixtures({ type: k, n: 3, step: .5 });
+    const P = stPts(state.d.structures[0]), inBox = f => f.x >= Math.min(...P.map(p => p[0])) - .3 && f.x <= Math.max(...P.map(p => p[0])) + .3 && f.y >= Math.min(...P.map(p => p[1])) - .3 && f.y <= Math.max(...P.map(p => p[1])) + .3;
+    const all = [...a, ...b], close = all.some((f, i) => all.some((g, j) => i !== j && Math.hypot(f.x - g.x, f.y - g.y) < .45));
+    return { z: all.map(f => f.z), inRiser: all.some(inBox), close, up: a[0].m[8] };
+  });
+  expect(r).toEqual({ z: [0, 0, 0, 0], inRiser: false, close: false, up: -1 });
+  // la fiche propose de le déplacer sur un axe
+  await page.evaluate(() => { state.tab = 'v3d'; render(); });
+  await v3ready(page);
+  await page.evaluate(() => fxDialog(state.d.fixtures[0], null, () => {}));
+  await expect(page.locator('#bdDlg [data-fxax]')).toHaveCount(3);
+});
