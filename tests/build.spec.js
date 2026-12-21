@@ -230,3 +230,37 @@ test('supprimer : un projecteur depuis sa fiche, une position (projecteurs et po
   await page.keyboard.press('Control+z');
   await expect.poll(count).toEqual([4, 2]);
 });
+
+test('Ajouter… : des projecteurs, tapés (en ligne au pas donné) ou posés en cliquant sur un pont (accrochés à sa lisse)', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Ajout' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    stAdd('box30', { l: 6000, y: 3, z: 6 }); await ensurePlanGeo(); state.tab = 'v3d'; render();
+  });
+  await v3ready(page); await page.waitForTimeout(400);
+  await page.click('[data-bdadd]');
+  const dlg = page.locator('#bdDlg');
+  await dlg.locator('[data-addt=fixture]').click();
+  await expect(dlg.locator('[data-ad=type] option[value="fam:par"]')).toHaveCount(1);
+  await dlg.locator('[data-ad=type]').selectOption('fam:par');
+  await dlg.locator('[data-ad=n]').fill('3'); await dlg.locator('[data-ad=step]').fill('1');
+  await dlg.locator('[data-ad=name]').fill('Sol'); await dlg.locator('[data-ad=x]').fill('2'); await dlg.locator('[data-ad=y]').fill('-1'); await dlg.locator('[data-ad=z]').fill('0.5');
+  await dlg.locator('[data-adok]').click();
+  await expect(dlg).toHaveCount(0);
+  expect(await page.evaluate(() => state.d.fixtures.map(f => [f.fid, f.position, f.x, f.y, f.z, state.d.types[f.type].name]))).toEqual([['1', 'Sol', 1, -1, .5, 'PAR (générique)'], ['2', 'Sol', 2, -1, .5, 'PAR (générique)'], ['3', 'Sol', 3, -1, .5, 'PAR (générique)']]);
+  // poser en cliquant sur le pont : accrochés dessous, lisse avant, autour du point cliqué
+  await page.click('[data-bdadd]');
+  await dlg.locator('[data-addt=fixture]').click();
+  await dlg.locator('[data-ad=type]').selectOption('fam:par'); await dlg.locator('[data-ad=n]').fill('2');
+  await dlg.locator('[data-adclick]').click();
+  await expect(page.locator('#v3build')).toContainText('Projecteur(s)');
+  await page.evaluate(() => V3.setView('top')); await page.waitForTimeout(300);
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  await page.mouse.click(...(await scr(page, "o.isMesh && o.userData.st && o.userData.st.kind === 'Truss'")));
+  await expect.poll(() => page.evaluate(() => state.d.fixtures.length)).toBe(5);
+  const h = await page.evaluate(() => state.d.fixtures.slice(3).map(f => [f.position, f.y, f.z]));
+  expect(h.map(q => q[0])).toEqual(['Pont carré 30 1', 'Pont carré 30 1']);
+  expect(h.map(q => q[1])).toEqual([2.879, 2.879]);
+  expect(h[0][2]).toBeLessThan(6);
+  expect(await page.evaluate(() => barStructs('Pont carré 30 1').length)).toBe(1);
+});
