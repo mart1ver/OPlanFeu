@@ -1649,6 +1649,9 @@ test('perches : scinder une position (mur) en plusieurs perches, puis déplacer 
   const b = await fx.boundingBox();
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
   await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  // Alt + clic sur un projecteur : sa fiche ; sa perche depuis la fiche
+  await expect(page.locator('#bdDlg')).toContainText('Projecteur');
+  await page.locator('#bdDlg [data-fxpipe]').click();
   await expect(page.locator('#rkMenu')).toContainText('Mur haut');
   await page.locator('#rkMenu input[data-bmp=x]').fill('-2'); await page.locator('#rkMenu input[data-bmp=x]').press('Enter');
   expect(await page.evaluate(() => [barXY('Mur haut')[0], state.d.structures[2].x])).toEqual([-2, -2]);
@@ -1744,6 +1747,8 @@ test('perches : déplacer une seule perche d’une position (sa structure du MVR
   const s0 = await page.evaluate(() => { const f = state.d.fixtures.find(q => q.position === 'Mur' && q.z === 6); let m = null; V3.scene.traverse(o => { if (o.isMesh && o.userData.f === f) m = m || o; }); const T = window.THREE, p = new T.Vector3(); m.getWorldPosition(p); p.project(V3.cam); const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + (p.x + 1) / 2 * R.width, R.top + (1 - p.y) / 2 * R.height]; });
   await page.mouse.move(s0[0], s0[1]);
   await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.up(); await page.keyboard.up('Alt');
+  await expect(page.locator('#bdDlg [data-fxpipe]')).toHaveText('Sa perche « Mur »…');
+  await page.locator('#bdDlg [data-fxpipe]').click();
   const menu = page.locator('#rkMenu');
   await expect(menu).toContainText('Perche 1 / 3 — Mur');
   await expect(menu.locator('input[data-ppp=z]')).toHaveValue('6');

@@ -148,3 +148,37 @@ test('accrocher sur un pont carré ou triangle : lisse avant, arrière (ou jardi
   await expect(sel).toHaveValue('f'); await expect(sel.locator('option')).toHaveText(['avant (côté salle)', 'arrière (côté lointain)', 'au centre']);
   await page.selectOption('#bdDlg [data-hg=top]', '1'); await expect(sel).toBeDisabled();
 });
+
+test('Alt + clic sur un projecteur (3D ou plan) : sa fiche — nom, mode, patch, position, X Y Z, focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Fiche' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const o = stAdd('pipe', { l: 6000, y: 3, z: 6 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:decoupe'); hangFixtures(o, { type: k, n: 3, position: 'Perche 1' });
+    focusAdd({ name: 'Centre', x: 0, y: 0, z: 0 });
+    state.tab = 'v3d'; render();
+  });
+  await v3ready(page); await page.waitForTimeout(500);
+  await page.evaluate(() => V3.setView('top')); await page.waitForTimeout(300);
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  await altClick(page, await scr(page, "o.isMesh && o.userData.f && o.userData.f.fid === '2'"));
+  const dlg = page.locator('#bdDlg');
+  await expect(dlg.locator('h2')).toHaveText('Projecteur 2 — découpe (générique)');
+  await dlg.locator('[data-fx=name]').fill('Face centre'); await dlg.locator('[data-fx=name]').press('Enter');
+  await dlg.locator('[data-fx=patch]').fill('2.101'); await dlg.locator('[data-fx=patch]').press('Enter');
+  await expect(dlg.locator('[data-fx=patch]')).toHaveValue('2.101');
+  await dlg.locator('[data-fxp=z]').fill('5.5'); await dlg.locator('[data-fxp=z]').press('Enter');
+  await dlg.locator('[data-fx=focus]').selectOption({ label: 'Centre' });
+  await expect(dlg.locator('h2')).toHaveText('Projecteur 2 — Face centre');
+  const f = await page.evaluate(() => { const f = state.d.fixtures.find(q => q.fid === '2'); return [f.name, f.univ, f.addr, f.z, f.m[11], f.focus === focusPts()[0].uid, f.purpose]; });
+  expect(f).toEqual(['Face centre', 2, 101, 5.5, 5500, true, 'Centre']);
+  await expect(dlg.locator('[data-fxpipe]')).toHaveText('Sa perche « Perche 1 »…');
+  await dlg.locator('[data-bdx]').last().click();
+  // sur le plan aussi
+  await page.click('#tabs button[data-v=plan]'); await page.waitForTimeout(600);
+  const uid = await page.evaluate(() => state.d.fixtures.find(q => q.fid === '3').uid);
+  const fx = page.locator(`#planPages .pfx[data-k="f:${uid}"]`); await fx.scrollIntoViewIfNeeded();
+  const b = await fx.boundingBox();
+  await altClick(page, [b.x + b.width / 2, b.y + b.height / 2]);
+  await expect(page.locator('#bdDlg h2')).toHaveText('Projecteur 3 — découpe (générique)');
+});
