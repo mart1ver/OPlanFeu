@@ -41,7 +41,7 @@ test('nouveau show : ajouter un pont, l’allonger, y accrocher des projecteurs,
   await hd.locator('[data-hgok]').click();
   await expect(hd).toHaveCount(0);
   const fx = await page.evaluate(() => state.d.fixtures.map(f => [f.fid, f.position, f.x, f.y, f.z, state.d.types[f.type].name]));
-  expect(fx).toEqual([['1', 'Pont face', -3.7, 2, 5.855, 'PAR (générique)'], ['2', 'Pont face', -1.233, 2, 5.855, 'PAR (générique)'], ['3', 'Pont face', 1.233, 2, 5.855, 'PAR (générique)'], ['4', 'Pont face', 3.7, 2, 5.855, 'PAR (générique)']]);
+  expect(fx).toEqual([['1', 'Pont face', -3.7, 1.879, 5.855, 'PAR (générique)'], ['2', 'Pont face', -1.233, 1.879, 5.855, 'PAR (générique)'], ['3', 'Pont face', 1.233, 1.879, 5.855, 'PAR (générique)'], ['4', 'Pont face', 3.7, 1.879, 5.855, 'PAR (générique)']]);
   expect(await page.evaluate(() => [state.d.structures[0].bar, barStructs('Pont face').length, state.d.lieu.points.some(p => p.name === 'Pont face')])).toEqual(['Pont face', 1, true]);
   // poser un praticable en cliquant dans la 3D
   await v3ready(page); await page.waitForTimeout(400);
@@ -130,4 +130,21 @@ test('nouveau show depuis la salle d’un autre, importer une position (projecte
   expect(back).toEqual({ tri: 1, fp: ['DS'], pont: [['DS', true], ['DS', true]], meshes: 1 });
   await page.click('#tabs button[data-v=v3d]'); await v3ready(page);
   expect(await page.evaluate(() => V3.meshes.has(state.d.structures.find(o => /oplanfeu_tri30/.test((o.geo[0] || {}).f || '')).geo[0].f))).toBe(true);
+});
+
+test('accrocher sur un pont carré ou triangle : lisse avant, arrière (ou jardin / cour) ou centre', async ({ page }) => {
+  const r = await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Lisses' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const bx = stAdd('box30', { l: 4000, y: 2, z: 5 }), tr = stAdd('tri30', { l: 4000, y: 4, z: 5 }), sd = stAdd('box30', { l: 4000, x: 3, z: 5, rz: 90 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:decoupe'), y = (o, Q) => hangFixtures(o, { type: k, n: 1, ...Q })[0];
+    const F = stFrame(bx);
+    return { chord: +F.chord.toFixed(3), f: y(bx, { position: 'A', chord: 'f' }).y, b: y(bx, { position: 'B', chord: 'b' }).y, c: y(bx, { position: 'C', chord: 'c' }).y,
+      triTop: y(tr, { position: 'D', chord: 'f', top: true }).y, triUnder: y(tr, { position: 'E', chord: 'b' }).y, jardin: y(sd, { position: 'F', chord: 'f' }).x };
+  });
+  expect(r).toEqual({ chord: .121, f: 1.879, b: 2.121, c: 2, triTop: 4, triUnder: 4.121, jardin: 2.879 });
+  // la fenêtre propose la lisse, « avant » par défaut ; posés sur un triangle : pas de choix
+  await page.evaluate(() => hangDialog(state.d.structures[1]));
+  const sel = page.locator('#bdDlg [data-hg=chord]');
+  await expect(sel).toHaveValue('f'); await expect(sel.locator('option')).toHaveText(['avant (côté salle)', 'arrière (côté lointain)', 'au centre']);
+  await page.selectOption('#bdDlg [data-hg=top]', '1'); await expect(sel).toBeDisabled();
 });
