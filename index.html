@@ -5755,13 +5755,31 @@ ${has ? `<label class="bmfx" title="${esc(t('bmWithFxTip'))}"><input type="check
   const first = m.querySelector('[data-ppp=z]'); if (first) { first.focus(); first.select(); }
 }
 // fiche d'un projecteur (Alt + clic sur lui, 3D ou plan) : identité, type et mode, patch, lignes, position, focus ; sa perche à part
-function fxDialog(f, onPipe) {
-  closeRackMenu();
+// le pont qui porte un projecteur (celui de sa position, sinon le plus proche, à moins d'un mètre) et sa lisse
+function fxChord(f) {
+  if (![f.x, f.y, f.z].every(Number.isFinite)) return null;
+  const own = f.position ? barStructs(f.position) : [], L = (own.length ? own : (state.d.structures || []).filter(o => o.kind === 'Truss' || (o.gen && /^(box|tri)/.test(o.gen.type))));
+  let best = null, bd = 1;
+  for (const o of L) for (const q of stPts(o)) { const dd = Math.hypot(f.x - q[0], f.y - q[1], f.z - q[2]); if (dd < bd) { bd = dd; best = o; } }
+  const F = best && stFrame(best); if (!F || F.ax === 2) return null;
+  const top = f.z > F.c[2], ch = top ? F.chordTop : F.chord; if (!(ch > 0)) return null;
+  const i = 1 - F.ax, off = f[['x', 'y'][i]] - F.c[i];
+  return { o: best, F, i, ch, cur: Math.abs(off) < ch / 2 ? 'c' : off < 0 ? 'f' : 'b' };
+}
+function fxSetChord(f, side) {
+  const C = fxChord(f); if (!C) return;
+  const k = ['x', 'y'][C.i]; f[k] = Math.round((C.F.c[C.i] + (side === 'f' ? -C.ch : side === 'b' ? C.ch : 0)) * 1000) / 1000;
+  if (Array.isArray(f.m) && f.m.length === 12) f.m[9 + C.i] = f[k] * 1000;
+  if (f.focus || f.aim) aimFixture(f);
+}
+async function fxDialog(f, onPipe) {
+  closeRackMenu(); await ensurePlanGeo();   // la forme des ponts : pour la lisse
   const d = state.d, x = esc, ty = d.types[f.type] || {}, modes = Object.entries(ty.modes || {}), fps = focusPts();
   const dl = (id, vals) => `<datalist id="${id}">${[...new Set(vals.filter(Boolean))].sort(natCmp).map(v => `<option value="${x(v)}">`).join('')}</datalist>`;
   const inp = (k, w, o = {}) => `<label class="cf"><span>${x(t(o.lab || COLS.find(c => c.k === k)?.label || k))}</span><input class="c box" data-fx="${k}" style="width:${w}em" value="${x(k === 'patch' ? patchText(f) : f[k] ?? '')}"${o.list ? ` list="${o.list}"` : ''}${o.num ? ' inputmode="decimal"' : ''}${o.ph ? ` placeholder="${x(o.ph)}"` : ''}></label>`;
   const types = Object.keys(d.types).sort((a, b) => natCmp(typeName(a), typeName(b)));
   const r3 = v => Number.isFinite(v) ? Math.round(v * 1000) / 1000 : '';
+  const C0 = fxChord(f), chordSel = C => C ? `<label class="cf"><span>${x(t('hangChord'))}</span><select class="c box" data-fx="chord">${[['f', C.F.ax === 1 ? 'hangJardin' : 'hangFront'], ['b', C.F.ax === 1 ? 'hangCour' : 'hangBack'], ['c', 'hangCenter']].map(([v, l]) => `<option value="${v}"${v === C.cur ? ' selected' : ''}>${x(t(l))}</option>`).join('')}</select></label>` : '';
   const html = bdHead(t('fxdT', f.fid || '?', f.name || typeName(f.type))) + `<div class="syncfgbody">
 <div class="cgrid">${inp('fid', 5)}${inp('unit', 4)}${inp('name', 12, { ph: typeName(f.type) })}</div>
 <div class="cgrid" style="margin-top:10px"><label class="cf"><span>${x(t('cType'))}</span><select class="c box" data-fx="type" style="max-width:20em">${types.map(k => `<option value="${x(k)}"${k === f.type ? ' selected' : ''}>${x(typeName(k))}</option>`).join('')}</select></label>
@@ -5770,6 +5788,7 @@ ${inp('nch', 4, { num: true })}${inp('patch', 6, { ph: t('fxdPatchPh') })}</div>
 <div class="cgrid" style="margin-top:10px">${inp('position', 10, { list: 'fxdPos' })}${inp('layer', 8, { list: 'fxdLay' })}${inp('circuit', 6, { list: 'fxdLine' })}${inp('dmxLine', 6, { list: 'fxdDmx', ph: fixTrad(f) ? fixDimTxt(f) : '' })}</div>
 <div class="cgrid" style="margin-top:10px">${inp('gel', 6)}${inp('acc', 8)}${inp('purpose', 12)}${inp('notes', 14)}</div>
 <div class="cgrid" style="margin-top:10px">${['x', 'y', 'z'].map(k => `<label class="cf"><span>${x(t({ x: 'bmX', y: 'bmY', z: 'bmZ' }[k]))}</span><input class="c box" data-fxp="${k}" inputmode="decimal" style="width:5em" value="${r3(f[k])}"></label>`).join('')}
+<span data-fxchord style="display:contents">${chordSel(C0)}</span>
 <label class="cf"><span>${x(t('fxdFocus'))}</span><select class="c box" data-fx="focus"><option value="">${x(f.aim ? t('fxdAim') : t('fxdNoFocus'))}</option>${fps.map(o => `<option value="${x(o.uid)}"${o.uid === f.focus ? ' selected' : ''}>${x(o.name)}</option>`).join('')}</select></label></div>
 ${dl('fxdPos', d.fixtures.map(q => q.position))}${dl('fxdLay', d.fixtures.map(q => q.layer))}${dl('fxdLine', d.lieu.lines.map(l => l.name))}${dl('fxdDmx', d.lieu.dmxLines.map(q => q.name))}
 <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;margin-top:12px">${onPipe && f.position ? `<button type="button" class="minibtn" data-fxpipe style="margin-inline-end:auto">${x(t('fxdPipe', f.position))}</button>` : ''}<button type="button" class="minibtn primary" data-bdx>${x(t('close'))}</button></div></div>`;
@@ -5781,6 +5800,7 @@ ${dl('fxdPos', d.fixtures.map(q => q.position))}${dl('fxdLay', d.fixtures.map(q 
     dlg.querySelectorAll('input[data-fxp]').forEach(el => { if (el !== document.activeElement) el.value = r3(f[el.dataset.fxp]); });
     const ms = dlg.querySelector('select[data-fx=mode]'); if (ms) ms.innerHTML = modeOpts();
     const fs = dlg.querySelector('select[data-fx=focus]'); if (fs) fs.value = f.focus || '';
+    const cs = dlg.querySelector('[data-fxchord]'); if (cs && !cs.contains(document.activeElement)) cs.innerHTML = chordSel(fxChord(f));
     dlg.querySelector('input[data-fx=name]').placeholder = typeName(f.type);
   };
   dlg.addEventListener('change', e => {
@@ -5789,6 +5809,7 @@ ${dl('fxdPos', d.fixtures.map(q => q.position))}${dl('fxdLay', d.fixtures.map(q 
       f[p] = Math.round(v * 1000) / 1000; if (Array.isArray(f.m) && f.m.length === 12) f.m[9 + 'xyz'.indexOf(p)] = f[p] * 1000; if (f.focus || f.aim) aimFixture(f); }
     else if (k === 'type') { const nt = d.types[el.value]; if (!nt) return; f.type = el.value; const ms = Object.keys(nt.modes || {}); setMode(f, nt.modeSel !== undefined && nt.modeSel in (nt.modes || {}) ? nt.modeSel : ms[0] ?? f.mode); moved = syncDmxFixtures(); }
     else if (k === 'focus') setFocus([f], el.value ? { focus: el.value } : null);
+    else if (k === 'chord') fxSetChord(f, el.value);
     else if (k) { if (k === 'mode' && / \(\?\)$/.test(el.value)) return; moved = fxSet(f, k, el.value); }
     else return;
     touch(); rackRefresh(); void moved;

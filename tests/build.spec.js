@@ -182,3 +182,22 @@ test('Alt + clic sur un projecteur (3D ou plan) : sa fiche — nom, mode, patch,
   await altClick(page, [b.x + b.width / 2, b.y + b.height / 2]);
   await expect(page.locator('#bdDlg h2')).toHaveText('Projecteur 3 — découpe (générique)');
 });
+
+test('fiche projecteur : changer de lisse (avant, arrière, centre) sur un pont carré', async ({ page }) => {
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Lisse' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const o = stAdd('box30', { l: 4000, y: 2, z: 5 }), p = stAdd('pipe', { l: 4000, y: 6, z: 5 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); hangFixtures(o, { type: k, n: 2, position: 'Pont', chord: 'f' }); hangFixtures(p, { type: k, n: 1, position: 'Tube' });
+    await fxDialog(state.d.fixtures[0]);
+  });
+  const sel = page.locator('#bdDlg [data-fx=chord]');
+  await expect(sel).toHaveValue('f');
+  await sel.selectOption('b');
+  expect(await page.evaluate(() => { const f = state.d.fixtures[0]; return [f.y, f.m[10], state.d.fixtures[1].y]; })).toEqual([2.121, 2121, 1.879]);
+  await expect(page.locator('#bdDlg [data-fx=chord]')).toHaveValue('b');
+  await page.locator('#bdDlg [data-fx=chord]').selectOption('c');
+  expect(await page.evaluate(() => state.d.fixtures[0].y)).toBe(2);
+  // sur un tube : pas de lisse
+  await page.evaluate(() => fxDialog(state.d.fixtures[2]));
+  await expect(page.locator('#bdDlg [data-fxp=x]')).toBeVisible(); await expect(page.locator('#bdDlg [data-fx=chord]')).toHaveCount(0);
+});
