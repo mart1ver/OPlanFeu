@@ -281,3 +281,28 @@ test('nouveau projecteur sans X ni Y : au sol, sur une place libre (ni projecteu
   await page.evaluate(() => fxDialog(state.d.fixtures[0], null, () => {}));
   await expect(page.locator('#bdDlg [data-fxax]')).toHaveCount(3);
 });
+
+test('fiche projecteur : choisir où il est accroché (un pont, une perche, le sol)', async ({ page }) => {
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Accroche' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    stAdd('box30', { name: 'Face', l: 4000, y: 2, z: 6 }); stAdd('pipe', { name: 'Contre', l: 4000, y: 8, z: 7 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); addFixtures({ type: k, n: 2 });
+    await fxDialog(state.d.fixtures[0]);
+  });
+  const sel = page.locator('#bdDlg [data-fx=hang]');
+  await expect(sel.locator('option:checked')).toHaveText('au sol (posé)');
+  await sel.selectOption({ label: 'Face' });
+  let f = await page.evaluate(() => { const f = state.d.fixtures[0]; return [f.position, f.y, f.z < 6, f.m[8]]; });
+  expect(f).toEqual(['Face', 1.879, true, 1]);
+  await expect(page.locator('#bdDlg [data-fx=position]')).toHaveValue('Face');
+  await expect(page.locator('#bdDlg [data-fx=chord]')).toHaveValue('f');
+  // le second sur le même pont : à côté, pas par-dessus
+  await page.evaluate(() => fxDialog(state.d.fixtures[1]));
+  await page.locator('#bdDlg [data-fx=hang]').selectOption({ label: 'Face' });
+  expect(await page.evaluate(() => Math.abs(state.d.fixtures[0].x - state.d.fixtures[1].x) >= .35)).toBe(true);
+  // sur le tube, puis au sol
+  await page.locator('#bdDlg [data-fx=hang]').selectOption({ label: 'Contre' });
+  expect(await page.evaluate(() => { const f = state.d.fixtures[1]; return [f.position, f.y, f.z < 7]; })).toEqual(['Contre', 8, true]);
+  await page.locator('#bdDlg [data-fx=hang]').selectOption('sol');
+  expect(await page.evaluate(() => { const f = state.d.fixtures[1]; return [f.z, f.m[8]]; })).toEqual([0, -1]);
+});
