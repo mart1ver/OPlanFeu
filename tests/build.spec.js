@@ -201,3 +201,32 @@ test('fiche projecteur : changer de lisse (avant, arrière, centre) sur un pont 
   await page.evaluate(() => fxDialog(state.d.fixtures[2]));
   await expect(page.locator('#bdDlg [data-fxp=x]')).toBeVisible(); await expect(page.locator('#bdDlg [data-fx=chord]')).toHaveCount(0);
 });
+
+test('supprimer : un projecteur depuis sa fiche, une position (projecteurs et pont) depuis son menu ; Ctrl + Z les rend ; plus de double-clic pour masquer', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Suppr' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const o = stAdd('box30', { l: 4000, y: 2, z: 5 }), p = stAdd('pipe', { l: 4000, y: 6, z: 5 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); hangFixtures(o, { type: k, n: 3, position: 'Pont' }); hangFixtures(p, { type: k, n: 2, position: 'Tube' });
+    state.tab = 'plan'; render();
+  });
+  const count = () => page.evaluate(() => [state.d.fixtures.length, state.d.structures.length]);
+  // plus de double-clic pour masquer
+  const uid = await page.evaluate(() => state.d.fixtures[0].uid);
+  const fx = page.locator(`#planPages .pfx[data-k="f:${uid}"]`); await fx.scrollIntoViewIfNeeded(); await fx.dblclick();
+  expect(await page.evaluate(() => planHide().objs.length)).toBe(0);
+  // la fiche : supprimer le projecteur
+  await page.evaluate(() => fxDialog(state.d.fixtures[0]));
+  await page.locator('#bdDlg [data-fxdel]').click();
+  await expect(page.locator('#bdDlg')).toHaveCount(0);
+  expect(await count()).toEqual([4, 2]);
+  await page.waitForTimeout(800);   // deux modifications rapprochées s'annulent ensemble
+  // le menu de la position : ses projecteurs et son pont
+  await page.evaluate(() => barMenu('Tube', 300, 300));
+  await page.locator('#rkMenu [data-bmdel]').click();
+  expect(await count()).toEqual([2, 1]);
+  expect(await page.evaluate(() => state.d.fixtures.every(f => f.position === 'Pont'))).toBe(true);
+  // annuler
+  await page.keyboard.press('Control+z');
+  await expect.poll(count).toEqual([4, 2]);
+});
