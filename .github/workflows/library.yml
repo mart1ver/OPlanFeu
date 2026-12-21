@@ -17,11 +17,11 @@ jobs:
         with:
           node-version: 20
       - name: Vérifier les définitions
-        run: node tools/library-index.js --check
+        run: node tools/library-index.mjs --check
       - name: Refaire l'index
         if: github.event_name == 'push'
         run: |
-          node tools/library-index.js
+          node tools/library-index.mjs
           if ! git diff --quiet library/index.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

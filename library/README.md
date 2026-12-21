@@ -25,4 +25,6 @@ Un fichier JSON par définition, par exemple `models/netgear-gs108.json` :
 
 ## Proposer une définition
 
-Dans l'appli, le bouton ⇪ d'une ligne ouvre GitHub avec le fichier prêt : « Propose new file » puis « Create pull request » (un compte GitHub suffit, GitHub crée la copie du dépôt). Le mainteneur relit et accepte ; l'action « Bibliothèque » vérifie le fichier (`node tools/library-index.js --check`) et, une fois sur `main`, refait `index.json`, que l'appli lit.
+Dans l'appli, le bouton ⇪ d'une ligne ouvre GitHub avec le fichier prêt : « Propose new file » puis « Create pull request » (un compte GitHub suffit, GitHub crée la copie du dépôt). Le mainteneur relit et accepte ; l'action « Bibliothèque » vérifie le fichier (`node tools/library-index.mjs --check`) et, une fois sur `main`, refait `index.json`, que l'appli lit.
+
+Sans compte GitHub : « Envoyer à la bibliothèque » passe par le relais (`tools/library-relay/`), qui ouvre la pull request à la place de l'utilisateur. Son adresse est dans `relay.json`.
