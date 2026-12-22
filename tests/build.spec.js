@@ -394,3 +394,26 @@ test('Assembler : 3 ponts de 4 m bout à bout = une position, qui bouge d’un b
   await expect(page.locator('#toast')).toContainText('Désassemblé : Pont face, Pont face 2, Pont face 3');
   expect(await page.evaluate(() => [state.d.structures.every(o => !o.grp), state.d.fixtures.map(f => f.position)])).toEqual([true, ['Pont face', 'Pont face']]);
 });
+
+test('Ajouter… : raccords — embase de sol, angles 90° et 45°, té, à la section choisie', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => { const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Raccords' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d)); state.tab = 'v3d'; render(); });
+  await v3ready(page); await page.waitForTimeout(300);
+  const dlg = page.locator('#bdDlg');
+  const add = async (type, sec, x) => {
+    await page.click('[data-bdadd]'); await dlg.locator(`[data-addt=${type}]`).click();
+    if (sec) await dlg.locator('[data-ad=sec]').selectOption(sec);
+    await dlg.locator('[data-ad=x]').fill(String(x)); await dlg.locator('[data-adok]').click(); await expect(dlg).toHaveCount(0);
+  };
+  await page.click('[data-bdadd]'); await expect(dlg.locator('[data-addt=c45]')).toHaveText('Angle 45°');
+  await dlg.locator('[data-addt=base]').click(); await expect(dlg.locator('[data-ad=sec] option')).toHaveText(['Pont carré 30', 'Pont carré 40']);
+  await dlg.locator('[data-bdx]').first().click();
+  await add('base', 'box40', -3); await add('c90', 'tri30', -1); await add('c45', null, 1); await add('tee', 'box40', 3);
+  const r = await page.evaluate(async () => { await ensurePlanGeo(); return state.d.structures.map(o => [o.gen.type, o.gen.w, o.gen.h, o.z, stPts(o).length > 0]); });
+  expect(r).toEqual([['base', 390, 390, 0, true], ['c90', 290, 260, 6, true], ['c45', 290, 290, 6, true], ['tee', 390, 390, 6, true]]);
+  // étendue d'un té de bras 0,5 m : 1 m d'un bout à l'autre
+  const ext = await page.evaluate(() => { const P = stPts(state.d.structures[3]), xs = P.map(p => p[0]); return Math.round((Math.max(...xs) - Math.min(...xs)) * 100) / 100; });
+  expect(ext).toBeGreaterThan(.98); expect(ext).toBeLessThan(1.1);
+  await page.evaluate(() => V3.setView('persp')); await page.waitForTimeout(500);
+  await page.locator('#v3d canvas, #view canvas').first().screenshot({ path: '/home/claude/work/joints.png' });
+});
