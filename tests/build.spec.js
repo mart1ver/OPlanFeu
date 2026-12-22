@@ -306,3 +306,33 @@ test('fiche projecteur : choisir où il est accroché (un pont, une perche, le s
   await page.locator('#bdDlg [data-fx=hang]').selectOption('sol');
   expect(await page.evaluate(() => { const f = state.d.fixtures[1]; return [f.z, f.m[8]]; })).toEqual([0, -1]);
 });
+
+test('Répartir : choisir des projecteurs, puis un pas entre chaque ou une cote totale', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Répartir' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const o = stAdd('pipe', { l: 8000, y: 3, z: 6 }); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); hangFixtures(o, { type: k, n: 4, step: .5, position: 'P1' });
+    state.tab = 'v3d'; render();
+  });
+  await v3ready(page); await page.waitForTimeout(400);
+  await page.click('[data-bdspread]');
+  await expect(page.locator('#v3build')).toContainText('Cliquez des projecteurs');
+  await page.evaluate(() => V3.setView('top')); await page.waitForTimeout(300);
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  const p = await scr(page, "o.isMesh && o.userData.f && o.userData.f.fid === '2'");
+  await page.keyboard.down('Control'); await page.mouse.click(p[0], p[1]); await page.keyboard.up('Control');
+  const bar = page.locator('#v3build');
+  await expect(bar).toContainText('4 projecteur(s)');
+  await expect(bar).toContainText('actuel : pas 0,5 m · total 1,5 m');
+  // pas de 1 m, centré
+  await bar.locator('[data-spk=v]').fill('1'); await bar.locator('[data-spgo]').click();
+  expect(await page.evaluate(() => state.d.fixtures.map(f => f.x))).toEqual([-1.5, -.5, .5, 1.5]);
+  // cote totale 6 m, depuis le premier
+  await page.locator('#v3build [data-spk=mode]').selectOption('total'); await page.locator('#v3build [data-spk=anchor]').selectOption('first');
+  await page.locator('#v3build [data-spk=v]').fill('6'); await page.locator('#v3build [data-spk=v]').press('Enter');
+  expect(await page.evaluate(() => state.d.fixtures.map(f => [f.x, f.m[9]]))).toEqual([[-1.5, -1500], [.5, 500], [2.5, 2500], [4.5, 4500]]);
+  // les clics ne règlent pas le focus
+  expect(await page.evaluate(() => state.d.fixtures.some(f => f.focus || f.aim))).toBe(false);
+  await page.click('#v3build [data-bdend]'); await expect(page.locator('#v3build')).toBeHidden();
+});
