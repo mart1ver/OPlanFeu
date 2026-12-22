@@ -359,3 +359,38 @@ test('Ajouter… : un point de focus, tapé ou posé en cliquant', async ({ page
   await page.mouse.click(r[0], r[1]);
   await expect.poll(() => page.evaluate(() => focusPts().length)).toBe(2);
 });
+
+test('Assembler : 3 ponts de 4 m bout à bout = une position, qui bouge d’un bloc ; accrocher sur toute la longueur ; désassembler', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Asm' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    [-4, 0, 4].forEach(x => stAdd('box30', { l: 4000, x, y: 2, z: 6 })); await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); hangFixtures(state.d.structures[0], { type: k, n: 2, position: 'Gauche' });
+    state.tab = 'v3d'; render();
+  });
+  await v3ready(page); await page.waitForTimeout(400);
+  await page.click('[data-bdasm]');
+  await page.evaluate(() => V3.setView('top')); await page.waitForTimeout(300);
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  for (const i of [0, 1, 2]) await page.mouse.click(...(await scr(page, `o.isMesh && o.userData.st === state.d.structures[${i}]`)));
+  const bar = page.locator('#v3build');
+  await expect(bar).toContainText('3 structure(s)');
+  await expect(bar.locator('[data-asmname]')).toHaveValue('Gauche');
+  await bar.locator('[data-asmname]').fill('Pont face'); await bar.locator('[data-asmgo]').click();
+  const a = await page.evaluate(() => ({ g: new Set(state.d.structures.map(o => o.grp)).size, bar: state.d.structures.map(o => o.bar), pos: state.d.fixtures.map(f => f.position), pipes: barPipes('Pont face').length }));
+  expect(a).toEqual({ g: 1, bar: ['Pont face', 'Pont face', 'Pont face'], pos: ['Pont face', 'Pont face'], pipes: 1 });
+  // une seule perche : la monter monte les 3 ponts et les projecteurs
+  await page.evaluate(() => barSetPos('Pont face', { z: 7 }));
+  expect(await page.evaluate(() => [...new Set(state.d.structures.map(o => o.z))].length)).toBe(1);
+  // accrocher sur toute la longueur (12 m)
+  const len = await page.evaluate(() => { const F = stFrame(state.d.structures[1]); return Math.round((F.a1 - F.a0) * 10) / 10; });
+  expect(len).toBeGreaterThan(11.9);
+  // déplacer une structure seule (menu d'objet) entraîne tout l'assemblage
+  await page.evaluate(() => { objSetPos(state.d.structures[2], { y: 3 }); });
+  expect(await page.evaluate(() => state.d.structures.map(o => o.y))).toEqual([3, 3, 3]);
+  // désassembler depuis le menu de la position : 3 positions, chaque projecteur suit son pont
+  await page.evaluate(() => barMenu('Pont face', 300, 300));
+  await page.locator('#rkMenu [data-bmdis]').click();
+  await expect(page.locator('#toast')).toContainText('Désassemblé : Pont face, Pont face 2, Pont face 3');
+  expect(await page.evaluate(() => [state.d.structures.every(o => !o.grp), state.d.fixtures.map(f => f.position)])).toEqual([true, ['Pont face', 'Pont face']]);
+});
