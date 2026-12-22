@@ -7340,7 +7340,11 @@ function buildV3Scene(fx) {
   // projecteurs choisis pour le focus : un cadre jaune
   V3.markSel = () => {
     (V3.selBoxes || []).forEach(b => scene.remove(b)); V3.selBoxes = [];
-    for (const it of V3.items) if (it.f && BUILD.sel.has(it.f.uid)) { const b = new T.BoxHelper(it.o, 0xffcc00); scene.add(b); V3.selBoxes.push(b); }
+    scene.updateMatrixWorld(true);
+    for (const it of V3.items) if (it.f && BUILD.sel.has(it.f.uid)) {   // le corps seul (pas les faisceaux), un peu élargi
+      const bx = new T.Box3(); it.o.traverse(o => { if (o.isMesh && o.userData.f) bx.expandByObject(o); }); if (bx.isEmpty()) continue;
+      bx.expandByScalar(.03); const b = new T.Box3Helper(bx, 0xffcc00); scene.add(b); V3.selBoxes.push(b);
+    }
   };
   V3.selBoxes = []; V3.markSel();
   const ray = new T.Raycaster(), mv = new T.Vector2();

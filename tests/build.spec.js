@@ -325,6 +325,9 @@ test('Répartir : choisir des projecteurs, puis un pas entre chaque ou une cote 
   const bar = page.locator('#v3build');
   await expect(bar).toContainText('4 projecteur(s)');
   await expect(bar).toContainText('actuel : pas 0,5 m · total 1,5 m');
+  // le cadre jaune entoure le corps du projecteur, pas son faisceau
+  const sz = await page.evaluate(() => V3.selBoxes.map(b => { const v = b.box.getSize(new THREE.Vector3()); return Math.max(v.x, v.y, v.z); }));
+  expect(sz.length).toBe(4); expect(Math.max(...sz)).toBeLessThan(1);
   // pas de 1 m, centré
   await bar.locator('[data-spk=v]').fill('1'); await bar.locator('[data-spgo]').click();
   expect(await page.evaluate(() => state.d.fixtures.map(f => f.x))).toEqual([-1.5, -.5, .5, 1.5]);
