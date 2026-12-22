@@ -173,3 +173,22 @@ test('feuille de patch : la feuille prend toute la largeur, boîtes ouvertes ou 
   await expect(page.locator('#view details[data-cfg="sheet:hidden"]')).toHaveAttribute('open', '');
   await expect(page.locator('#view details[data-cfg="sheet:page"] > summary')).toContainText('A3 · paysage');
 });
+
+test('Patcher… : la sélection patchée à la suite depuis une adresse, sans chevaucher deux univers ni les adresses prises', async ({ page }) => {
+  await loadSynthetic(page);
+  await page.evaluate(() => {
+    const F = state.d.fixtures; F.forEach(f => { f.univ = null; f.addr = null; });
+    F.slice(0, 4).forEach(f => { f.nch = 200; state.sel.add(f.uid); });
+    F[4].nch = 10; F[4].univ = 3; F[4].addr = 5;   // déjà pris : 3.005 → 3.014
+    window.prompt = () => '2.101'; render();
+  });
+  await page.click('#bPatch');
+  const r = await page.evaluate(() => state.d.fixtures.slice(0, 5).map(f => patchText(f)));
+  // 2.101, 2.301 ; le 3e ne tient pas (2.501 + 200 > 512) → 3.001, mais 3.005-3.014 est pris → 3.015 ; puis 3.215
+  expect(r).toEqual(['2.101', '2.301', '3.015', '3.215', '3.005']);
+  await expect(page.locator('#toast')).toContainText('4 projecteur(s) patché(s) : 2.101 → 3.215 (adresses prises sautées)');
+  // adresse absolue
+  await page.evaluate(() => { window.prompt = () => '513'; });
+  await page.click('#bPatch');
+  expect(await page.evaluate(() => patchText(state.d.fixtures[0]))).toBe('2.001');
+});

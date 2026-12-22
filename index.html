@@ -781,6 +781,7 @@ body.nav-min .navhelp span { display: none; }
       <input type="text" id="bValue" list="bList">
       <datalist id="bList"></datalist>
       <button type="button" class="primary" id="bApply" data-i18n="bApply">Appliquer</button>
+      <button type="button" id="bPatch" data-i18n="bPatch">Patcher…</button>
       <button type="button" id="bRenum" data-i18n="bRenum">Numéroter…</button>
       <button type="button" id="bRename" data-i18n="bRename">Numéroter les noms…</button>
       <button type="button" id="bLines" data-i18n="bLines">Lignes à la suite…</button>
@@ -998,7 +999,7 @@ const I18N = {
     invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, ttBtn: 'Voir en 3D', ttFlip: 'Retourner', ttPause: 'Pause', ttPlay: 'Tourner', ttLoad: 'Chargement de la forme…', ttSrc_gdtf: 'forme du GDTF', ttSrc_cat: 'forme de la famille', ttFail: 'La bibliothèque 3D (three.js) n’a pas pu être chargée.', ttDrag: 'glisser pour tourner', invHint: "La forme 3D se devine d’après le nom du type ; les GDTF de WYSIWYG ne contiennent qu’un modèle générique, un GDTF de fabricant (GDTF Share) donne la vraie forme. Chaque type garde son fichier GDTF (modes, canaux, poids, puissance) : il vient du MVR, ou s’ajoute avec « Ajouter… » ou en déposant un fichier .gdtf sur la page. Renseigne aussi le stock du lieu, le poids et la puissance quand le GDTF ne les donne pas.",
     allPos: 'Toutes les positions', allTypes: 'Tous les types', noPos: '(sans position)',
     count: (n, m) => n === m ? `${n} projecteurs` : `${n} / ${m} projecteurs`,
-    selCount: n => `${n} sélectionné${n > 1 ? 's' : ''}`, bApply: 'Appliquer', bRenum: 'Numéroter…', bRename: 'Numéroter les noms…', renameAsk: 'Premier nom (les projecteurs sélectionnés suivent dans l’ordre du tableau). Le nombre à la fin s’incrémente (Lyre 1, Lyre 2… ; Face 01, Face 02…) ; # marque sa place ailleurs (Contre # jardin). Sans nombre, il est ajouté.', bDelete: 'Supprimer', bNone: 'Désélectionner',
+    selCount: n => `${n} sélectionné${n > 1 ? 's' : ''}`, bApply: 'Appliquer', bRenum: 'Numéroter…', bPatch: 'Patcher…', patchAsk: (n, c) => `Adresse de la première machine (univers.adresse, ex. 2.001) — ${n} projecteur(s), ${c} canaux, patchés à la suite dans l’ordre du tableau. Une machine ne chevauche pas deux univers ni les adresses déjà prises.`, patchBad: 'Adresse invalide : univers.adresse (ex. 1.001) ou adresse absolue (ex. 513).', patchTooBig: id => `Le projecteur ${id} a plus de 512 canaux.`, patchDone: (n, a, b) => `${n} projecteur(s) patché(s) : ${a} → ${b}`, patchSkip: ' (adresses prises sautées)', bRename: 'Numéroter les noms…', renameAsk: 'Premier nom (les projecteurs sélectionnés suivent dans l’ordre du tableau). Le nombre à la fin s’incrémente (Lyre 1, Lyre 2… ; Face 01, Face 02…) ; # marque sa place ailleurs (Contre # jardin). Sans nombre, il est ajouté.', bDelete: 'Supprimer', bNone: 'Désélectionner',
     bApplyTo: n => `Appliquer à ${n} projecteur${n > 1 ? 's' : ''}`,
     renumAsk: 'Premier Fix ID (les projecteurs sélectionnés sont numérotés dans l’ordre du tableau) :', delAsk: n => `Supprimer ${n} projecteur${n > 1 ? 's' : ''} du dossier ?`,
     emptyTitle: 'Aucun dossier ouvert', emptyMsg: 'Importe un MVR exporté de WYSIWYG (ou de Capture, Vectorworks, grandMA3), un CSV de patch, ou ouvre un dossier OPlanFeu enregistré.',
@@ -1164,7 +1165,7 @@ const I18N = {
     invMoreModes: n => `+ ${n} mode${n > 1 ? 's' : ''}`, ttBtn: 'View in 3D', ttFlip: 'Flip', ttPause: 'Pause', ttPlay: 'Spin', ttLoad: 'Loading the shape…', ttSrc_gdtf: 'GDTF shape', ttSrc_cat: 'family shape', ttFail: 'The 3D library (three.js) could not be loaded.', ttDrag: 'drag to turn', invHint: 'The 3D shape is guessed from the type name; WYSIWYG GDTFs only hold a generic model, a manufacturer GDTF (GDTF Share) gives the real shape. Each type keeps its GDTF file (modes, channels, weight, power): it comes from the MVR, or is added with “Add…” or by dropping a .gdtf file on the page. Also fill in the venue stock, and the weight and power when the GDTF does not give them.',
     allPos: 'All positions', allTypes: 'All types', noPos: '(no position)',
     count: (n, m) => n === m ? `${n} fixtures` : `${n} / ${m} fixtures`,
-    selCount: n => `${n} selected`, bApply: 'Apply', bRenum: 'Number…', bRename: 'Number names…', renameAsk: 'First name (selected fixtures follow in table order). The trailing number counts up (Spot 1, Spot 2…; Front 01, Front 02…); # marks its place elsewhere (Back # left). Without a number, one is added.', bDelete: 'Delete', bNone: 'Clear selection',
+    selCount: n => `${n} selected`, bApply: 'Apply', bRenum: 'Number…', bPatch: 'Patch…', patchAsk: (n, c) => `Address of the first fixture (universe.address, e.g. 2.001) — ${n} fixture(s), ${c} channels, patched one after the other in table order. A fixture never straddles two universes nor addresses already taken.`, patchBad: 'Invalid address: universe.address (e.g. 1.001) or absolute address (e.g. 513).', patchTooBig: id => `Fixture ${id} has more than 512 channels.`, patchDone: (n, a, b) => `${n} fixture(s) patched: ${a} → ${b}`, patchSkip: ' (taken addresses skipped)', bRename: 'Number names…', renameAsk: 'First name (selected fixtures follow in table order). The trailing number counts up (Spot 1, Spot 2…; Front 01, Front 02…); # marks its place elsewhere (Back # left). Without a number, one is added.', bDelete: 'Delete', bNone: 'Clear selection',
     bApplyTo: n => `Apply to ${n} fixture${n > 1 ? 's' : ''}`,
     renumAsk: 'First Fix ID (selected fixtures are numbered in table order):', delAsk: n => `Delete ${n} fixture${n > 1 ? 's' : ''} from the dossier?`,
     emptyTitle: 'No dossier open', emptyMsg: 'Import an MVR exported from WYSIWYG (or Capture, Vectorworks, grandMA3), a patch CSV, or open a saved OPlanFeu dossier.',
@@ -8066,6 +8067,33 @@ $('#bRename').addEventListener('click', () => {
   const s = selected(); if (!s.length) return;
   const v = prompt(t('renameAsk'), s[0].name || (typeName(s[0].type) + ' 1')); if (v === null || !v.trim()) return;
   const names = nameSeries(v, s.length); s.forEach((f, i) => { f.name = names[i]; }); touch(); render();
+});
+// autopatch : les projecteurs sélectionnés, dans l'ordre du tableau, à la suite depuis une adresse ; une machine ne chevauche pas deux univers
+// ni les adresses déjà prises par les autres projecteurs (elle passe derrière)
+function autoPatch(list, univ, addr) {
+  const sel = new Set(list), taken = new Map();
+  for (const f of state.d.fixtures) if (!sel.has(f) && f.univ && f.addr) { const a = taken.get(f.univ) || []; a.push([f.addr, f.addr + Math.max(1, f.nch || 1) - 1]); taken.set(f.univ, a); }
+  const clash = (u, a, n) => (taken.get(u) || []).find(([s0, e0]) => a <= e0 && a + n - 1 >= s0);
+  let u = univ, a = addr, skipped = 0;
+  for (const f of list) {
+    const n = Math.max(1, f.nch || 1); if (n > 512) return { err: f };
+    for (let g = 0; g < 100000; g++) {
+      if (a + n - 1 > 512) { u++; a = 1; continue; }
+      const c = clash(u, a, n); if (c) { a = c[1] + 1; skipped++; continue; }
+      break;
+    }
+    f.univ = u; f.addr = a; a += n;
+  }
+  syncDmxFixtures(); touch(); return { u, a, skipped };
+}
+$('#bPatch').addEventListener('click', () => {
+  const s = selected(); if (!s.length) return;
+  const v = prompt(t('patchAsk', s.length, s.reduce((n, f) => n + Math.max(1, f.nch || 1), 0)), patchText(s[0]) || '1.001'); if (v === null) return;
+  const m = /^\s*(\d+)\s*[.:/ ]\s*(\d+)\s*$/.exec(v), d = /^\s*(\d+)\s*$/.exec(v);
+  let u, a; if (m) { u = +m[1]; a = +m[2]; } else if (d) { u = Math.floor((+d[1] - 1) / 512) + 1; a = (+d[1] - 1) % 512 + 1; } else { alert(t('patchBad')); return; }
+  if (!(u >= 1) || !(a >= 1 && a <= 512)) { alert(t('patchBad')); return; }
+  const r = autoPatch(s, u, a); if (r.err) { alert(t('patchTooBig', r.err.fid || '?')); return; }
+  render(); toast(t('patchDone', s.length, patchText(s[0]), patchText(s[s.length - 1])) + (r.skipped ? t('patchSkip') : ''));
 });
 $('#bRenum').addEventListener('click', () => {
   const s = selected(); if (!s.length) return;
