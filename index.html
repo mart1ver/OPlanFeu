@@ -6561,7 +6561,7 @@ function addDialog(type0) {
 ${state.tab === 'v3d' ? `<button type="button" class="minibtn" data-adclick>${esc(t('addClick'))}</button>` : ''}<button type="button" class="minibtn primary" data-adok>${esc(t('addOk'))}</button></div>`;
       return;
     }
-    const G = GEN[st.type], vertical = G.vert || st.type === 'stand';
+    const G = GEN[st.type] || {}, vertical = G.vert || st.type === 'stand';   // point de focus : pas de forme
     dlg.querySelector('[data-addb]').innerHTML = chips() + `<div class="cgrid" style="margin:12px 0">${st.type === 'focus' ? `<label class="cf"><span>${esc(t('libName'))}</span><input class="c box" data-ad="name" placeholder="${esc(nextName(t('fpBase')))}" style="width:12em"></label>`
   : `<label class="cf"><span>${esc(t('libName'))}</span><input class="c box" data-ad="name" placeholder="${esc(nextName(t('gen_' + st.type)))}" style="width:12em"></label>
 <label class="cf"><span>${esc(t(vertical ? 'obLenV' : 'obLen'))}</span><input class="c box" data-ad="l" inputmode="decimal" value="${G.l / 1000}" style="width:5em"></label>

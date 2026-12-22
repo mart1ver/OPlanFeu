@@ -339,3 +339,23 @@ test('Répartir : choisir des projecteurs, puis un pas entre chaque ou une cote 
   expect(await page.evaluate(() => state.d.fixtures.some(f => f.focus || f.aim))).toBe(false);
   await page.click('#v3build [data-bdend]'); await expect(page.locator('#v3build')).toBeHidden();
 });
+
+test('Ajouter… : un point de focus, tapé ou posé en cliquant', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await page.evaluate(async () => { const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'F' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d)); state.tab = 'v3d'; render(); });
+  await v3ready(page); await page.waitForTimeout(300);
+  await page.click('[data-bdadd]');
+  const dlg = page.locator('#bdDlg');
+  await dlg.locator('[data-addt=focus]').click();
+  await expect(dlg.locator('[data-ad=l]')).toHaveCount(0);
+  await dlg.locator('[data-ad=name]').fill('Centre'); await dlg.locator('[data-ad=x]').fill('1'); await dlg.locator('[data-ad=y]').fill('-2');
+  await dlg.locator('[data-adok]').click();
+  await expect(dlg).toHaveCount(0);
+  expect(await page.evaluate(() => focusPts().map(o => [o.name, o.x, o.y, o.z]))).toEqual([['Centre', 1, -2, 0]]);
+  // posé en cliquant au sol
+  await page.click('[data-bdadd]'); await dlg.locator('[data-addt=focus]').click(); await dlg.locator('[data-adclick]').click();
+  await page.evaluate(() => V3.renderer.domElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+  const r = await page.evaluate(() => { const R = V3.renderer.domElement.getBoundingClientRect(); return [R.left + R.width / 2, R.top + R.height / 2]; });
+  await page.mouse.click(r[0], r[1]);
+  await expect.poll(() => page.evaluate(() => focusPts().length)).toBe(2);
+});
