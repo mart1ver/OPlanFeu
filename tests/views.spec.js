@@ -1879,3 +1879,18 @@ test('baies : menu Alt + clic (position chiffrée, déplacer sur un axe, tourner
   r = await page.evaluate(() => { const q = state.d.lieu.racks[0]; return [q.x, q.z, q.locked]; });
   expect(Math.abs(r[0] - 2)).toBeLessThan(.05); expect(r[1]).toBeGreaterThan(.1); expect(r[2]).toBe(false);
 });
+
+test('types et inventaire : renommer un type (il change partout)', async ({ page }) => {
+  await loadSynthetic(page);
+  await page.click('#tabs button[data-v=inventory]');
+  const k = await page.evaluate(() => Object.keys(state.d.types)[0]);
+  const inp = page.locator(`#view input.tyname[data-t="${k}"]`).first();
+  await inp.fill('Ma découpe'); await inp.press('Enter'); await inp.blur();
+  await expect.poll(() => page.evaluate(k => state.d.types[k].name, k)).toBe('Ma découpe');
+  // vide : refusé, le nom reste
+  const inp2 = page.locator(`#view input.tyname[data-t="${k}"]`).first();
+  await inp2.fill(''); await inp2.blur();
+  expect(await page.evaluate(k => state.d.types[k].name, k)).toBe('Ma découpe');
+  await page.click('#tabs button[data-v=fixtures]');
+  await expect(page.locator('#view tbody')).toContainText('Ma découpe');
+});
