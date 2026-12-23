@@ -419,3 +419,20 @@ test('Ajouter… : raccords — embase de sol (plaque carrée ou ronde), angles 
   await page.evaluate(() => V3.setView('persp')); await page.waitForTimeout(500);
   await page.locator('#v3d canvas, #view canvas').first().screenshot({ path: '/home/claude/work/joints.png' });
 });
+
+test('Assembler en raccordant : embase → tour → angle 90° → pont, bout à bout, projecteurs compris', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  const r = await page.evaluate(async () => {
+    const d = ensureLieu(newDossier({ fixtures: [], types: {}, structures: [], titre: 'Raccords' })); d.meta.id = newUuid(); d.meshes = {}; load(checkDossier(d));
+    const b = stAdd('base', { x: 0, y: 0 }), tw = stAdd('tower', { x: 5, y: 5 }), c = stAdd('c90', { x: -4, y: 3, z: 6 }), tr = stAdd('box30', { l: 3000, x: 3, y: 1, z: 7 });
+    const tr2 = stAdd('box30', { l: 2000, x: -2, y: 4, z: 6, rz: 30 });
+    await ensurePlanGeo();
+    const k = await hangTypeKey('fam:par'); hangFixtures(tr, { type: k, n: 1, position: 'Pont' });
+    const f0 = state.d.fixtures[0], off = [f0.x - tr.x, f0.y - tr.y, f0.z - tr.z];
+    const n = snapStructs([b, tw, c, tr, tr2]); assembleStructs([b, tw, c, tr, tr2], 'Portique');
+    const r3 = v => Math.round(v * 1000) / 1000 + 0, f = state.d.fixtures[0];
+    return { n, tw: [tw.x, tw.y, r3(tw.z)], c: [c.x, c.y, r3(c.z)], tr: [r3(tr.x), r3(tr.y), r3(tr.z)], tr2: [r3(tr2.x), r3(tr2.y), r3(tr2.z), Math.round(((tr2.rz % 360) + 360) % 360)],
+      fx: [r3(f.x - tr.x), r3(f.y - tr.y), r3(f.z - tr.z)].map((v, i) => r3(v - off[i])), grp: new Set([b, tw, c, tr, tr2].map(o => o.grp)).size, pos: f.position };
+  });
+  expect(r).toEqual({ n: 4, tw: [0, 0, 2.01], c: [0, 0, 4.155], tr: [2, 0, 4.155], tr2: [0, 1.5, 4.155, 90], fx: [0, 0, 0], grp: 1, pos: 'Portique' });
+});
